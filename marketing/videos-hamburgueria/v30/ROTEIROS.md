@@ -45,7 +45,7 @@ Cenas: relógio virando 21:00 → mensagens de WhatsApp chegando uma por fala (i
 pedido no painel → tela da cozinha → app do entregador → painel no celular do dono → marca.
 
 ### 3. Do clique à entrega (demonstração) · voz Cajó · paleta grafite · trilha pop · cronômetro na tela
-> Olha o caminho de um pedido no seu delivery. O cliente abre o seu link e escolhe o lanche: ponto da carne, adicional de bacon, batata
+> Olha… o caminho de um pedido no seu delivery. O cliente abre o seu link e escolhe o lanche: ponto da carne, adicional de bacon, batata
 > grande. Escolhe o bairro, e a taxa de entrega entra sozinha. Paga no Pix. Na mesma hora, o pedido apita no seu painel. A cozinha vê na
 > tela e marca como pronto. O motoboy recebe a rota e o valor. E o cliente acompanha tudo pelo celular. Teste esse mesmo sistema agora,
 > no nosso site.
@@ -87,7 +87,7 @@ Botão em todos: **Enviar mensagem** (WhatsApp), menos o vídeo 3, que pode usar
 ### Ganchos alternativos para testar (o maior impacto vem de testar ganchos)
 1. "Quanto da sua venda fica no aplicativo? Faz essa conta comigo." · "Num exemplo simples, R$ 82 mil por ano vão para comissão."
 2. "Se você ainda anota pedido no papel na sexta à noite, esse vídeo é pra você." · "Quantos pedidos você já errou com o WhatsApp lotado?"
-3. "Esse é o caminho de um pedido num delivery organizado." · "Um pedido inteiro, do clique à entrega, em 25 segundos."
+3. "Esse é o caminho de um pedido num delivery organizado." · "Um pedido inteiro, do clique à entrega, em menos de 30 segundos."
 4. "Vende bem e mesmo assim não sobra dinheiro? Pode ser um destes 3 sinais." · "Você sabe quanto custa fazer o seu lanche mais vendido?"
 5. "Você impulsiona post e o pedido não vem? Não é o seu lanche." · "Curtida não paga fornecedor."
 
@@ -98,18 +98,31 @@ separados** (9:16 para Reels/Stories, 4:5 para Feed, com "personalizar por posic
 pelo **custo por conversa iniciada** e pela taxa de retenção nos 3 primeiros segundos (meta: 25% ou mais). Fique com os 2 melhores e teste
 ganchos novos neles.
 
-## Narração final no ElevenLabs
+## Narração (ElevenLabs, eleven_v4)
 
-A narração destes arquivos é **provisória** (voz grátis Kokoro), porque a conta do ElevenLabs conectada ao Claude estava sem crédito
-(cota de 40.000 caracteres do plano Starter esgotada; 28 restantes). Com crédito (cerca de 2.200 caracteres para os 5, ou 4.400 com duas
-versões de cada), a troca é automática:
+Geradas pela API do ElevenLabs no espaço de trabalho com crédito (o conector do Claude estava em outro espaço), duas versões de cada,
+avaliadas com a skill de narração (`--modelo medium`); ficou a melhor de cada vídeo:
+
+| Vídeo | Voz | Versão usada | Nota | Narração | Vídeo |
+| --- | --- | --- | --- | --- | --- |
+| 1. A conta | Samuel - Deep & Corporate | a | 79 (aprovada com ressalvas: números que a transcrição formata mal) | 31,2 s | 32,7 s |
+| 2. Sexta, 21h | Viviane Mayra - Ads | b | 84 (abertura lenta de propósito, `[tired]`) | 28,7 s | 30,1 s |
+| 3. Do clique à entrega | Cajó - Natural, Articulate Brazilian | 3ª e 4ª versões, com reticências | 91 (aprovada) | 27,3 s | 28,7 s |
+| 4. 3 sinais | Marianne - Advertisement | a | 88 (aprovada) | 31,5 s | 33,0 s |
+| 5. Impulsionar não é tráfego | Mateus - Announcement, News & Explanation | emenda de duas versões | 97 (aprovada) | 29,1 s | 30,3 s |
+
+- **Vídeo 3:** as primeiras versões saíram corridas (mais de 8 sílabas/s, 25 s de fala). Reticências nas frases rápidas
+  (`Olha… o caminho`, `Escolhe o bairro… e a taxa`) seguraram o ritmo sem mudar nenhuma palavra.
+- **Vídeo 5:** o fechamento "Fala com a nossa equipe" saía atropelado (10 sílabas/s). Com `[slowly]` só nessa frase ele ficou bom,
+  mas uma das versões embolou o gancho; a final é o corpo de uma versão com o fechamento da outra, cortadas no silêncio entre as frases.
+
+Para refazer uma narração (a chave de API do ElevenLabs fica fora do repositório):
 
 ```bash
-# 1. gerar no ElevenLabs (vozes e textos em falas/<id>.elevenlabs.txt) e salvar em narracao/C1.mp3 …
-# 2. avaliar e escolher a melhor versão de cada (skill de narração)
-python3 ../../../.claude/skills/narracao/scripts/avaliar.py --modelo medium --audio C1a.mp3 C1b.mp3 --roteiro falas/C1.txt --saida aval_C1
-# 3. remontar no tempo da voz nova, renderizar e mixar
-ffmpeg -i narracao/C1.mp3 -ac 1 -ar 48000 narracao/C1.wav
+ELEVENLABS_API_KEY=... python3 ../../../.claude/skills/narracao/scripts/gerar_elevenlabs.py --voz <voice_id> \
+    --texto falas/C1.elevenlabs.txt --saida takes/C1 --versoes 2 --adicionar
+python3 ../../../.claude/skills/narracao/scripts/avaliar.py --modelo medium --audio takes/C1a.mp3 takes/C1b.mp3 --roteiro falas/C1.txt --saida aval_C1
+ffmpeg -i takes/C1a.mp3 -ac 1 -ar 44100 narracao/C1.wav
 python3 videos_30s.py montar C1 narracao/C1.wav
 cd .. && node render.cjs video <pasta> C1 && python3 som.py <pasta> <final> C1 --narracao v30/narracao
 ```

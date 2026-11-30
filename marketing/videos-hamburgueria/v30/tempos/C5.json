@@ -1,156 +1,156 @@
 {
- "audio": "/tmp/claude-0/-home-user/d13e7730-b232-52a3-8613-89562454aeab/scratchpad/vid/v30/rasc/C5.wav",
- "fim_fala": 29.55334375,
- "fim_video": 31.15334375,
+ "audio": "/tmp/claude-0/-home-user/d13e7730-b232-52a3-8613-89562454aeab/scratchpad/vid/v30/el/escolhidas/C5.wav",
+ "fim_fala": 28.685000000000002,
+ "fim_video": 30.285000000000004,
  "cortes": [
   0.0,
-  6.06,
-  10.64,
-  14.36,
-  17.52,
-  19.62,
-  22.36,
-  27.5,
-  31.15334375
+  5.7,
+  10.46,
+  13.76,
+  16.96,
+  18.62,
+  20.98,
+  27.34,
+  30.285000000000004
  ],
  "palavras": [
   {
    "p": "Impulsionar",
    "pont": "",
    "ini": 0.0,
-   "fim": 0.92
+   "fim": 0.76
   },
   {
    "p": "post",
    "pont": "",
-   "ini": 0.92,
-   "fim": 1.36
+   "ini": 0.76,
+   "fim": 1.12
   },
   {
    "p": "não",
    "pont": "",
-   "ini": 1.36,
-   "fim": 1.62
+   "ini": 1.12,
+   "fim": 1.54
   },
   {
    "p": "é",
    "pont": "",
-   "ini": 1.62,
-   "fim": 1.78
+   "ini": 1.54,
+   "fim": 1.74
   },
   {
    "p": "tráfego",
    "pont": "",
-   "ini": 1.78,
+   "ini": 1.74,
    "fim": 2.14
   },
   {
    "p": "pago",
    "pont": ".",
    "ini": 2.14,
-   "fim": 2.84
+   "fim": 2.74
   },
   {
    "p": "O",
    "pont": "",
-   "ini": 3.12,
-   "fim": 3.24
+   "ini": 2.84,
+   "fim": 2.94
   },
   {
    "p": "botão",
    "pont": "",
-   "ini": 3.24,
-   "fim": 3.52
+   "ini": 2.94,
+   "fim": 3.18
   },
   {
    "p": "azul",
    "pont": "",
-   "ini": 3.52,
-   "fim": 3.8
+   "ini": 3.18,
+   "fim": 3.48
   },
   {
    "p": "compra",
    "pont": "",
-   "ini": 3.8,
-   "fim": 4.16
+   "ini": 3.48,
+   "fim": 3.84
   },
   {
    "p": "curtida",
    "pont": ",",
-   "ini": 4.16,
-   "fim": 4.8
+   "ini": 3.84,
+   "fim": 4.54
   },
   {
    "p": "não",
    "pont": "",
-   "ini": 4.9,
-   "fim": 5.04
+   "ini": 4.76,
+   "fim": 4.96
   },
   {
    "p": "pedido",
    "pont": ".",
-   "ini": 5.04,
-   "fim": 5.64
+   "ini": 4.96,
+   "fim": 5.44
   },
   {
    "p": "Tráfego",
    "pont": "",
-   "ini": 6.18,
-   "fim": 6.52
+   "ini": 5.82,
+   "fim": 6.12
   },
   {
    "p": "de",
    "pont": "",
-   "ini": 6.52,
-   "fim": 6.68
+   "ini": 6.12,
+   "fim": 6.3
   },
   {
    "p": "verdade",
    "pont": "",
-   "ini": 6.68,
-   "fim": 6.98
+   "ini": 6.3,
+   "fim": 6.68
   },
   {
    "p": "fala",
    "pont": "",
-   "ini": 6.98,
-   "fim": 7.36
+   "ini": 6.68,
+   "fim": 6.96
   },
   {
    "p": "com",
    "pont": "",
-   "ini": 7.36,
-   "fim": 7.66
+   "ini": 6.96,
+   "fim": 7.16
   },
   {
    "p": "quem",
    "pont": "",
-   "ini": 7.66,
-   "fim": 7.88
+   "ini": 7.16,
+   "fim": 7.34
   },
   {
    "p": "está",
    "pont": "",
-   "ini": 7.88,
-   "fim": 8.12
+   "ini": 7.34,
+   "fim": 7.56
   },
   {
    "p": "com",
    "pont": "",
-   "ini": 8.12,
-   "fim": 8.42
+   "ini": 7.56,
+   "fim": 7.92
   },
   {
    "p": "fome",
    "pont": ",",
-   "ini": 8.42,
-   "fim": 8.68
+   "ini": 7.92,
+   "fim": 8.28
   },
   {
    "p": "hoje",
    "pont": ",",
-   "ini": 8.92,
-   "fim": 9.14
+   "ini": 8.6,
+   "fim": 8.94
   },
   {
    "p": "perto",
@@ -162,322 +162,308 @@
    "p": "da",
    "pont": "",
    "ini": 9.48,
-   "fim": 9.7
+   "fim": 9.76
   },
   {
    "p": "sua",
    "pont": "",
-   "ini": 9.7,
-   "fim": 9.86
+   "ini": 9.76,
+   "fim": 9.94
   },
   {
    "p": "loja",
    "pont": ".",
-   "ini": 9.86,
-   "fim": 10.54
+   "ini": 9.94,
+   "fim": 10.32
   },
   {
    "p": "A",
    "pont": "",
-   "ini": 10.76,
-   "fim": 10.88
+   "ini": 10.58,
+   "fim": 10.66
   },
   {
    "p": "gente",
    "pont": "",
-   "ini": 10.88,
-   "fim": 11.18
+   "ini": 10.66,
+   "fim": 10.86
   },
   {
    "p": "cria",
    "pont": "",
-   "ini": 11.18,
-   "fim": 11.48
+   "ini": 10.86,
+   "fim": 11.1
   },
   {
    "p": "vídeos",
    "pont": "",
-   "ini": 11.48,
-   "fim": 11.88
+   "ini": 11.1,
+   "fim": 11.46
   },
   {
    "p": "pra",
    "pont": "",
-   "ini": 11.88,
-   "fim": 12.12
+   "ini": 11.46,
+   "fim": 11.68
   },
   {
    "p": "sua",
    "pont": "",
-   "ini": 12.12,
-   "fim": 12.3
+   "ini": 11.68,
+   "fim": 11.88
   },
   {
    "p": "hamburgueria",
    "pont": ",",
-   "ini": 12.3,
-   "fim": 13.0
+   "ini": 11.88,
+   "fim": 12.5
   },
   {
    "p": "testa",
    "pont": "",
-   "ini": 13.32,
-   "fim": 13.58
+   "ini": 12.72,
+   "fim": 13.06
   },
   {
    "p": "vários",
    "pont": "",
-   "ini": 13.58,
-   "fim": 13.98
+   "ini": 13.06,
+   "fim": 13.46
   },
   {
    "p": "ângulos",
    "pont": "",
-   "ini": 13.98,
-   "fim": 14.48
+   "ini": 13.46,
+   "fim": 13.88
   },
   {
    "p": "e",
    "pont": "",
-   "ini": 14.48,
-   "fim": 14.68
+   "ini": 13.88,
+   "fim": 14.08
   },
   {
    "p": "mede",
    "pont": "",
-   "ini": 14.68,
-   "fim": 14.94
+   "ini": 14.08,
+   "fim": 14.4
   },
   {
    "p": "quanto",
    "pont": "",
-   "ini": 14.94,
-   "fim": 15.22
+   "ini": 14.4,
+   "fim": 14.68
   },
   {
    "p": "custa",
    "pont": "",
-   "ini": 15.22,
-   "fim": 15.62
+   "ini": 14.68,
+   "fim": 15.2
   },
   {
    "p": "cada",
    "pont": "",
-   "ini": 15.62,
-   "fim": 15.92
+   "ini": 15.2,
+   "fim": 15.52
   },
   {
    "p": "conversa",
    "pont": "",
-   "ini": 15.92,
-   "fim": 16.46
+   "ini": 15.52,
+   "fim": 16.06
   },
   {
    "p": "que",
    "pont": "",
-   "ini": 16.46,
-   "fim": 16.72
+   "ini": 16.06,
+   "fim": 16.22
   },
   {
    "p": "chega",
    "pont": "",
-   "ini": 16.72,
-   "fim": 16.88
+   "ini": 16.22,
+   "fim": 16.38
   },
   {
    "p": "no",
    "pont": "",
-   "ini": 16.88,
-   "fim": 17.06
+   "ini": 16.38,
+   "fim": 16.54
   },
   {
    "p": "seu",
    "pont": "",
-   "ini": 17.06,
-   "fim": 17.16
+   "ini": 16.54,
+   "fim": 16.64
   },
   {
    "p": "WhatsApp",
    "pont": ".",
-   "ini": 17.16,
-   "fim": 17.64
+   "ini": 16.64,
+   "fim": 17.08
   },
   {
    "p": "E",
    "pont": "",
-   "ini": 17.64,
-   "fim": 18.38
+   "ini": 17.08,
+   "fim": 17.52
   },
   {
    "p": "quando",
    "pont": "",
-   "ini": 18.38,
-   "fim": 18.6
+   "ini": 17.52,
+   "fim": 17.7
   },
   {
    "p": "o",
    "pont": "",
-   "ini": 18.6,
-   "fim": 18.76
+   "ini": 17.7,
+   "fim": 17.74
   },
   {
    "p": "cliente",
    "pont": "",
-   "ini": 18.76,
-   "fim": 19.18
+   "ini": 17.74,
+   "fim": 18.16
   },
   {
    "p": "chama",
    "pont": ",",
-   "ini": 19.18,
-   "fim": 19.44
+   "ini": 18.16,
+   "fim": 18.44
   },
   {
    "p": "o",
    "pont": "",
-   "ini": 19.74,
-   "fim": 19.84
+   "ini": 18.74,
+   "fim": 18.84
   },
   {
    "p": "seu",
    "pont": "",
-   "ini": 19.84,
-   "fim": 20.0
+   "ini": 18.84,
+   "fim": 18.98
   },
   {
    "p": "cardápio",
    "pont": "",
-   "ini": 20.0,
-   "fim": 20.48
+   "ini": 18.98,
+   "fim": 19.42
   },
   {
    "p": "digital",
    "pont": "",
-   "ini": 20.48,
-   "fim": 20.88
+   "ini": 19.42,
+   "fim": 19.86
   },
   {
    "p": "fecha",
    "pont": "",
-   "ini": 20.88,
-   "fim": 21.28
+   "ini": 19.86,
+   "fim": 20.3
   },
   {
    "p": "o",
    "pont": "",
-   "ini": 21.28,
-   "fim": 21.46
+   "ini": 20.3,
+   "fim": 20.48
   },
   {
    "p": "pedido",
    "pont": ".",
-   "ini": 21.46,
-   "fim": 22.02
+   "ini": 20.48,
+   "fim": 20.84
   },
   {
    "p": "Tráfego",
    "pont": "",
-   "ini": 22.48,
-   "fim": 22.88
+   "ini": 21.1,
+   "fim": 21.5
   },
   {
    "p": "pago",
    "pont": "",
-   "ini": 22.88,
-   "fim": 23.16
+   "ini": 21.5,
+   "fim": 21.82
   },
   {
    "p": "por",
    "pont": "",
-   "ini": 23.16,
-   "fim": 23.4
+   "ini": 21.82,
+   "fim": 22.1
   },
   {
    "p": "R$999,99",
    "pont": "",
-   "ini": 23.4,
-   "fim": 25.48
+   "ini": 22.56,
+   "fim": 24.46
   },
   {
    "p": "por",
    "pont": "",
-   "ini": 25.48,
-   "fim": 25.98
+   "ini": 24.46,
+   "fim": 25.06
   },
   {
    "p": "mês",
    "pont": ",",
-   "ini": 25.98,
-   "fim": 26.32
+   "ini": 25.06,
+   "fim": 25.42
   },
   {
    "p": "somando",
    "pont": "",
-   "ini": 26.62,
-   "fim": 26.88
+   "ini": 25.68,
+   "fim": 25.92
   },
   {
    "p": "a",
    "pont": "",
-   "ini": 26.88,
-   "fim": 27.06
+   "ini": 25.92,
+   "fim": 26.14
   },
   {
    "p": "qualquer",
    "pont": "",
-   "ini": 27.06,
-   "fim": 27.28
+   "ini": 26.14,
+   "fim": 26.44
   },
   {
    "p": "plano",
    "pont": ".",
-   "ini": 27.28,
-   "fim": 27.62
+   "ini": 26.44,
+   "fim": 26.76
   },
   {
    "p": "Fala",
    "pont": "",
-   "ini": 27.62,
-   "fim": 28.44
+   "ini": 27.46,
+   "fim": 27.8
   },
   {
    "p": "com",
    "pont": "",
-   "ini": 28.44,
-   "fim": 28.72
+   "ini": 27.8,
+   "fim": 28.12
   },
   {
    "p": "a",
    "pont": "",
-   "ini": 28.72,
-   "fim": 28.82
+   "ini": 28.12,
+   "fim": 28.2
   },
   {
    "p": "nossa",
    "pont": "",
-   "ini": 28.82,
-   "fim": 29.08
+   "ini": 28.2,
+   "fim": 28.42
   },
   {
    "p": "equipe",
    "pont": ".",
-   "ini": 29.08,
-   "fim": 29.56
+   "ini": 28.42,
+   "fim": 28.98
   }
  ],
- "divergencias": [
-  {
-   "tipo": "trocada",
-   "esperado": "post",
-   "ouvido": "posts",
-   "similaridade": 0.89,
-   "conf": 0.7012346982955933,
-   "ini": 0.92,
-   "fim": 1.36,
-   "repetida": false,
-   "palavras": [
-    1
-   ]
-  }
- ]
+ "divergencias": []
 }

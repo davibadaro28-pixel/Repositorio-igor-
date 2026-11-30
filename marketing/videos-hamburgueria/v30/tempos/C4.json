@@ -1,497 +1,497 @@
 {
- "audio": "/tmp/claude-0/-home-user/d13e7730-b232-52a3-8613-89562454aeab/scratchpad/vid/v30/rasc/C4.wav",
- "fim_fala": 28.072343749999998,
- "fim_video": 29.67234375,
+ "audio": "/tmp/claude-0/-home-user/d13e7730-b232-52a3-8613-89562454aeab/scratchpad/vid/v30/el/escolhidas/C4.wav",
+ "fim_fala": 31.385,
+ "fim_video": 32.985,
  "cortes": [
   0.0,
-  4.66,
-  10.3,
-  13.7,
-  16.88,
-  21.82,
-  26.86,
-  29.67234375
+  4.9,
+  11.82,
+  16.42,
+  20.58,
+  24.72,
+  30.38,
+  32.985
  ],
  "palavras": [
   {
    "p": "Três",
    "pont": "",
    "ini": 0.0,
-   "fim": 0.44
+   "fim": 0.32
   },
   {
    "p": "sinais",
    "pont": "",
-   "ini": 0.44,
-   "fim": 0.9
+   "ini": 0.32,
+   "fim": 0.84
   },
   {
    "p": "de",
    "pont": "",
-   "ini": 0.9,
+   "ini": 0.84,
    "fim": 1.02
   },
   {
    "p": "que",
    "pont": "",
    "ini": 1.02,
-   "fim": 1.14
+   "fim": 1.22
   },
   {
    "p": "a",
    "pont": "",
-   "ini": 1.14,
-   "fim": 1.2
+   "ini": 1.22,
+   "fim": 1.34
   },
   {
    "p": "sua",
    "pont": "",
-   "ini": 1.2,
-   "fim": 1.34
+   "ini": 1.34,
+   "fim": 1.48
   },
   {
    "p": "hamburgueria",
    "pont": "",
-   "ini": 1.34,
-   "fim": 1.86
+   "ini": 1.48,
+   "fim": 2.08
   },
   {
    "p": "vende",
    "pont": "",
-   "ini": 1.86,
-   "fim": 2.2
+   "ini": 2.08,
+   "fim": 2.5
   },
   {
    "p": "bem",
    "pont": ",",
-   "ini": 2.2,
-   "fim": 2.56
+   "ini": 2.5,
+   "fim": 2.82
   },
   {
    "p": "mas",
    "pont": "",
-   "ini": 2.86,
-   "fim": 3.0
+   "ini": 3.0,
+   "fim": 3.24
   },
   {
    "p": "o",
    "pont": "",
-   "ini": 3.0,
-   "fim": 3.18
+   "ini": 3.24,
+   "fim": 3.4
   },
   {
    "p": "dinheiro",
    "pont": "",
-   "ini": 3.18,
-   "fim": 3.52
+   "ini": 3.4,
+   "fim": 3.76
   },
   {
    "p": "não",
    "pont": "",
-   "ini": 3.52,
-   "fim": 3.8
+   "ini": 3.76,
+   "fim": 4.2
   },
   {
    "p": "sobra",
    "pont": ".",
-   "ini": 3.8,
-   "fim": 4.58
+   "ini": 4.2,
+   "fim": 5.02
   },
   {
    "p": "Um",
    "pont": ":",
-   "ini": 4.78,
-   "fim": 4.92
+   "ini": 5.02,
+   "fim": 5.44
   },
   {
    "p": "você",
    "pont": "",
-   "ini": 4.92,
-   "fim": 5.24
+   "ini": 5.74,
+   "fim": 6.08
   },
   {
    "p": "não",
    "pont": "",
-   "ini": 5.24,
-   "fim": 5.54
+   "ini": 6.08,
+   "fim": 6.52
   },
   {
    "p": "sabe",
    "pont": "",
-   "ini": 5.54,
-   "fim": 5.78
+   "ini": 6.52,
+   "fim": 6.8
   },
   {
    "p": "quanto",
    "pont": "",
-   "ini": 5.78,
-   "fim": 6.12
+   "ini": 6.8,
+   "fim": 7.28
   },
   {
    "p": "custa",
    "pont": "",
-   "ini": 6.12,
-   "fim": 6.52
+   "ini": 7.28,
+   "fim": 7.66
   },
   {
    "p": "o",
    "pont": "",
-   "ini": 6.52,
-   "fim": 6.6
+   "ini": 7.66,
+   "fim": 7.78
   },
   {
    "p": "seu",
    "pont": "",
-   "ini": 6.6,
-   "fim": 6.8
+   "ini": 7.78,
+   "fim": 7.96
   },
   {
    "p": "lanche",
    "pont": ".",
-   "ini": 6.8,
-   "fim": 7.62
+   "ini": 7.96,
+   "fim": 8.54
   },
   {
    "p": "Sem",
    "pont": "",
-   "ini": 7.76,
-   "fim": 8.0
+   "ini": 8.72,
+   "fim": 8.94
   },
   {
    "p": "ficha",
    "pont": "",
-   "ini": 8.0,
-   "fim": 8.3
+   "ini": 8.94,
+   "fim": 9.24
   },
   {
    "p": "técnica",
    "pont": ",",
-   "ini": 8.3,
-   "fim": 8.8
+   "ini": 9.24,
+   "fim": 9.78
   },
   {
    "p": "o",
    "pont": "",
-   "ini": 9.04,
-   "fim": 9.16
+   "ini": 10.1,
+   "fim": 10.28
   },
   {
    "p": "preço",
    "pont": "",
-   "ini": 9.16,
-   "fim": 9.36
+   "ini": 10.28,
+   "fim": 10.58
   },
   {
    "p": "é",
    "pont": "",
-   "ini": 9.36,
-   "fim": 9.6
+   "ini": 10.58,
+   "fim": 11.02
   },
   {
    "p": "chute",
    "pont": ".",
-   "ini": 9.6,
-   "fim": 9.92
+   "ini": 11.02,
+   "fim": 11.74
   },
   {
    "p": "Dois",
    "pont": ":",
-   "ini": 10.42,
-   "fim": 10.78
+   "ini": 11.94,
+   "fim": 12.5
   },
   {
    "p": "o",
    "pont": "",
-   "ini": 10.84,
-   "fim": 10.94
+   "ini": 12.82,
+   "fim": 13.02
   },
   {
    "p": "pão",
    "pont": "",
-   "ini": 10.94,
-   "fim": 11.12
+   "ini": 13.02,
+   "fim": 13.3
   },
   {
    "p": "acaba",
    "pont": "",
-   "ini": 11.12,
-   "fim": 11.4
+   "ini": 13.3,
+   "fim": 13.64
   },
   {
    "p": "no",
    "pont": "",
-   "ini": 11.4,
-   "fim": 11.58
+   "ini": 13.64,
+   "fim": 13.92
   },
   {
    "p": "meio",
    "pont": "",
-   "ini": 11.58,
-   "fim": 11.7
+   "ini": 13.92,
+   "fim": 14.14
   },
   {
    "p": "da",
    "pont": "",
-   "ini": 11.7,
-   "fim": 11.98
+   "ini": 14.14,
+   "fim": 14.46
   },
   {
    "p": "sexta",
    "pont": ",",
-   "ini": 11.98,
-   "fim": 12.3
+   "ini": 14.46,
+   "fim": 14.86
   },
   {
    "p": "e",
    "pont": "",
-   "ini": 12.3,
-   "fim": 12.52
+   "ini": 14.86,
+   "fim": 15.14
   },
   {
    "p": "ninguém",
    "pont": "",
-   "ini": 12.52,
-   "fim": 12.86
+   "ini": 15.14,
+   "fim": 15.58
   },
   {
    "p": "avisou",
    "pont": ".",
-   "ini": 12.86,
-   "fim": 13.44
+   "ini": 15.58,
+   "fim": 16.4
   },
   {
    "p": "Três",
    "pont": ":",
-   "ini": 13.82,
-   "fim": 14.22
+   "ini": 16.54,
+   "fim": 17.14
   },
   {
    "p": "no",
    "pont": "",
-   "ini": 14.3,
-   "fim": 14.44
+   "ini": 17.42,
+   "fim": 17.62
   },
   {
    "p": "fim",
    "pont": "",
-   "ini": 14.44,
-   "fim": 14.6
+   "ini": 17.62,
+   "fim": 17.82
   },
   {
    "p": "da",
    "pont": "",
-   "ini": 14.6,
-   "fim": 14.84
+   "ini": 17.82,
+   "fim": 18.04
   },
   {
    "p": "noite",
    "pont": ",",
-   "ini": 14.84,
-   "fim": 15.14
+   "ini": 18.04,
+   "fim": 18.44
   },
   {
    "p": "o",
    "pont": "",
-   "ini": 15.24,
-   "fim": 15.38
+   "ini": 18.62,
+   "fim": 18.78
   },
   {
    "p": "caixa",
    "pont": "",
-   "ini": 15.38,
-   "fim": 15.6
+   "ini": 18.78,
+   "fim": 19.16
   },
   {
    "p": "nunca",
    "pont": "",
-   "ini": 15.6,
-   "fim": 15.94
+   "ini": 19.16,
+   "fim": 19.72
   },
   {
    "p": "bate",
    "pont": ".",
-   "ini": 15.94,
-   "fim": 16.32
+   "ini": 19.72,
+   "fim": 20.2
   },
   {
    "p": "Viu",
    "pont": "",
-   "ini": 17.0,
-   "fim": 17.18
+   "ini": 20.7,
+   "fim": 20.84
   },
   {
    "p": "dois",
    "pont": "",
-   "ini": 17.18,
-   "fim": 17.52
+   "ini": 20.84,
+   "fim": 21.08
   },
   {
    "p": "desses",
    "pont": "?",
-   "ini": 17.52,
-   "fim": 17.9
+   "ini": 21.08,
+   "fim": 21.52
   },
   {
    "p": "O",
    "pont": "",
-   "ini": 18.6,
-   "fim": 18.86
+   "ini": 21.84,
+   "fim": 22.16
   },
   {
    "p": "problema",
    "pont": "",
-   "ini": 18.86,
-   "fim": 19.3
+   "ini": 22.16,
+   "fim": 22.54
   },
   {
    "p": "não",
    "pont": "",
-   "ini": 19.3,
-   "fim": 19.54
+   "ini": 22.54,
+   "fim": 22.88
   },
   {
    "p": "é",
    "pont": "",
-   "ini": 19.54,
-   "fim": 19.74
+   "ini": 22.88,
+   "fim": 23.1
   },
   {
    "p": "venda",
    "pont": ".",
-   "ini": 19.74,
-   "fim": 20.24
+   "ini": 23.1,
+   "fim": 23.54
   },
   {
    "p": "É",
    "pont": "",
-   "ini": 20.24,
-   "fim": 20.9
+   "ini": 23.54,
+   "fim": 24.08
   },
   {
    "p": "controle",
    "pont": ".",
-   "ini": 20.9,
-   "fim": 21.3
+   "ini": 24.08,
+   "fim": 24.52
   },
   {
    "p": "O",
    "pont": "",
-   "ini": 21.94,
-   "fim": 22.14
+   "ini": 24.84,
+   "fim": 25.06
   },
   {
    "p": "nosso",
    "pont": "",
-   "ini": 22.14,
-   "fim": 22.36
+   "ini": 25.06,
+   "fim": 25.3
   },
   {
    "p": "sistema",
    "pont": "",
-   "ini": 22.36,
-   "fim": 22.74
+   "ini": 25.3,
+   "fim": 25.78
   },
   {
    "p": "mostra",
    "pont": "",
-   "ini": 22.74,
-   "fim": 23.14
+   "ini": 25.78,
+   "fim": 26.14
   },
   {
    "p": "o",
    "pont": "",
-   "ini": 23.14,
-   "fim": 23.26
+   "ini": 26.14,
+   "fim": 26.28
   },
   {
    "p": "custo",
    "pont": "",
-   "ini": 23.26,
-   "fim": 23.58
+   "ini": 26.28,
+   "fim": 26.68
   },
   {
    "p": "de",
    "pont": "",
-   "ini": 23.58,
-   "fim": 23.76
+   "ini": 26.68,
+   "fim": 26.98
   },
   {
    "p": "cada",
    "pont": "",
-   "ini": 23.76,
-   "fim": 23.94
+   "ini": 26.98,
+   "fim": 27.24
   },
   {
    "p": "lanche",
    "pont": ",",
-   "ini": 23.94,
-   "fim": 24.4
+   "ini": 27.24,
+   "fim": 27.76
   },
   {
    "p": "avisa",
    "pont": "",
-   "ini": 24.72,
-   "fim": 24.92
+   "ini": 28.12,
+   "fim": 28.3
   },
   {
    "p": "o",
    "pont": "",
-   "ini": 24.92,
-   "fim": 25.16
+   "ini": 28.3,
+   "fim": 28.58
   },
   {
    "p": "estoque",
    "pont": "",
-   "ini": 25.16,
-   "fim": 25.44
+   "ini": 28.58,
+   "fim": 28.98
   },
   {
    "p": "e",
    "pont": "",
-   "ini": 25.44,
-   "fim": 25.6
+   "ini": 28.98,
+   "fim": 29.28
   },
   {
    "p": "fecha",
    "pont": "",
-   "ini": 25.6,
-   "fim": 25.8
+   "ini": 29.28,
+   "fim": 29.58
   },
   {
    "p": "o",
    "pont": "",
-   "ini": 25.8,
-   "fim": 26.0
+   "ini": 29.58,
+   "fim": 29.63
   },
   {
    "p": "caixa",
    "pont": ".",
-   "ini": 26.0,
-   "fim": 26.34
+   "ini": 29.58,
+   "fim": 30.2
   },
   {
    "p": "Fala",
    "pont": "",
-   "ini": 26.98,
-   "fim": 27.22
+   "ini": 30.5,
+   "fim": 30.7
   },
   {
    "p": "com",
    "pont": "",
-   "ini": 27.22,
-   "fim": 27.46
+   "ini": 30.7,
+   "fim": 30.88
   },
   {
    "p": "a",
    "pont": "",
-   "ini": 27.46,
-   "fim": 27.64
+   "ini": 30.88,
+   "fim": 30.98
   },
   {
    "p": "gente",
    "pont": ".",
-   "ini": 27.64,
-   "fim": 28.0
+   "ini": 30.98,
+   "fim": 31.28
   }
  ],
  "divergencias": [
@@ -500,37 +500,26 @@
    "esperado": "sexta",
    "ouvido": "cesta",
    "similaridade": 0.8,
-   "conf": 0.9410429298877716,
-   "ini": 11.98,
-   "fim": 12.3,
+   "conf": 0.9444107115268707,
+   "ini": 14.46,
+   "fim": 14.86,
    "repetida": false,
    "palavras": [
     37
    ]
   },
   {
-   "tipo": "trocada",
-   "esperado": "venda",
-   "ouvido": "vendas.",
-   "similaridade": 0.91,
-   "conf": 0.8318277299404144,
-   "ini": 19.74,
-   "fim": 20.24,
+   "tipo": "faltando",
+   "esperado": "o",
+   "ouvido": "",
+   "similaridade": 0.0,
+   "conf": null,
+   "ini": null,
+   "fim": null,
    "repetida": false,
    "palavras": [
-    57
+    74
    ]
-  },
-  {
-   "tipo": "a mais",
-   "esperado": "",
-   "ouvido": "Obrigado por assistir!",
-   "similaridade": 0.0,
-   "conf": 0.26097872853279114,
-   "ini": 28.0,
-   "fim": 28.06,
-   "repetida": false,
-   "palavras": []
   }
  ]
 }

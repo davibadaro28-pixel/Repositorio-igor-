@@ -85,10 +85,11 @@ V = {
     'C3': {
         'titulo': 'Do clique à entrega', 'paleta': None, 'musica': 'pop',
         'voz': {'elevenlabs': ('gHd1exuPmjC5yOMlzA9t', 'Cajó - Natural, Articulate Brazilian'), 'kokoro': 'pm_alex'},
-        'fala': '[warmly] Olha o caminho de um pedido no seu delivery. O cliente abre o seu link e escolhe o lanche: ponto da carne, adicional de '
-                'bacon, batata grande. Escolhe o bairro, e a taxa de entrega entra sozinha. Paga no Pix. Na mesma hora, o pedido apita no seu '
-                'painel. A cozinha vê na tela e marca como pronto. O motoboy recebe a rota e o valor. E o cliente acompanha tudo pelo celular. '
-                'Teste esse mesmo sistema agora, no nosso site.',
+        # reticências seguram o ritmo da Cajó (sem elas a voz passa de 8 sílabas/s e o vídeo fica com 26 s)
+        'fala': '[warmly] Olha… o caminho de um pedido no seu delivery. O cliente abre o seu link e escolhe o lanche: ponto da carne, adicional de '
+                'bacon, batata grande. Escolhe o bairro… e a taxa de entrega entra sozinha. Paga no Pix. Na mesma hora, o pedido apita no seu '
+                'painel. A cozinha vê na tela… e marca como pronto. O motoboy recebe a rota… e o valor. E o cliente acompanha tudo… pelo '
+                'celular. Teste esse mesmo sistema agora, no nosso site.',
         'cenas': [
             {'ancora': 'Olha o caminho', 'tipo': 'texto', 'texto': 'Do clique à entrega, *em tempo real.*', 'etiqueta': 'Sistema real · dados de demonstração', 'sem_legenda': True},
             {'ancora': 'O cliente abre', 'tipo': 'celular', 'telas': [
@@ -137,7 +138,7 @@ V = {
         'fala': '[confident] Impulsionar post não é tráfego pago. O botão azul compra curtida, não pedido. Tráfego de verdade fala com quem está com '
                 'fome, hoje, perto da sua loja. A gente cria vídeos pra sua hamburgueria, testa vários ângulos e mede quanto custa cada conversa '
                 'que chega no seu WhatsApp. E quando o cliente chama, o seu cardápio digital fecha o pedido. Tráfego pago por R$ 999,99 por mês, '
-                'somando a qualquer plano. Fala com a nossa equipe.',
+                'somando a qualquer plano. [slowly] Fala com a nossa equipe.',   # sem [slowly] o fechamento sai a 10 sílabas/s
         'cenas': [
             {'ancora': 'Impulsionar post', 'tipo': 'botao', 'texto': 'Impulsionar *não é* tráfego pago.', 'foto': 'smash-duplo', 'carimbo': 'curtida ≠ pedido',
              'ancora_carimbo': 'compra curtida', 'sem_legenda': True},

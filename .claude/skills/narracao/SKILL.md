@@ -54,6 +54,8 @@ terminar 0,35 s antes do corte: o texto precisa estar perto do tamanho certo, e 
   (`account_get_usage`), escolha a voz com `creative_list_voices` (idioma `pt`), gere **uma frase por chamada** com o
   texto que o `texto_falado.py --motor elevenlabs` devolveu, acompanhe com `creative_get_flow_run_status` e baixe os áudios
   como `01.mp3`, `02.mp3`…
+  Se o conector estiver em outro espaço de trabalho (sem crédito) ou faltar, use a API com a chave do espaço certo:
+  `scripts/gerar_elevenlabs.py` (seção "Pela API" do `references/elevenlabs.md`).
 - **Kokoro (grátis, local, bem mais natural que o Piper):** a opção grátis padrão. Vozes pt-BR `pm_alex` (masculina,
   a mais estável), `pf_dora` (feminina) e `pm_santa` (masculina, mais grave e irregular).
   ```bash

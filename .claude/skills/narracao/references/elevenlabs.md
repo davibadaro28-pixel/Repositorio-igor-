@@ -50,3 +50,32 @@ creative_get_flow_run_status(flow_id, session_ids)   # repita, esperando poll_af
   de 0,1 a 0,3 dá mais emoção; `speed` de 0,9 a 1,1 controla a velocidade.
 - **Pronúncia errada:** no v4/v3, troque a palavra pela pronúncia em IPA entre barras (`/ʁe.ˈaw/`); nos outros, reescreva
   como se fala. Gere de novo só aquela frase.
+
+### O que funcionou na prática (5 anúncios de 30 s, eleven_v4)
+
+- **Fala corrida (> 8 sílabas/s em várias frases):** `[slowly]` no começo ajudou pouco (de 64 para 77). Reticências
+  nas frases que correram (`Escolhe o bairro… e a taxa…`) resolveram (91) e deram 2 s a mais de narração.
+- **Fechamento atropelado** ("Fala com a nossa equipe" a 10 sílabas/s): `[pause]` antes não resolve; `[slowly]` só
+  antes da última frase resolve, mas a versão pode errar outro trecho.
+- **Emendar versões:** quando uma versão acerta o começo e outra o fim, corte as duas no meio de um silêncio entre
+  frases (`silencedetect=noise=-38dB:d=0.12`), deixe ~0,2 s de cada lado e junte com fades de 30 ms. Mesma voz e mesmo
+  modelo não deixam emenda audível. Avalie de novo o arquivo emendado.
+- **Narração inteira numa chamada** dá a fala mais contínua; o tempo de cada cena sai das palavras da transcrição
+  (âncoras), não de janelas fixas.
+
+## Pela API (sem o conector)
+
+O conector fica preso ao espaço de trabalho escolhido ao conectar; nenhuma ferramenta troca de espaço. Se os créditos
+estão em outro espaço, gere com a chave de API criada nesse espaço (Developers → API Keys, com Text to Speech, Voices e
+Models). Peça a chave pelo formulário seguro do ambiente, se houver; nunca grave a chave no repositório nem em logs.
+
+```bash
+ELEVENLABS_API_KEY=... python3 scripts/gerar_elevenlabs.py --voz <voice_id> --texto fala.txt --saida takes/C1 \
+    --versoes 2 --modelo eleven_v4 --adicionar
+```
+
+- Saldo: `GET /v1/user/subscription` (`character_limit - character_count`). Modelos: `GET /v1/models`.
+- Vozes da biblioteca pública dão `voice_not_found` até entrarem em "My Voices": `--adicionar` procura em
+  `/v1/shared-voices` e adiciona (ocupa uma vaga de voz).
+- Usa `/text-to-speech/{voz}/with-timestamps`: além do áudio, grava o alinhamento por caractere (`*.alinhamento.json`).
+- Mesmo texto com sementes diferentes (`--semente`) dá versões diferentes; o v4 não tem `speed`.
