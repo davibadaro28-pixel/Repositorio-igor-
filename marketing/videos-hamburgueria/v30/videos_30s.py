@@ -180,7 +180,7 @@ V = {
                 T('No sistema da', 'd_clientes', foco=[0.19, 0.25, 0.7, 0.45]),
                 T('tudo o que', 'd_clientes', foco=[0.55, 0.26, 0.44, 0.5])]},
             {'ancora': 'Com um toque', 'tipo': 'painel', 'telas': [
-                T('Com um toque', 'd_sumidos', foco=pad(CX['clientes_abas'], 0.02, 0.06), destaque={'caixa': CX['clientes_sumidos'], 'rotulo': 'Sumidos'}),
+                T('Com um toque', 'd_clientes', foco=pad(CX['clientes_abas'], 0.02, 0.06), destaque={'caixa': CX['clientes_sumidos'], 'rotulo': 'Sumidos'}),
                 T('quem faz aniversário', 'd_aniversariantes', foco=pad(CX['aniv_tabela'], 0.01, 0.04))]},
             {'ancora': 'Aí é só', 'tipo': 'painel', 'telas': [
                 T('Aí é só', 'd_aniversariantes', foco=[0.6, 0.25, 0.39, 0.45]),
