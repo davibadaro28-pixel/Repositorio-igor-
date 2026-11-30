@@ -67,6 +67,13 @@ creative_get_flow_run_status(flow_id, session_ids)   # repita, esperando poll_af
   de palavras assim não se corrigem gerando de novo: reescreva a frase ("e não no chute").
 - **Frases curtíssimas criadas por reticências** ("O horário de pico… pra escalar a equipe") viram duas frases de 6 a 8 sílabas e a
   medida de ritmo delas fica imprecisa (aparecem como "corrida"). Prefira alongar a frase com uma vírgula.
+- **"Tá com cara de propaganda"** (vídeo de perfil, não anúncio): troque voz de locutor ("Announcer", "Ads") por voz
+  descrita como "casual", "conversational" ou "everyday", e reescreva o texto em primeira pessoa, com frases de tamanhos
+  diferentes e emendas de conversa ("Primeiro…", "Aí vem…", "No fim das contas…"), sem bordão. Gere o mesmo trecho com 3 ou
+  4 vozes e deixe o usuário escolher: timbre é gosto.
+- **"Tá robótico"** com uma voz que o usuário gostou: meça as pausas entre as frases (`pausas_entre_frases` no
+  relatorio.json). Se ficam todas entre 0,25 e 0,5 s (variação < 25%), rode `respirar.py`. Esticar a voz com `rubberband`
+  piorou a impressão; `stability` menor (0,0 a 0,3) quase não mudou o ritmo.
 - **Diálogo com duas vozes:** `gerar_elevenlabs.py --dialogo dialogo.json` usa `/text-to-dialogue` e gera a conversa inteira numa
   chamada, com a troca de turno natural; avalie com o roteiro completo (as falas juntas, uma por linha) como numa narração comum.
 - **Narração inteira numa chamada** dá a fala mais contínua; o tempo de cada cena sai das palavras da transcrição

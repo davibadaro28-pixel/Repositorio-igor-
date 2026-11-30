@@ -54,6 +54,10 @@ terminar 0,35 s antes do corte: o texto precisa estar perto do tamanho certo, e 
   (`account_get_usage`), escolha a voz com `creative_list_voices` (idioma `pt`), gere **uma frase por chamada** com o
   texto que o `texto_falado.py --motor elevenlabs` devolveu, acompanhe com `creative_get_flow_run_status` e baixe os áudios
   como `01.mp3`, `02.mp3`…
+  **Soou robótico mesmo com boa voz?** Quase sempre são as pausas: todas do mesmo tamanho (0,3 a 0,5 s). Rode
+  `scripts/respirar.py --audio narracao.mp3 --roteiro fala.txt --saida narracao_respirada.wav`: ele corta no silêncio
+  entre as frases e remonta com pausas variadas (curtas numa lista, maiores depois de "deixa eu te contar", antes de
+  fechar e depois de pergunta), sem esticar a voz. Não use `atempo`/`rubberband` para "desacelerar": deixa som de processado.
   Se o conector estiver em outro espaço de trabalho (sem crédito) ou faltar, use a API com a chave do espaço certo:
   `scripts/gerar_elevenlabs.py` (seção "Pela API" do `references/elevenlabs.md`).
 - **Kokoro (grátis, local, bem mais natural que o Piper):** a opção grátis padrão. Vozes pt-BR `pm_alex` (masculina,

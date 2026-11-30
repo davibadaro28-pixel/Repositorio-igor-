@@ -56,6 +56,7 @@ def main():
     ap.add_argument('--modelo', default='eleven_v4')
     ap.add_argument('--formato', default='mp3_44100_192')
     ap.add_argument('--semente', type=int, default=11)
+    ap.add_argument('--estabilidade', type=float, help='voice_settings.stability: menor = entonação mais variada (0 a 1)')
     ap.add_argument('--chave-arquivo')
     ap.add_argument('--adicionar', action='store_true', help='adiciona a voz da biblioteca ao espaço, se faltar')
     a = ap.parse_args()
@@ -83,7 +84,8 @@ def main():
                         'seed': a.semente + 101 * k}, {'output_format': a.formato})
         else:
             r = chamar(chave, 'POST', f'/text-to-speech/{a.voz}/with-timestamps',
-                       {'text': texto, 'model_id': a.modelo, 'seed': a.semente + 101 * k},
+                       {'text': texto, 'model_id': a.modelo, 'seed': a.semente + 101 * k,
+                        **({'voice_settings': {'stability': a.estabilidade}} if a.estabilidade is not None else {})},
                        {'output_format': a.formato})
         ext = a.formato.split('_')[0]
         arq = Path(f'{a.saida}{letra}.{ext}')

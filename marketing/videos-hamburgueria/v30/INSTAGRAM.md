@@ -1,18 +1,20 @@
 # 3 vídeos para o Instagram da Sua Hamburgueria (orgânico)
 
-Série de apresentação da empresa: mesma voz (Diego), mesma paleta (grafite e brasa) e o mesmo pedido no final (link da bio).
-Não são anúncios: são os vídeos para quem chega no perfil entender, em 30 segundos cada, quem somos, como funciona e quanto custa.
+Série de apresentação da empresa, em tom de conversa (primeira pessoa, sem cara de anúncio): mesma voz (Davi), mesma paleta
+(grafite e brasa) e o mesmo pedido no final (link da bio).
+Não são anúncios: são os vídeos para quem chega no perfil entender, em menos de um minuto cada, quem somos, como funciona e quanto custa.
 
 **Sugestão:** publique os 3 como Reels, um por dia, nesta ordem, e depois **fixe os 3 no topo do perfil** (o Instagram deixa fixar
 até 3 posts). Quem vem de um anúncio e abre o perfil vê a empresa explicada logo de cara. Compartilhe cada Reel nos Stories no dia
 em que publicar.
 
-## 1. O que é a Sua Hamburgueria (32 s)
+## 1. O que é a Sua Hamburgueria (35 s)
 
-> Prazer, nós somos a Sua Hamburgueria. Uma empresa feita só pra hamburguerias. A gente junta, num lugar só, tudo o que o seu delivery
-> precisa pra receber pedido, organizar a cozinha e vender sem comissão. O cardápio digital, onde o cliente pede pelo seu link. O sistema
-> de gestão, com pedidos, cozinha, caixa e estoque. O site da sua loja, com a sua marca. E o tráfego pago, pra levar o seu lanche a quem
-> está com fome, perto de você. Você cuida do lanche. A gente cuida do resto. Conheça no link da bio.
+> Oi! A gente é a Sua Hamburgueria. Deixa eu te contar o que a gente faz. Basicamente, a gente trabalha só com hamburgueria, e junta
+> num lugar só tudo o que o seu delivery precisa. Primeiro, o cardápio digital: é o link onde o seu cliente faz o pedido, e você não
+> paga comissão. Aí vem o sistema, que organiza os pedidos, a cozinha, o caixa e o estoque. Tem também o site da sua loja. E o tráfego
+> pago, que é a gente cuidando dos anúncios pra sua loja aparecer pra quem tá com fome ali perto. No fim das contas, você cuida do
+> lanche, e a gente cuida do resto. O link tá na bio.
 
 **Legenda do post:**
 
@@ -30,12 +32,13 @@ em que publicar.
 >
 > #hamburgueria #hamburgueriaartesanal #delivery #cardapiodigital #sistemaparadelivery #donodehamburgueria #smashburger
 
-## 2. Como funciona na prática (31 s)
+## 2. Como funciona na prática (34 s)
 
-> Quer ver como a Sua Hamburgueria funciona na prática? Começa no anúncio: a gente cria os vídeos e mostra a sua loja pra quem está com
-> fome, perto de você. O cliente chama no WhatsApp e recebe o link do seu cardápio. Escolhe o lanche, os adicionais, e paga no Pix. O
-> pedido apita no painel. A cozinha vê na tela. E o motoboy sai com a rota. No fim do dia, o relatório mostra quanto vendeu e por qual
-> canal. Tudo conectado, do anúncio à entrega. Quer isso na sua loja? Chama a gente pelo link da bio.
+> Quer ver como funciona na prática? Vou te mostrar o caminho de um pedido, do começo ao fim. Começa no anúncio. A gente faz os vídeos
+> e mostra a sua loja pra quem tá com fome ali perto. Aí o cliente chama no WhatsApp, e você manda o link do cardápio. Ele escolhe o
+> lanche, coloca um bacon, paga no Pix, e pronto. Na hora, o pedido apita no seu painel. A cozinha já vê na tela, e o motoboy sai com
+> a rota. E no fim do dia, você vê quanto vendeu e por onde veio cada pedido. É tudo ligado. Quer ver isso com o seu cardápio? Me
+> chama pelo link da bio.
 
 **Legenda do post:**
 
@@ -53,12 +56,12 @@ em que publicar.
 >
 > #hamburgueria #delivery #cardapiodigital #pedidoonline #gestaoderestaurante #trafegopago #donodehamburgueria
 
-## 3. Planos (35 s)
+## 3. Planos (42 s)
 
-> Quanto custa ter a Sua Hamburgueria? Tem plano pra cada momento da sua loja. Só o cardápio digital sai por R$ 199,90 por mês. O
-> sistema completo, com cardápio em site, R$ 299,90. Com app próprio e o ícone da sua loja no celular do cliente, R$ 599,90. E o
-> tráfego pago soma a qualquer plano, por R$ 999,99. Tudo mensal, sem comissão por pedido. E a gente monta o seu cardápio com as suas
-> fotos e os seus preços. Chama no WhatsApp pelo link da bio.
+> Vamos falar de preço? Vou ser direto com você. Se você quer só o cardápio digital, fica R$ 199,90 por mês. Se quer o sistema
+> completo, com caixa, cozinha, estoque e o cardápio em site, aí é R$ 299,90. Quer também o app, com o ícone da sua loja no celular do
+> cliente? R$ 599,90. O tráfego pago é à parte: R$ 999,99, e dá pra somar com qualquer plano. Tudo mensal, e sem comissão nenhuma por
+> pedido. Ah, e o cardápio a gente monta pra você, com as suas fotos e os seus preços. Ficou alguma dúvida? Me chama pelo link da bio.
 
 **Legenda do post:**
 
@@ -83,5 +86,6 @@ em que publicar.
 
 ## Narração
 
-ElevenLabs (eleven_v4), voz "Diego - Confident Announcer", duas versões de cada, avaliadas com a skill de narração:
-vídeo 1 nota 97, vídeo 2 nota 91, vídeo 3 nota 97.
+ElevenLabs (eleven_v4), voz "Davi Andrei", escolhida entre 4 vozes de conversa. Para não soar robótico, as pausas entre as
+frases foram refeitas com o `respirar.py` da skill de narração: curtas dentro de uma lista, maiores depois de "deixa eu te
+contar", antes de fechar e depois de pergunta, sem esticar a voz.
