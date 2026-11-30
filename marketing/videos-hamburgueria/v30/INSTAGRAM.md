@@ -76,10 +76,10 @@ em que publicar.
 
 ## Arquivos
 
-- `Reels 9x16 (1080x1920)`: para publicar como Reels (é o formato principal).
+- `Reels e Stories 9x16 (1080x1920)`: para publicar como Reels (é o formato principal).
 - `Feed 4x5 (1080x1350)`: se preferir publicar no feed como vídeo.
 - `Capas`: o primeiro quadro com o título inteiro, para usar como capa do Reels (no app: "Editar capa" → "Adicionar da galeria").
-  No grade do perfil o Instagram corta a capa ao centro; o título está na área que aparece.
+  Na grade do perfil o Instagram corta a capa ao centro; o título está na área que aparece.
 
 ## Narração
 
