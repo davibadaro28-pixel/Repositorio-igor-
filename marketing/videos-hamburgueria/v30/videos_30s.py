@@ -299,6 +299,82 @@ V = {
         ],
         'extras': [{'tipo': 'badge', 'texto': '1', 'cena': 1}, {'tipo': 'badge', 'texto': '2', 'cena': 2}, {'tipo': 'badge', 'texto': '3', 'cena': 3}],
     },
+    # ------------------------------------------------------------------ Instagram (orgânico): série institucional, mesma voz e paleta
+    'I1': {
+        'titulo': 'O que é a Sua Hamburgueria', 'paleta': None, 'musica': 'house',
+        'voz': {'elevenlabs': ('rpNe0HOx7heUulPiOEaG', 'Diego - Confident Announcer'), 'kokoro': 'pm_alex'},
+        'fala': '[confident] Prazer, nós somos a Sua Hamburgueria. Uma empresa feita só pra hamburguerias. A gente junta, num lugar só, tudo o '
+                'que o seu delivery precisa pra receber pedido, organizar a cozinha e vender sem comissão. O cardápio digital, onde o cliente '
+                'pede pelo seu link. O sistema de gestão, com pedidos, cozinha, caixa e estoque. O site da sua loja, com a sua marca. E o '
+                'tráfego pago, pra levar o seu lanche a quem está com fome, perto de você. Você cuida do lanche. A gente cuida do resto. '
+                'Conheça no link da bio.',
+        'cenas': [
+            {'ancora': 'Prazer, nós', 'tipo': 'texto', 'texto': 'Prazer, nós somos a *Sua Hamburgueria.*', 'etiqueta': 'Quem somos', 'sem_legenda': True},
+            {'ancora': 'Uma empresa feita', 'tipo': 'texto', 'texto': 'Feita *só para hamburguerias.*', 'foto': 'smash-duplo', 'sem_legenda': True},
+            {'ancora': 'A gente junta', 'tipo': 'lista', 'texto': 'Tudo num *lugar só:*', 'icone': 'ok',
+             'itens': ['Receber pedido', 'Organizar a cozinha', 'Vender sem comissão'],
+             'ancoras_itens': ['receber pedido', 'organizar a cozinha', 'vender sem comissão'], 'leg_y': 1560},
+            {'ancora': 'O cardápio digital', 'tipo': 'celular', 'telas': [T('O cardápio digital', 'p01_menu', toque=True), T('pelo seu link', 'p02_produto', toque=True)]},
+            {'ancora': 'O sistema de gestão', 'tipo': 'painel', 'telas': [
+                T('O sistema de gestão', 'd_pedidos_depois'), T('cozinha, caixa', 'k01_cozinha', foco=COZ), T('e estoque', 'd_estoque', foco=[0.19, 0.14, 0.62, 0.5])]},
+            {'ancora': 'O site da sua', 'tipo': 'painel', 'telas': [T('O site da sua', 'site_desktop'), T('com a sua marca', 'site_desktop', foco=[0.12, 0.0, 0.76, 0.4])]},
+            {'ancora': 'E o tráfego', 'tipo': 'carrossel', 'rot': RT_ANUNCIO, 'telas': [
+                {'img': 'ad_V07', 'legenda': 'Vídeos *da sua loja*'}, {'img': 'ad_V22', 'legenda': 'Para quem está *com fome*'}, {'img': 'ad_V29', 'legenda': 'Perto *de você*'}]},
+            {'ancora': 'Você cuida', 'tipo': 'texto', 'texto': 'Você cuida do *lanche.* A gente cuida *do resto.*', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'Conheça no link', 'tipo': 'marca', 'linha': 'Cardápio, sistema, site e tráfego para hamburguerias', 'botao': 'Conheça no link da bio',
+             'rodape': 'Fale com a gente no WhatsApp', 'leg_y': 1290},
+        ],
+    },
+    'I2': {
+        'titulo': 'Como funciona na prática', 'paleta': None, 'musica': 'pop',
+        'voz': {'elevenlabs': ('rpNe0HOx7heUulPiOEaG', 'Diego - Confident Announcer'), 'kokoro': 'pm_alex'},
+        'fala': '[warmly] Quer ver como a Sua Hamburgueria funciona na prática? Começa no anúncio: a gente cria os vídeos e mostra a sua loja '
+                'pra quem está com fome, perto de você. O cliente chama no WhatsApp e recebe o link do seu cardápio. Escolhe o lanche, os '
+                'adicionais, e paga no Pix. O pedido apita no painel. A cozinha vê na tela. E o motoboy sai com a rota. No fim do dia, o '
+                'relatório mostra quanto vendeu e por qual canal. Tudo conectado, do anúncio à entrega. Quer isso na sua loja? Chama a gente '
+                'pelo link da bio.',
+        'cenas': [
+            {'ancora': 'Quer ver como', 'tipo': 'texto', 'texto': 'Como funciona *na prática*', 'etiqueta': 'Sua Hamburgueria', 'sem_legenda': True},
+            {'ancora': 'Começa no anúncio', 'tipo': 'carrossel', 'rot': RT_ANUNCIO, 'telas': [
+                {'img': 'ad_V07', 'legenda': 'Começa *no anúncio*'}, {'img': 'ad_V22', 'legenda': 'Vídeos *da sua loja*'}, {'img': 'ad_V29', 'legenda': 'Para quem está *perto*'}]},
+            {'ancora': 'O cliente chama', 'tipo': 'chat', 'nome': 'cliente.novo', 'msgs': [['r', 'Oi! Vi o anúncio de vocês 😋'], ['l', 'Oi! Pede pelo link 👇']],
+             'ancoras_itens': ['O cliente chama', 'e recebe o link'], 'leg_y': 1420},
+            {'ancora': 'Escolhe o lanche', 'tipo': 'celular', 'telas': [
+                T('Escolhe o lanche', 'p01_menu', toque=True), T('os adicionais', 'p04_bacon', toque=True), T('paga no Pix', 'p11_pagamento', zoom={'x': 0.4, 'y': 0.74, 's': 1.8})]},
+            {'ancora': 'O pedido apita', 'tipo': 'painel', 'telas': [
+                T('O pedido apita', 'd_pedidos_depois', foco=pad(NOVO, 0.03, 0.04), destaque={'caixa': NOVO, 'rotulo': 'Pedido novo'}, som='ding'),
+                T('A cozinha vê', 'k01_cozinha', foco=COZ, toque=True)]},
+            {'ancora': 'E o motoboy', 'tipo': 'celular', 'telas': [T('E o motoboy', 'e01_entregador', zoom={'x': 0.4, 'y': 0.27, 's': 1.6})]},
+            {'ancora': 'No fim do dia', 'tipo': 'painel', 'telas': [
+                T('No fim do dia', 'd_relatorios_longo', rolar=[0, 0]),
+                T('por qual canal', 'd_relatorios_longo', rolar=[0, 0], foco=[0.19, 0.52, 0.8, 0.3], destaque={'caixa': [0.395, 0.6, 0.6, 0.24], 'rotulo': 'Por canal'})]},
+            {'ancora': 'Tudo conectado', 'tipo': 'texto', 'texto': 'Tudo conectado, *do anúncio à entrega.*', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'Quer isso', 'tipo': 'marca', 'linha': 'Do anúncio à entrega, tudo conectado', 'botao': 'Chama a gente', 'rodape': 'Link na bio', 'leg_y': 1290},
+        ],
+    },
+    'I3': {
+        'titulo': 'Planos', 'paleta': None, 'musica': 'boombap',
+        'voz': {'elevenlabs': ('rpNe0HOx7heUulPiOEaG', 'Diego - Confident Announcer'), 'kokoro': 'pm_alex'},
+        'fala': '[confident] Quanto custa ter a Sua Hamburgueria? Tem plano pra cada momento da sua loja. Só o cardápio digital sai por R$ 199,90 '
+                'por mês. O sistema completo, com cardápio em site, R$ 299,90. Com app próprio e o ícone da sua loja no celular do cliente, '
+                'R$ 599,90. E o tráfego pago soma a qualquer plano, por R$ 999,99. Tudo mensal, sem comissão por pedido. E a gente monta o seu '
+                'cardápio com as suas fotos e os seus preços. Chama no WhatsApp pelo link da bio.',
+        'cenas': [
+            {'ancora': 'Quanto custa', 'tipo': 'texto', 'texto': 'Quanto custa ter a *Sua Hamburgueria?*', 'foto': 'combo-smash', 'sem_legenda': True},
+            {'ancora': 'Tem plano', 'tipo': 'texto', 'texto': 'Um plano para *cada momento* da sua loja.', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'Só o cardápio', 'tipo': 'preco', 'plano': 'Cardápio digital', 'valor': '199,90', 'texto': 'Para começar',
+             'itens': ['Pedidos pelo seu link', 'Link e QR Code', 'Sem comissão por pedido'], 'leg_y': 1420},
+            {'ancora': 'O sistema completo', 'tipo': 'preco', 'plano': 'Sistema + cardápio em site', 'valor': '299,90', 'texto': 'O sistema completo',
+             'itens': ['Balcão, caixa e cozinha', 'Estoque e financeiro', 'Relatórios'], 'leg_y': 1420},
+            {'ancora': 'Com app próprio', 'tipo': 'preco', 'plano': 'Sistema + cardápio em app', 'valor': '599,90', 'texto': 'Com app próprio',
+             'itens': ['Ícone da loja no celular do cliente', 'Tudo do sistema completo', 'Sem comissão por pedido'], 'leg_y': 1420},
+            {'ancora': 'E o tráfego', 'tipo': 'preco', 'plano': 'Tráfego pago', 'valor': '999,99', 'texto': 'Soma a qualquer plano',
+             'itens': ['Criação dos vídeos', 'Gestão das campanhas', 'Relatório mensal'], 'nota': 'A verba dos anúncios é paga direto ao Meta.', 'leg_y': 1420},
+            {'ancora': 'Tudo mensal', 'tipo': 'texto', 'texto': 'Tudo mensal. *Sem comissão* por pedido.', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'E a gente monta', 'tipo': 'painel', 'telas': [T('E a gente monta', 'g01_produtos', foco=[0.38, 0.15, 0.6, 0.5])]},
+            {'ancora': 'Chama no WhatsApp', 'tipo': 'marca', 'linha': 'Planos a partir de R$ 199,90 por mês', 'botao': 'Chamar no WhatsApp', 'rodape': 'Link na bio', 'leg_y': 1290},
+        ],
+    },
 }
 
 TAG = re.compile(r'\[[^\]]+\]\s*')
