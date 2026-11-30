@@ -1,0 +1,451 @@
+{
+ "audio": "/tmp/claude-0/-home-user/d13e7730-b232-52a3-8613-89562454aeab/scratchpad/vid/v30/el2/escolhidas/C10.wav",
+ "fim_fala": 25.445,
+ "fim_video": 27.045,
+ "cortes": [
+  0.0,
+  6.4,
+  10.56,
+  15.76,
+  20.96,
+  23.1,
+  27.045
+ ],
+ "palavras": [
+  {
+   "p": "Pergunta",
+   "pont": "",
+   "ini": 0.0,
+   "fim": 0.48
+  },
+  {
+   "p": "rápida",
+   "pont": ":",
+   "ini": 0.48,
+   "fim": 0.98
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 1.28,
+   "fim": 1.34
+  },
+  {
+   "p": "smash",
+   "pont": "",
+   "ini": 1.34,
+   "fim": 1.66
+  },
+  {
+   "p": "triplo",
+   "pont": "",
+   "ini": 1.66,
+   "fim": 2.06
+  },
+  {
+   "p": "acabou",
+   "pont": "",
+   "ini": 2.06,
+   "fim": 2.38
+  },
+  {
+   "p": "no",
+   "pont": "",
+   "ini": 2.38,
+   "fim": 2.66
+  },
+  {
+   "p": "meio",
+   "pont": "",
+   "ini": 2.66,
+   "fim": 2.84
+  },
+  {
+   "p": "da",
+   "pont": "",
+   "ini": 2.84,
+   "fim": 3.14
+  },
+  {
+   "p": "sexta",
+   "pont": ".",
+   "ini": 3.14,
+   "fim": 3.48
+  },
+  {
+   "p": "O",
+   "pont": "",
+   "ini": 3.74,
+   "fim": 3.8
+  },
+  {
+   "p": "que",
+   "pont": "",
+   "ini": 3.8,
+   "fim": 3.94
+  },
+  {
+   "p": "você",
+   "pont": "",
+   "ini": 3.94,
+   "fim": 4.2
+  },
+  {
+   "p": "faz",
+   "pont": "?",
+   "ini": 4.2,
+   "fim": 4.52
+  },
+  {
+   "p": "Avisa",
+   "pont": "",
+   "ini": 4.9,
+   "fim": 5.24
+  },
+  {
+   "p": "cliente",
+   "pont": "",
+   "ini": 5.24,
+   "fim": 5.62
+  },
+  {
+   "p": "por",
+   "pont": "",
+   "ini": 5.62,
+   "fim": 5.78
+  },
+  {
+   "p": "cliente",
+   "pont": "?",
+   "ini": 5.78,
+   "fim": 6.36
+  },
+  {
+   "p": "No",
+   "pont": "",
+   "ini": 6.52,
+   "fim": 6.64
+  },
+  {
+   "p": "sistema",
+   "pont": ",",
+   "ini": 6.64,
+   "fim": 7.12
+  },
+  {
+   "p": "é",
+   "pont": "",
+   "ini": 7.12,
+   "fim": 7.42
+  },
+  {
+   "p": "um",
+   "pont": "",
+   "ini": 7.42,
+   "fim": 7.66
+  },
+  {
+   "p": "toque",
+   "pont": "…",
+   "ini": 7.66,
+   "fim": 8.0
+  },
+  {
+   "p": "e",
+   "pont": "",
+   "ini": 8.0,
+   "fim": 8.34
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 8.34,
+   "fim": 8.5
+  },
+  {
+   "p": "lanche",
+   "pont": "",
+   "ini": 8.5,
+   "fim": 8.78
+  },
+  {
+   "p": "fica",
+   "pont": "",
+   "ini": 8.78,
+   "fim": 9.0
+  },
+  {
+   "p": "esgotado",
+   "pont": "",
+   "ini": 9.0,
+   "fim": 9.68
+  },
+  {
+   "p": "no",
+   "pont": "",
+   "ini": 9.68,
+   "fim": 9.8
+  },
+  {
+   "p": "cardápio",
+   "pont": ".",
+   "ini": 9.8,
+   "fim": 10.42
+  },
+  {
+   "p": "A",
+   "pont": "",
+   "ini": 10.68,
+   "fim": 10.8
+  },
+  {
+   "p": "cozinha",
+   "pont": "",
+   "ini": 10.8,
+   "fim": 11.08
+  },
+  {
+   "p": "lotou",
+   "pont": "?",
+   "ini": 11.08,
+   "fim": 11.56
+  },
+  {
+   "p": "Outro",
+   "pont": "",
+   "ini": 11.76,
+   "fim": 12.12
+  },
+  {
+   "p": "toque",
+   "pont": "…",
+   "ini": 12.12,
+   "fim": 12.52
+  },
+  {
+   "p": "pausa",
+   "pont": "",
+   "ini": 12.74,
+   "fim": 13.0
+  },
+  {
+   "p": "os",
+   "pont": "",
+   "ini": 13.0,
+   "fim": 13.18
+  },
+  {
+   "p": "pedidos",
+   "pont": "",
+   "ini": 13.18,
+   "fim": 13.5
+  },
+  {
+   "p": "online",
+   "pont": ",",
+   "ini": 13.5,
+   "fim": 13.92
+  },
+  {
+   "p": "até",
+   "pont": "",
+   "ini": 13.92,
+   "fim": 14.48
+  },
+  {
+   "p": "a",
+   "pont": "",
+   "ini": 14.48,
+   "fim": 14.74
+  },
+  {
+   "p": "equipe",
+   "pont": "",
+   "ini": 14.74,
+   "fim": 14.98
+  },
+  {
+   "p": "respirar",
+   "pont": ".",
+   "ini": 14.98,
+   "fim": 15.6
+  },
+  {
+   "p": "Chegou",
+   "pont": "",
+   "ini": 15.88,
+   "fim": 16.06
+  },
+  {
+   "p": "gente",
+   "pont": "",
+   "ini": 16.06,
+   "fim": 16.3
+  },
+  {
+   "p": "no",
+   "pont": "",
+   "ini": 16.3,
+   "fim": 16.48
+  },
+  {
+   "p": "balcão",
+   "pont": "?",
+   "ini": 16.48,
+   "fim": 16.96
+  },
+  {
+   "p": "Lança",
+   "pont": "",
+   "ini": 17.18,
+   "fim": 17.42
+  },
+  {
+   "p": "no",
+   "pont": "",
+   "ini": 17.42,
+   "fim": 17.6
+  },
+  {
+   "p": "PDV",
+   "pont": "…",
+   "ini": 17.6,
+   "fim": 18.06
+  },
+  {
+   "p": "e",
+   "pont": "",
+   "ini": 18.06,
+   "fim": 18.34
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 18.34,
+   "fim": 18.54
+  },
+  {
+   "p": "pedido",
+   "pont": "",
+   "ini": 18.54,
+   "fim": 18.88
+  },
+  {
+   "p": "entra",
+   "pont": "",
+   "ini": 18.88,
+   "fim": 19.08
+  },
+  {
+   "p": "no",
+   "pont": "",
+   "ini": 19.08,
+   "fim": 19.4
+  },
+  {
+   "p": "mesmo",
+   "pont": "",
+   "ini": 19.4,
+   "fim": 19.72
+  },
+  {
+   "p": "quadro",
+   "pont": "",
+   "ini": 19.72,
+   "fim": 20.16
+  },
+  {
+   "p": "do",
+   "pont": "",
+   "ini": 20.16,
+   "fim": 20.36
+  },
+  {
+   "p": "delivery",
+   "pont": ".",
+   "ini": 20.36,
+   "fim": 20.78
+  },
+  {
+   "p": "Três",
+   "pont": "",
+   "ini": 21.08,
+   "fim": 21.32
+  },
+  {
+   "p": "imprevistos",
+   "pont": ",",
+   "ini": 21.32,
+   "fim": 22.04
+  },
+  {
+   "p": "três",
+   "pont": "",
+   "ini": 22.22,
+   "fim": 22.42
+  },
+  {
+   "p": "toques",
+   "pont": ".",
+   "ini": 22.42,
+   "fim": 22.9
+  },
+  {
+   "p": "Fala",
+   "pont": "",
+   "ini": 23.22,
+   "fim": 23.38
+  },
+  {
+   "p": "com",
+   "pont": "",
+   "ini": 23.38,
+   "fim": 23.56
+  },
+  {
+   "p": "a",
+   "pont": "",
+   "ini": 23.56,
+   "fim": 23.68
+  },
+  {
+   "p": "gente",
+   "pont": "",
+   "ini": 23.68,
+   "fim": 23.96
+  },
+  {
+   "p": "e",
+   "pont": "",
+   "ini": 23.96,
+   "fim": 24.28
+  },
+  {
+   "p": "veja",
+   "pont": "",
+   "ini": 24.28,
+   "fim": 24.64
+  },
+  {
+   "p": "funcionando",
+   "pont": ".",
+   "ini": 24.64,
+   "fim": 25.36
+  }
+ ],
+ "divergencias": [
+  {
+   "tipo": "trocada",
+   "esperado": "sexta",
+   "ouvido": "cesta.",
+   "similaridade": 0.8,
+   "conf": 0.91753950715065,
+   "ini": 3.14,
+   "fim": 3.48,
+   "repetida": false,
+   "palavras": [
+    9
+   ]
+  }
+ ]
+}

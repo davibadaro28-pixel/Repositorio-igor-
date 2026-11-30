@@ -60,6 +60,15 @@ creative_get_flow_run_status(flow_id, session_ids)   # repita, esperando poll_af
 - **Emendar versões:** quando uma versão acerta o começo e outra o fim, corte as duas no meio de um silêncio entre
   frases (`silencedetect=noise=-38dB:d=0.12`), deixe ~0,2 s de cada lado e junte com fades de 30 ms. Mesma voz e mesmo
   modelo não deixam emenda audível. Avalie de novo o arquivo emendado.
+- **A voz escolhida pesa mais que o texto no ritmo.** Vozes descritas como "viral hook", "fast-paced" ou "Shorts & Reels"
+  passaram de 9 sílabas/s mesmo com reticências; trocar por uma voz de comercial mais pausada (no exemplo, "Diego - Confident
+  Announcer") resolveu na primeira geração (97). Gere 2 versões de 2 vozes quando a primeira voz correr.
+- **Palavra que soa como outra:** "não no achismo" saiu como "machismo" em todas as versões (a transcrição ouviu igual). Junções
+  de palavras assim não se corrigem gerando de novo: reescreva a frase ("e não no chute").
+- **Frases curtíssimas criadas por reticências** ("O horário de pico… pra escalar a equipe") viram duas frases de 6 a 8 sílabas e a
+  medida de ritmo delas fica imprecisa (aparecem como "corrida"). Prefira alongar a frase com uma vírgula.
+- **Diálogo com duas vozes:** `gerar_elevenlabs.py --dialogo dialogo.json` usa `/text-to-dialogue` e gera a conversa inteira numa
+  chamada, com a troca de turno natural; avalie com o roteiro completo (as falas juntas, uma por linha) como numa narração comum.
 - **Narração inteira numa chamada** dá a fala mais contínua; o tempo de cada cena sai das palavras da transcrição
   (âncoras), não de janelas fixas.
 

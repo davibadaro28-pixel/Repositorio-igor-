@@ -1,0 +1,511 @@
+{
+ "id": "C9",
+ "tema": "pro",
+ "paleta": "creme",
+ "musica": "house",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "texto": "Seu lanche *do lado de dezenas* de concorrentes.",
+   "foto": "cheese-bacon",
+   "dur": 4.44
+  },
+  {
+   "tipo": "split",
+   "texto": "Na mesma tela:",
+   "rotulos": [
+    "No aplicativo",
+    "No seu cardápio"
+   ],
+   "antes": [
+    "Dezenas de lojas",
+    "Promoção do vizinho",
+    "Frete grátis do outro"
+   ],
+   "depois": [
+    "Só a sua loja",
+    "Suas promoções",
+    "Seus combos"
+   ],
+   "dur": 6.96,
+   "tDepois": 4.48
+  },
+  {
+   "tipo": "celular",
+   "telas": [
+    {
+     "img": "p01_menu",
+     "dur": 1.4
+    },
+    {
+     "img": "c02_combo",
+     "dur": 2.17
+    }
+   ]
+  },
+  {
+   "tipo": "appicone",
+   "legenda1": "O ícone *da sua loja*",
+   "legenda2": "Tocou, *abriu o seu cardápio*",
+   "durHome": 4.58,
+   "durMenu": 2.55
+  },
+  {
+   "tipo": "preco",
+   "plano": "Sistema + cardápio em app",
+   "valor": "599,90",
+   "texto": "App com o seu ícone",
+   "itens": [
+    "Ícone da loja no celular do cliente",
+    "Sem comissão por pedido",
+    "Sistema de gestão incluso"
+   ],
+   "dur": 5.24
+  },
+  {
+   "tipo": "marca",
+   "linha": "Um cardápio só seu",
+   "botao": "Quero o meu app",
+   "rodape": "Cardápio em site a partir de <b>R$ 199,90</b>/mês",
+   "dur": 3.275
+  }
+ ],
+ "legendas": [
+  {
+   "t0": 4.52,
+   "t1": 5.74,
+   "palavras": [
+    {
+     "p": "Promoção",
+     "ini": 4.56
+    },
+    {
+     "p": "do",
+     "ini": 4.88
+    },
+    {
+     "p": "vizinho",
+     "ini": 5.08
+    }
+   ],
+   "y": 1500
+  },
+  {
+   "t0": 5.74,
+   "t1": 6.68,
+   "palavras": [
+    {
+     "p": "frete",
+     "ini": 5.78
+    },
+    {
+     "p": "grátis",
+     "ini": 6.08
+    },
+    {
+     "p": "do",
+     "ini": 6.42
+    }
+   ],
+   "y": 1500
+  },
+  {
+   "t0": 6.68,
+   "t1": 7.0,
+   "palavras": [
+    {
+     "p": "outro",
+     "ini": 6.72
+    }
+   ],
+   "y": 1500
+  },
+  {
+   "t0": 7.0,
+   "t1": 7.9,
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 7.04
+    },
+    {
+     "p": "o",
+     "ini": 7.3
+    },
+    {
+     "p": "cliente",
+     "ini": 7.46
+    }
+   ],
+   "y": 1500
+  },
+  {
+   "t0": 7.9,
+   "t1": 8.76,
+   "palavras": [
+    {
+     "p": "rolando",
+     "ini": 7.94
+    }
+   ],
+   "y": 1500
+  },
+  {
+   "t0": 8.88,
+   "t1": 9.64,
+   "palavras": [
+    {
+     "p": "No",
+     "ini": 8.92
+    },
+    {
+     "p": "seu",
+     "ini": 9.1
+    },
+    {
+     "p": "cardápio",
+     "ini": 9.3
+    }
+   ],
+   "y": 1500
+  },
+  {
+   "t0": 9.64,
+   "t1": 10.34,
+   "palavras": [
+    {
+     "p": "digital",
+     "ini": 9.68
+    }
+   ],
+   "y": 1500
+  },
+  {
+   "t0": 10.34,
+   "t1": 11.48,
+   "palavras": [
+    {
+     "p": "só",
+     "ini": 10.38
+    },
+    {
+     "p": "tem",
+     "ini": 10.56
+    },
+    {
+     "p": "você",
+     "ini": 10.8
+    }
+   ],
+   "y": 1500
+  },
+  {
+   "t0": 11.48,
+   "t1": 12.48,
+   "palavras": [
+    {
+     "p": "seus",
+     "ini": 11.52
+    },
+    {
+     "p": "lanches",
+     "ini": 11.78
+    }
+   ]
+  },
+  {
+   "t0": 12.48,
+   "t1": 13.46,
+   "palavras": [
+    {
+     "p": "suas",
+     "ini": 12.52
+    },
+    {
+     "p": "fotos",
+     "ini": 12.7
+    }
+   ]
+  },
+  {
+   "t0": 13.46,
+   "t1": 14.5,
+   "palavras": [
+    {
+     "p": "seus",
+     "ini": 13.5
+    },
+    {
+     "p": "combos",
+     "ini": 13.74
+    }
+   ]
+  },
+  {
+   "t0": 14.58,
+   "t1": 15.54,
+   "palavras": [
+    {
+     "p": "Nenhum",
+     "ini": 14.62
+    },
+    {
+     "p": "concorrente",
+     "ini": 15.06
+    }
+   ]
+  },
+  {
+   "t0": 15.54,
+   "t1": 16.0,
+   "palavras": [
+    {
+     "p": "do",
+     "ini": 15.58
+    },
+    {
+     "p": "lado",
+     "ini": 15.82
+    }
+   ]
+  },
+  {
+   "t0": 16.0,
+   "t1": 16.8,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 16.04
+    },
+    {
+     "p": "no",
+     "ini": 16.48
+    },
+    {
+     "p": "plano",
+     "ini": 16.64
+    }
+   ]
+  },
+  {
+   "t0": 16.8,
+   "t1": 17.56,
+   "palavras": [
+    {
+     "p": "com",
+     "ini": 16.84
+    },
+    {
+     "p": "app",
+     "ini": 17.1
+    }
+   ]
+  },
+  {
+   "t0": 17.56,
+   "t1": 18.28,
+   "palavras": [
+    {
+     "p": "o",
+     "ini": 17.6
+    },
+    {
+     "p": "ícone",
+     "ini": 17.74
+    },
+    {
+     "p": "da",
+     "ini": 18.06
+    }
+   ]
+  },
+  {
+   "t0": 18.28,
+   "t1": 19.08,
+   "palavras": [
+    {
+     "p": "sua",
+     "ini": 18.32
+    },
+    {
+     "p": "loja",
+     "ini": 18.52
+    },
+    {
+     "p": "fica",
+     "ini": 18.9
+    }
+   ]
+  },
+  {
+   "t0": 19.08,
+   "t1": 19.78,
+   "palavras": [
+    {
+     "p": "na",
+     "ini": 19.12
+    },
+    {
+     "p": "tela",
+     "ini": 19.32
+    },
+    {
+     "p": "do",
+     "ini": 19.54
+    }
+   ]
+  },
+  {
+   "t0": 19.78,
+   "t1": 21.16,
+   "palavras": [
+    {
+     "p": "celular",
+     "ini": 19.82
+    },
+    {
+     "p": "do",
+     "ini": 20.24
+    },
+    {
+     "p": "cliente",
+     "ini": 20.5
+    }
+   ]
+  },
+  {
+   "t0": 21.16,
+   "t1": 22.28,
+   "palavras": [
+    {
+     "p": "Ele",
+     "ini": 21.2
+    },
+    {
+     "p": "toca",
+     "ini": 21.5
+    },
+    {
+     "p": "e",
+     "ini": 21.86
+    }
+   ]
+  },
+  {
+   "t0": 22.28,
+   "t1": 22.98,
+   "palavras": [
+    {
+     "p": "já",
+     "ini": 22.32
+    },
+    {
+     "p": "cai",
+     "ini": 22.7
+    },
+    {
+     "p": "no",
+     "ini": 22.84
+    }
+   ]
+  },
+  {
+   "t0": 22.98,
+   "t1": 24.08,
+   "palavras": [
+    {
+     "p": "seu",
+     "ini": 23.02
+    },
+    {
+     "p": "cardápio",
+     "ini": 23.22
+    }
+   ]
+  },
+  {
+   "t0": 24.08,
+   "t1": 25.38,
+   "palavras": [
+    {
+     "p": "App",
+     "ini": 24.12
+    },
+    {
+     "p": "próprio",
+     "ini": 24.4
+    },
+    {
+     "p": "por",
+     "ini": 24.76
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 25.46,
+   "t1": 28.58,
+   "palavras": [
+    {
+     "p": "R$ 599,90",
+     "ini": 25.5
+    },
+    {
+     "p": "por",
+     "ini": 27.34
+    },
+    {
+     "p": "mês",
+     "ini": 27.98
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 28.58,
+   "t1": 29.32,
+   "palavras": [
+    {
+     "p": "sem",
+     "ini": 28.62
+    },
+    {
+     "p": "comissão",
+     "ini": 28.82
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 29.32,
+   "t1": 30.48,
+   "palavras": [
+    {
+     "p": "Fala",
+     "ini": 29.36
+    },
+    {
+     "p": "com",
+     "ini": 30.14
+    },
+    {
+     "p": "a",
+     "ini": 30.44
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 30.48,
+   "t1": 31.24,
+   "palavras": [
+    {
+     "p": "gente",
+     "ini": 30.52
+    }
+   ],
+   "y": 1290
+  }
+ ],
+ "extras": []
+}

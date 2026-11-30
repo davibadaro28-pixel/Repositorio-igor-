@@ -8,6 +8,13 @@ Conceitos (formatos que mais aparecem entre os anúncios que escalam no Meta, e 
   C4 3 sinais                 lista/educativo: "vende bem, mas o dinheiro não sobra"
   C5 Impulsionar não é tráfego  contrário/quebra de crença sobre tráfego pago
 
+Segunda leva (outros formatos, para o Meta ter conceitos bem diferentes entre si):
+  C6 O cliente que sumiu      retenção: o cliente que parou de pedir e como chamar de volta (clientes, sumidos, cupons)
+  C7 Perguntas no WhatsApp    conversa encenada com duas vozes: o dono pergunta, a Sua Hamburgueria responde as objeções
+  C8 23h, loja fechada        resultado do dia no painel: vendas, ticket, mais vendidos, pico, bairros
+  C9 Só tem você              comparação com o aplicativo (concorrentes na mesma tela) e o app com o ícone da loja
+  C10 Pergunta rápida         caixinha de pergunta + 3 imprevistos resolvidos com um toque (esgotado, pausa, balcão)
+
 Uso:
   python3 videos_30s.py textos                       → falas/<id>.txt (uma frase por linha) e falas/<id>.elevenlabs.txt
   python3 videos_30s.py montar C1 narracao/C1.wav     → ../roteiros/C1.json (cenas com duração, legendas, extras)
@@ -23,7 +30,7 @@ SKILL = AQUI.parents[2] / '.claude' / 'skills' / 'narracao' / 'scripts'
 sys.path.insert(0, str(SKILL))
 sys.path.insert(0, str(AQUI.parent))
 
-from roteiros import COZ, CX, NOVO, TOQUE, pad  # noqa: E402
+from roteiros import COZ, CX, NOVO, REL_B, REL_H, TOQUE, pad  # noqa: E402
 
 RT_ANUNCIO = 'Exemplos de anúncios'
 
@@ -155,9 +162,148 @@ V = {
             {'ancora': 'Fala com a nossa', 'tipo': 'marca', 'linha': 'Anúncios que trazem conversa', 'botao': 'Fale com a equipe', 'rodape': 'Tráfego, cardápio e sistema', 'leg_y': 1290},
         ],
     },
+    # ------------------------------------------------------------------ segunda leva (C6–C10)
+    'C6': {
+        'titulo': 'O cliente que sumiu', 'paleta': 'azul', 'musica': 'boombap',
+        'voz': {'elevenlabs': ('Pxxu743NJcLUqO1QxfD6', 'Isabela - Commercial & Corporate'), 'kokoro': 'pf_dora'},
+        'fala': '[warmly] Lembra daquele cliente que pedia toda sexta? Faz um mês que ele sumiu. E se ele pedia pelo aplicativo, você nem '
+                'tem o telefone dele. No sistema da Sua Hamburgueria, todo pedido vira cadastro: nome, telefone e tudo o que o cliente já '
+                'comprou. Com um toque, você vê quem sumiu há mais de trinta dias e quem faz aniversário no mês. Aí é só mandar uma mensagem '
+                'pronta no WhatsApp, com um cupom. Chama a gente, e traz esse cliente de volta.',
+        'cenas': [
+            {'ancora': 'Lembra daquele', 'tipo': 'texto', 'texto': 'Lembra daquele cliente *de toda sexta?*', 'foto': 'smash-duplo',
+             'etiqueta': 'Para donos de hamburgueria', 'sem_legenda': True},
+            {'ancora': 'Faz um mês', 'tipo': 'numero', 'antes': 'Último pedido há', 'de': 0, 'para': 30, 'sufixo': ' dias', 'conta': 0.9,
+             'texto': 'E ele *não voltou.*', 'sem_legenda': True},
+            {'ancora': 'E se ele', 'tipo': 'texto', 'texto': 'E o telefone *dele?*', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'No sistema da', 'tipo': 'painel', 'telas': [
+                T('No sistema da', 'd_clientes', foco=[0.19, 0.25, 0.7, 0.45]),
+                T('tudo o que', 'd_clientes', foco=[0.55, 0.26, 0.44, 0.5])]},
+            {'ancora': 'Com um toque', 'tipo': 'painel', 'telas': [
+                T('Com um toque', 'd_sumidos', foco=pad(CX['clientes_abas'], 0.02, 0.06), destaque={'caixa': CX['clientes_sumidos'], 'rotulo': 'Sumidos'}),
+                T('quem faz aniversário', 'd_aniversariantes', foco=pad(CX['aniv_tabela'], 0.01, 0.04))]},
+            {'ancora': 'Aí é só', 'tipo': 'painel', 'telas': [
+                T('Aí é só', 'd_aniversariantes', foco=[0.6, 0.25, 0.39, 0.45]),
+                T('com um cupom', 'd_cupons', foco=pad(CX['cupons_tabela'], 0.02, 0.04))]},
+            {'ancora': 'Chama a gente', 'tipo': 'marca', 'linha': 'Clientes que voltam a pedir', 'botao': 'Trazer clientes de volta',
+             'rodape': 'Fale com a nossa equipe no WhatsApp', 'leg_y': 1290},
+        ],
+    },
+    'C7': {
+        'titulo': 'Perguntas no WhatsApp', 'paleta': 'floresta', 'musica': 'pop',
+        # diálogo: o dono pergunta, a atendente da Sua Hamburgueria responde (duas vozes, gerado de uma vez)
+        'dialogo': [
+            ('dono', '[curious] Oi! Vocês cobram comissão por pedido?'),
+            ('atendente', '[warmly] Não! É mensalidade fixa. O cardápio digital sai por R$ 199,90 por mês.'),
+            ('dono', 'E o meu cliente vai saber usar?'),
+            ('atendente', 'Vai sim. Ele escolhe o lanche, os adicionais, e paga no Pix. Igual aplicativo, só que a loja é sua.'),
+            ('dono', 'E quem monta o cardápio?'),
+            ('atendente', 'A gente monta, com as suas fotos e os seus preços.'),
+            ('dono', 'Dá pra ver funcionando?'),
+            ('atendente', '[excited] Dá! Manda uma mensagem que a gente te mostra.'),
+        ],
+        'vozes': {'dono': ('BECjFqjKpX1jVslC0trK', 'Gabriel - Casual'), 'atendente': ('RGymW84CSmfVugnA5tvA', 'Roberta - Smooth and Confident')},
+        'voz': {'elevenlabs': ('RGymW84CSmfVugnA5tvA', 'Roberta - Smooth and Confident (+ Gabriel - Casual)'), 'kokoro': 'pf_dora'},
+        'cenas': [
+            {'ancora': 'Oi! Vocês', 'tipo': 'chat', 'nome': 'Sua Hamburgueria', 'texto': 'Perguntas que *todo dono* faz',
+             'msgs': [['l', 'Vocês cobram comissão por pedido?'], ['r', 'Não! Mensalidade fixa 😉']], 'ancoras_itens': ['Oi! Vocês', 'Não! É'], 'sem_legenda': True},
+            {'ancora': 'O cardápio digital', 'tipo': 'preco', 'plano': 'Cardápio digital', 'valor': '199,90', 'texto': 'Mensalidade fixa',
+             'itens': ['Sem comissão por pedido', 'Pedidos em tempo real', 'Link e QR Code'], 'leg_y': 1420},
+            {'ancora': 'E o meu cliente', 'tipo': 'chat', 'nome': 'Sua Hamburgueria',
+             'msgs': [['l', 'E o meu cliente vai saber usar?'], ['r', 'Vai sim! É igual aplicativo 👇']], 'ancoras_itens': ['E o meu cliente', 'Vai sim'], 'sem_legenda': True},
+            {'ancora': 'Ele escolhe', 'tipo': 'celular', 'telas': [
+                T('Ele escolhe', 'p01_menu', toque=True), T('os adicionais', 'p04_bacon', toque=True),
+                T('paga no Pix', 'p11_pagamento', zoom={'x': 0.4, 'y': 0.74, 's': 1.8})]},
+            {'ancora': 'E quem monta', 'tipo': 'chat', 'nome': 'Sua Hamburgueria',
+             'msgs': [['l', 'E quem monta o cardápio?'], ['r', 'A gente monta 🙌']], 'ancoras_itens': ['E quem monta', 'A gente monta'], 'sem_legenda': True},
+            {'ancora': 'com as suas fotos', 'tipo': 'painel', 'telas': [T('com as suas fotos', 'g01_produtos', foco=[0.38, 0.15, 0.6, 0.5])]},
+            {'ancora': 'Dá pra ver', 'tipo': 'chat', 'nome': 'Sua Hamburgueria',
+             'msgs': [['l', 'Dá pra ver funcionando?'], ['r', 'Dá! Chama a gente 👋']], 'ancoras_itens': ['Dá pra ver', 'Dá! Manda'], 'sem_legenda': True},
+            {'ancora': 'Manda uma mensagem', 'tipo': 'marca', 'linha': 'Cardápio digital sem comissão', 'botao': 'Tirar minhas dúvidas',
+             'rodape': 'Fale com a nossa equipe no WhatsApp', 'leg_y': 1290},
+        ],
+    },
+    'C8': {
+        'titulo': '23h, loja fechada', 'paleta': 'noite', 'musica': 'lofi',
+        'voz': {'elevenlabs': ('FB9t7w9dj2IYiysoM5p6', 'Paulo - Natural Brazilian Voice'), 'kokoro': 'pm_santa'},
+        'fala': 'Onze da noite. Loja fechada. Você sabe quanto vendeu hoje? No painel da Sua Hamburgueria, a resposta já está pronta: vendas do '
+                'dia, número de pedidos e ticket médio. Os lanches que mais saíram, e a margem de cada um. O horário de pico, pra você escalar '
+                'a equipe. E os bairros que mais pedem, pra saber onde anunciar. Decisão com número, e não no chute. Sistema e cardápio por '
+                'R$ 299,90 por mês. [slowly] Fala com a gente.',
+        'cenas': [
+            {'ancora': 'Onze da noite', 'tipo': 'relogio', 'dia': 'SEXTA-FEIRA', 'de': '22:59', 'para': '23:00', 'texto': 'Loja *fechada.*', 'sem_legenda': True},
+            {'ancora': 'Você sabe', 'tipo': 'texto', 'texto': 'Quanto você *vendeu hoje?*', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'No painel da', 'tipo': 'painel', 'telas': [
+                T('No painel da', 'd_inicio'),
+                T('vendas do', 'd_inicio', foco=[0.19, 0.12, 0.8, 0.22]),
+                T('e ticket médio', 'd_inicio', foco=pad(CX['inicio_ticket'], 0.05, 0.05), destaque={'caixa': CX['inicio_ticket'], 'rotulo': 'Ticket médio'})]},
+            {'ancora': 'Os lanches que', 'tipo': 'painel', 'telas': [
+                T('Os lanches que', 'd_inicio', foco=pad(CX['inicio_maisvendidos'], 0.02, 0.03), destaque={'caixa': CX['inicio_maisvendidos'], 'rotulo': 'Mais vendidos'}),
+                T('e a margem', 'g01_produtos', foco=[0.38, 0.2, 0.6, 0.45])]},
+            {'ancora': 'O horário de pico', 'tipo': 'painel', 'telas': [
+                T('O horário de pico', 'd_relatorios_longo', rolar=[REL_H, REL_H], foco=[0.19, 0.36, 0.39, 0.3])]},
+            {'ancora': 'E os bairros', 'tipo': 'painel', 'telas': [
+                T('E os bairros', 'd_relatorios_longo', rolar=[REL_B, REL_B], foco=[0.71, 0.2, 0.28, 0.6])]},
+            {'ancora': 'Decisão com número', 'tipo': 'texto', 'texto': 'Decisão com *número.* Não no chute.', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'Sistema e cardápio', 'tipo': 'preco', 'plano': 'Sistema + cardápio', 'valor': '299,90', 'texto': 'Tudo num lugar só',
+             'itens': ['Painel do dia e relatórios', 'Caixa, estoque e financeiro', 'Cardápio digital sem comissão'], 'leg_y': 1420},
+            {'ancora': 'Fala com a gente', 'tipo': 'marca', 'linha': 'O seu delivery em números', 'botao': 'Ver o painel',
+             'rodape': 'Demonstração com a nossa equipe', 'leg_y': 1290},
+        ],
+    },
+    'C9': {
+        'titulo': 'Só tem você', 'paleta': 'creme', 'musica': 'house',
+        'voz': {'elevenlabs': ('RqO9a86p7KIlAA8RMw0I', 'Betina - Commercial & Vibrant'), 'kokoro': 'pf_dora'},
+        'fala': '[confident] No aplicativo, o seu lanche divide a tela com dezenas de concorrentes. Promoção do vizinho, frete grátis do outro, '
+                'e o cliente rolando. No seu cardápio digital, só tem você: seus lanches, suas fotos, seus combos. Nenhum concorrente do lado. '
+                'E no plano com app, o ícone da sua loja fica na tela do celular do cliente. Ele toca… e já cai no seu cardápio. App próprio '
+                'por R$ 599,90 por mês, sem comissão. [slowly] Fala com a gente.',
+        'cenas': [
+            {'ancora': 'No aplicativo', 'tipo': 'texto', 'texto': 'Seu lanche *do lado de dezenas* de concorrentes.', 'foto': 'cheese-bacon', 'sem_legenda': True},
+            {'ancora': 'Promoção do vizinho', 'tipo': 'split', 'texto': 'Na mesma tela:', 'rotulos': ['No aplicativo', 'No seu cardápio'],
+             'antes': ['Dezenas de lojas', 'Promoção do vizinho', 'Frete grátis do outro'], 'depois': ['Só a sua loja', 'Suas promoções', 'Seus combos'],
+             'ancora_depois': 'No seu cardápio', 'leg_y': 1500},
+            {'ancora': 'seus lanches', 'tipo': 'celular', 'telas': [T('seus lanches', 'p01_menu'), T('seus combos', 'c02_combo')]},
+            {'ancora': 'E no plano', 'tipo': 'appicone', 'ancora_menu': 'Ele toca', 'legenda1': 'O ícone *da sua loja*', 'legenda2': 'Tocou, *abriu o seu cardápio*'},
+            {'ancora': 'App próprio', 'tipo': 'preco', 'plano': 'Sistema + cardápio em app', 'valor': '599,90', 'texto': 'App com o seu ícone',
+             'itens': ['Ícone da loja no celular do cliente', 'Sem comissão por pedido', 'Sistema de gestão incluso'], 'leg_y': 1420},
+            {'ancora': 'Fala com a gente', 'tipo': 'marca', 'linha': 'Um cardápio só seu', 'botao': 'Quero o meu app',
+             'rodape': 'Cardápio em site a partir de <b>R$ 199,90</b>/mês', 'leg_y': 1290},
+        ],
+    },
+    'C10': {
+        'titulo': 'Pergunta rápida', 'paleta': 'mostarda', 'musica': 'trap',
+        'voz': {'elevenlabs': ('rpNe0HOx7heUulPiOEaG', 'Diego - Confident Announcer'), 'kokoro': 'pm_alex'},   # Marcio e Gabriel (Shorts) corriam demais
+        'fala': 'Pergunta rápida: o smash triplo acabou no meio da sexta. O que você faz? Avisa cliente por cliente? No sistema, é um toque… e o '
+                'lanche fica esgotado no cardápio. A cozinha lotou? Outro toque… pausa os pedidos online, até a equipe respirar. Chegou gente no '
+                'balcão? Lança no PDV… e o pedido entra no mesmo quadro do delivery. Três imprevistos, três toques. Fala com a gente e veja '
+                'funcionando.',
+        'cenas': [
+            {'ancora': 'Pergunta rápida', 'tipo': 'pergunta', 'pergunta': 'Acabou o smash triplo no meio da sexta. E agora?',
+             'resposta': 'aviso cliente por cliente 😩', 'ancora_resposta': 'Avisa cliente', 'sem_legenda': True},
+            {'ancora': 'No sistema', 'tipo': 'painel', 'telas': [
+                T('No sistema', 'g01_produtos', foco=[0.38, 0.3, 0.6, 0.38], toque=True),
+                T('fica esgotado', 'g02_esgotado', foco=[0.38, 0.3, 0.6, 0.38], destaque={'caixa': CX['produtos_triplo'], 'rotulo': 'Esgotado'})]},
+            {'ancora': 'A cozinha lotou', 'tipo': 'painel', 'telas': [
+                T('A cozinha lotou', 'h01_recebendo'),
+                T('Outro toque', 'h01_recebendo', foco=[0.1, 0.0, 0.5, 0.25], toque=True),
+                T('pausa os pedidos', 'h02_pausado', foco=[0.1, 0.0, 0.5, 0.25], destaque={'caixa': CX['pedidos_toggle'], 'rotulo': 'Pausado'})]},
+            {'ancora': 'Chegou gente', 'tipo': 'painel', 'telas': [
+                T('Chegou gente', 'v01_pdv', toque=True, foco=[0.17, 0.05, 0.56, 0.6]),
+                T('Lança no PDV', 'v02_pdv', toque=True, foco=[0.17, 0.05, 0.56, 0.6]),
+                T('e o pedido entra', 'h01_recebendo', foco=[0.33, 0.2, 0.45, 0.45], destaque={'caixa': [0.521, 0.418, 0.136, 0.176], 'rotulo': 'Balcão'})]},
+            {'ancora': 'Três imprevistos', 'tipo': 'texto', 'texto': '3 imprevistos. *3 toques.*', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'Fala com a gente', 'tipo': 'marca', 'linha': 'Sexta sem susto', 'botao': 'Ver funcionando',
+             'rodape': 'Sistema + cardápio a partir de <b>R$ 299,90</b>/mês', 'leg_y': 1290},
+        ],
+        'extras': [{'tipo': 'badge', 'texto': '1', 'cena': 1}, {'tipo': 'badge', 'texto': '2', 'cena': 2}, {'tipo': 'badge', 'texto': '3', 'cena': 3}],
+    },
 }
 
 TAG = re.compile(r'\[[^\]]+\]\s*')
+for _v in V.values():
+    if 'dialogo' in _v:
+        _v['fala'] = ' '.join(txt for _, txt in _v['dialogo'])
 SEM_ACENTO = str.maketrans('áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÜÇ', 'aaaaeeiooouucAAAAEEIOOOUUC')
 
 
@@ -275,7 +421,8 @@ def montar(vid, audio):
     for k, c in enumerate(cenas):
         t0, t1 = cortes[k], cortes[k + 1]
         D = round(t1 - t0, 3)
-        s = {kk: vv for kk, vv in c.items() if kk not in ('ancora', 'sem_legenda', 'leg_y', 'ancoras_itens', 'ancora_carimbo')}
+        s = {kk: vv for kk, vv in c.items() if kk not in ('ancora', 'sem_legenda', 'leg_y', 'ancoras_itens', 'ancora_carimbo',
+                                                         'ancora_menu', 'ancora_depois', 'ancora_resposta')}
         rel = lambda txt: max(0.15, A.t(txt) - t0)  # noqa: E731
         if c['tipo'] in ('celular', 'painel'):
             telas = [dict(x) for x in c['telas']]
@@ -294,6 +441,9 @@ def montar(vid, audio):
             s['telas'] = telas
         elif c['tipo'] == 'carrossel':
             s['passo'] = round((D - 0.8) / len(c['telas']), 3)
+        elif c['tipo'] == 'appicone':        # tela inicial até a fala chegar no cardápio, depois o cardápio
+            s['durHome'] = round(max(1.0, A.t(c['ancora_menu']) - 0.1 - (t0 + 0.6)), 3)
+            s['durMenu'] = round(max(0.8, (t1 - 0.35) - (t0 + 0.6) - s['durHome']), 3)
         else:
             s['dur'] = D
         if c['tipo'] == 'conta':
@@ -302,6 +452,10 @@ def montar(vid, audio):
             s['tempos'] = [round(rel(x), 3) for x in c['ancoras_itens']]
         if c.get('ancora_carimbo'):
             s['em'] = round(rel(c['ancora_carimbo']), 3)
+        if c.get('ancora_depois'):           # comparação: a coluna da solução entra quando a fala chega nela
+            s['tDepois'] = round(rel(c['ancora_depois']), 3)
+        if c.get('ancora_resposta'):         # pergunta: a resposta é digitada quando a fala chega nela
+            s['tResp'] = round(rel(c['ancora_resposta']), 3)
         saida.append(s)
     extras = []
     for e in v.get('extras', []):

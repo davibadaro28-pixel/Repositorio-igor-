@@ -1,0 +1,568 @@
+{
+ "id": "C8",
+ "tema": "pro",
+ "paleta": "noite",
+ "musica": "lofi",
+ "cenas": [
+  {
+   "tipo": "relogio",
+   "dia": "SEXTA-FEIRA",
+   "de": "22:59",
+   "para": "23:00",
+   "texto": "Loja *fechada.*",
+   "dur": 2.72
+  },
+  {
+   "tipo": "texto",
+   "texto": "Quanto você *vendeu hoje?*",
+   "modo": "bate",
+   "dur": 2.2
+  },
+  {
+   "tipo": "painel",
+   "telas": [
+    {
+     "img": "d_inicio",
+     "dur": 3.14
+    },
+    {
+     "img": "d_inicio",
+     "foco": [
+      0.19,
+      0.12,
+      0.8,
+      0.22
+     ],
+     "dur": 2.18
+    },
+    {
+     "img": "d_inicio",
+     "foco": [
+      0.5431,
+      0.1178,
+      0.291,
+      0.2311
+     ],
+     "destaque": {
+      "caixa": [
+       0.5931,
+       0.1678,
+       0.191,
+       0.1311
+      ],
+      "rotulo": "Ticket médio"
+     },
+     "dur": 1.05
+    }
+   ]
+  },
+  {
+   "tipo": "painel",
+   "telas": [
+    {
+     "img": "d_inicio",
+     "foco": [
+      0.7078,
+      0.2867,
+      0.2922,
+      0.4978
+     ],
+     "destaque": {
+      "caixa": [
+       0.7278,
+       0.3167,
+       0.2556,
+       0.4378
+      ],
+      "rotulo": "Mais vendidos"
+     },
+     "dur": 1.04
+    },
+    {
+     "img": "g01_produtos",
+     "foco": [
+      0.38,
+      0.2,
+      0.6,
+      0.45
+     ],
+     "dur": 1.37
+    }
+   ]
+  },
+  {
+   "tipo": "painel",
+   "telas": [
+    {
+     "img": "d_relatorios_longo",
+     "rolar": [
+      0.2735,
+      0.2735
+     ],
+     "foco": [
+      0.19,
+      0.36,
+      0.39,
+      0.3
+     ],
+     "dur": 1.45
+    }
+   ]
+  },
+  {
+   "tipo": "painel",
+   "telas": [
+    {
+     "img": "d_relatorios_longo",
+     "rolar": [
+      0.56,
+      0.56
+     ],
+     "foco": [
+      0.71,
+      0.2,
+      0.28,
+      0.6
+     ],
+     "dur": 2.63
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "texto": "Decisão com *número.* Não no chute.",
+   "modo": "bate",
+   "dur": 2.76
+  },
+  {
+   "tipo": "preco",
+   "plano": "Sistema + cardápio",
+   "valor": "299,90",
+   "texto": "Tudo num lugar só",
+   "itens": [
+    "Painel do dia e relatórios",
+    "Caixa, estoque e financeiro",
+    "Cardápio digital sem comissão"
+   ],
+   "dur": 4.58
+  },
+  {
+   "tipo": "marca",
+   "linha": "O seu delivery em números",
+   "botao": "Ver o painel",
+   "rodape": "Demonstração com a nossa equipe",
+   "dur": 3.455
+  }
+ ],
+ "legendas": [
+  {
+   "t0": 5.0,
+   "t1": 5.7,
+   "palavras": [
+    {
+     "p": "No",
+     "ini": 5.04
+    },
+    {
+     "p": "painel",
+     "ini": 5.2
+    },
+    {
+     "p": "da",
+     "ini": 5.54
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 5.7,
+   "t1": 6.7,
+   "palavras": [
+    {
+     "p": "Sua",
+     "ini": 5.74
+    },
+    {
+     "p": "Hamburgueria",
+     "ini": 5.92
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 6.7,
+   "t1": 7.6,
+   "palavras": [
+    {
+     "p": "a",
+     "ini": 6.74
+    },
+    {
+     "p": "resposta",
+     "ini": 6.96
+    },
+    {
+     "p": "já",
+     "ini": 7.3
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 7.6,
+   "t1": 8.72,
+   "palavras": [
+    {
+     "p": "está",
+     "ini": 7.64
+    },
+    {
+     "p": "pronta",
+     "ini": 7.88
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 8.72,
+   "t1": 9.92,
+   "palavras": [
+    {
+     "p": "vendas",
+     "ini": 8.76
+    },
+    {
+     "p": "do",
+     "ini": 9.08
+    },
+    {
+     "p": "dia",
+     "ini": 9.34
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 9.92,
+   "t1": 10.9,
+   "palavras": [
+    {
+     "p": "número",
+     "ini": 9.96
+    },
+    {
+     "p": "de",
+     "ini": 10.22
+    },
+    {
+     "p": "pedidos",
+     "ini": 10.48
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 10.9,
+   "t1": 12.32,
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 10.94
+    },
+    {
+     "p": "ticket",
+     "ini": 11.22
+    },
+    {
+     "p": "médio",
+     "ini": 11.58
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 12.32,
+   "t1": 13.08,
+   "palavras": [
+    {
+     "p": "Os",
+     "ini": 12.36
+    },
+    {
+     "p": "lanches",
+     "ini": 12.54
+    },
+    {
+     "p": "que",
+     "ini": 12.86
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 13.08,
+   "t1": 13.94,
+   "palavras": [
+    {
+     "p": "mais",
+     "ini": 13.12
+    },
+    {
+     "p": "saíram",
+     "ini": 13.42
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 13.94,
+   "t1": 14.68,
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 13.98
+    },
+    {
+     "p": "a",
+     "ini": 14.22
+    },
+    {
+     "p": "margem",
+     "ini": 14.42
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 14.68,
+   "t1": 15.68,
+   "palavras": [
+    {
+     "p": "de",
+     "ini": 14.72
+    },
+    {
+     "p": "cada",
+     "ini": 14.94
+    },
+    {
+     "p": "um",
+     "ini": 15.18
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 15.68,
+   "t1": 16.32,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 15.72
+    },
+    {
+     "p": "horário",
+     "ini": 15.86
+    },
+    {
+     "p": "de",
+     "ini": 16.1
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 16.32,
+   "t1": 16.62,
+   "palavras": [
+    {
+     "p": "pico",
+     "ini": 16.36
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 16.62,
+   "t1": 17.52,
+   "palavras": [
+    {
+     "p": "pra",
+     "ini": 16.66
+    },
+    {
+     "p": "você",
+     "ini": 16.94
+    },
+    {
+     "p": "escalar",
+     "ini": 17.24
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 17.52,
+   "t1": 18.08,
+   "palavras": [
+    {
+     "p": "a",
+     "ini": 17.56
+    },
+    {
+     "p": "equipe",
+     "ini": 17.8
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 18.08,
+   "t1": 18.96,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 18.12
+    },
+    {
+     "p": "os",
+     "ini": 18.54
+    },
+    {
+     "p": "bairros",
+     "ini": 18.74
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 18.96,
+   "t1": 19.84,
+   "palavras": [
+    {
+     "p": "que",
+     "ini": 19.0
+    },
+    {
+     "p": "mais",
+     "ini": 19.2
+    },
+    {
+     "p": "pedem",
+     "ini": 19.58
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 19.84,
+   "t1": 20.64,
+   "palavras": [
+    {
+     "p": "pra",
+     "ini": 19.88
+    },
+    {
+     "p": "saber",
+     "ini": 20.12
+    },
+    {
+     "p": "onde",
+     "ini": 20.44
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 20.64,
+   "t1": 21.72,
+   "palavras": [
+    {
+     "p": "anunciar",
+     "ini": 20.68
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 24.42,
+   "t1": 25.44,
+   "palavras": [
+    {
+     "p": "Sistema",
+     "ini": 24.46
+    },
+    {
+     "p": "e",
+     "ini": 24.84
+    },
+    {
+     "p": "cardápio",
+     "ini": 25.0
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 25.44,
+   "t1": 28.6,
+   "palavras": [
+    {
+     "p": "por",
+     "ini": 25.48
+    },
+    {
+     "p": "R$ 299,90",
+     "ini": 26.14
+    },
+    {
+     "p": "por",
+     "ini": 27.96
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 28.6,
+   "t1": 29.0,
+   "palavras": [
+    {
+     "p": "mês",
+     "ini": 28.64
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 29.0,
+   "t1": 30.34,
+   "palavras": [
+    {
+     "p": "Fala",
+     "ini": 29.04
+    },
+    {
+     "p": "com",
+     "ini": 29.98
+    },
+    {
+     "p": "a",
+     "ini": 30.24
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 30.34,
+   "t1": 31.02,
+   "palavras": [
+    {
+     "p": "gente",
+     "ini": 30.38
+    }
+   ],
+   "y": 1290
+  }
+ ],
+ "extras": []
+}

@@ -215,12 +215,16 @@ body { font-family: Poppins, sans-serif; -webkit-font-smoothing: antialiased; }
 .t-pro.p-vinho   { --bg: #170a0c; --bg2: #2a1015; --tx: #ffffff; --mu: #e3c4c4; --ac: #ff4d3d; --ac2: #ffb020; --card: #231218; }
 .t-pro.p-creme   { --bg: #f3eadc; --bg2: #fbf6ee; --tx: #1a1410; --mu: #5e5348; --ac: #e2520f; --ac2: #c98a00; --card: #ffffff; }
 .t-pro.p-mostarda{ --bg: #ffc629; --bg2: #ffd65c; --tx: #17110a; --mu: #4a3410; --ac: #c8261b; --ac2: #17110a; --card: #fff4cf; }
+.t-pro.p-azul    { --bg: #e6edf8; --bg2: #f5f8fe; --tx: #0f1629; --mu: #4a5670; --ac: #ff5a1f; --ac2: #2f5bff; --card: #ffffff; }
+.t-pro.p-floresta{ --bg: #0a1712; --bg2: #11261c; --tx: #ffffff; --mu: #b9d6c6; --ac: #ff8a3d; --ac2: #ffd166; --card: #12241a; }
 .t-pro.p-noite #bg { background: radial-gradient(1100px 760px at 50% 108%, rgba(255, 122, 47, .26), transparent 62%), radial-gradient(900px 700px at 90% -10%, rgba(120, 140, 255, .14), transparent 60%), linear-gradient(180deg, #171c38, #0d1020 60%); }
 .t-pro.p-vinho #bg { background: radial-gradient(1100px 760px at 50% 108%, rgba(255, 77, 61, .30), transparent 62%), radial-gradient(900px 700px at 90% -10%, rgba(255, 176, 32, .08), transparent 60%), linear-gradient(180deg, #2a1015, #170a0c 60%); }
 .t-pro.p-creme #bg { background: radial-gradient(1000px 700px at 85% 0%, rgba(226, 82, 15, .14), transparent 60%), linear-gradient(180deg, #fbf6ee, #f3eadc 60%); }
 .t-pro.p-mostarda #bg { background: radial-gradient(1000px 700px at 85% 0%, rgba(255, 255, 255, .35), transparent 60%), linear-gradient(180deg, #ffd65c, #ffc629 60%); }
-.t-pro.p-creme #vinheta, .t-pro.p-mostarda #vinheta { background: radial-gradient(ellipse at center, transparent 65%, rgba(0, 0, 0, .10) 100%); }
-.t-pro.p-creme #blob, .t-pro.p-mostarda #blob { opacity: .5; }
+.t-pro.p-azul #bg { background: radial-gradient(1000px 700px at 85% 0%, rgba(47, 91, 255, .12), transparent 60%), radial-gradient(900px 600px at 10% 105%, rgba(255, 90, 31, .10), transparent 60%), linear-gradient(180deg, #f5f8fe, #e6edf8 60%); }
+.t-pro.p-floresta #bg { background: radial-gradient(1100px 760px at 50% 108%, rgba(255, 138, 61, .24), transparent 62%), radial-gradient(900px 700px at 90% -10%, rgba(80, 200, 140, .12), transparent 60%), linear-gradient(180deg, #11261c, #0a1712 60%); }
+.t-pro.p-creme #vinheta, .t-pro.p-mostarda #vinheta, .t-pro.p-azul #vinheta { background: radial-gradient(ellipse at center, transparent 65%, rgba(0, 0, 0, .10) 100%); }
+.t-pro.p-creme #blob, .t-pro.p-mostarda #blob, .t-pro.p-azul #blob { opacity: .5; }
 /* bordas e textos secundários seguem a cor do texto (funcionam no claro e no escuro) */
 .t-pro .it { border-color: color-mix(in srgb, var(--tx) 10%, transparent); }
 .t-pro .pcard { border-color: color-mix(in srgb, var(--tx) 12%, transparent); border-top-color: var(--ac); }
@@ -228,7 +232,7 @@ body { font-family: Poppins, sans-serif; -webkit-font-smoothing: antialiased; }
 .t-pro .marca-fim .linha, .t-pro .marca-fim .rod { color: var(--mu); }
 .t-pro .marca-fim .rod b { color: var(--tx); }
 .t-pro .marca-fim .srvs span { border-color: color-mix(in srgb, var(--tx) 18%, transparent); background: color-mix(in srgb, var(--tx) 5%, transparent); }
-.t-pro.p-creme .marca-fim img, .t-pro.p-mostarda .marca-fim img { box-shadow: 0 0 0 10px rgba(0, 0, 0, .06), 0 30px 70px rgba(0, 0, 0, .25); }
+.t-pro.p-creme .marca-fim img, .t-pro.p-mostarda .marca-fim img, .t-pro.p-azul .marca-fim img { box-shadow: 0 0 0 10px rgba(0, 0, 0, .06), 0 30px 70px rgba(0, 0, 0, .25); }
 .t-pro.p-mostarda .it .ic.ok, .t-pro.p-creme .it .ic.ok { color: #fff; }
 
 /* legendas dinâmicas: o que a voz fala, palavra por palavra (a palavra da vez em destaque) */

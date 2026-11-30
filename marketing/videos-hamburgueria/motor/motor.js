@@ -259,13 +259,13 @@ CENA.chat = (c, t0, d, L) => {
   const gap = c.gap || 0.55;
   c.msgs.forEach(([q, txt], i) => {
     const b = $('div', 'bub' + (q === 'l' ? ' l' : ''), bd, txt);
-    const t = t0 + 0.55 + i * gap;
+    const t = t0 + (c.tempos ? c.tempos[i] : 0.55 + i * gap);
     tl.fromTo(b, { scale: 0.4, opacity: 0, transformOrigin: q === 'l' ? '100% 100%' : '0% 100%' }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, t);
     cue(t, q === 'l' ? 'send' : 'bubble');
   });
   if (c.selo) {
     const s = $('div', 'selo', L, c.selo);
-    const t = t0 + 0.55 + c.msgs.length * gap + 0.1;
+    const t = t0 + (c.tempos ? c.tempos[c.tempos.length - 1] + 0.5 : 0.55 + c.msgs.length * gap + 0.1);
     tl.fromTo(s, { xPercent: -50, yPercent: -50, scale: 2.4, opacity: 0, rotation: -14 }, { xPercent: -50, yPercent: -50, scale: 1, opacity: 1, rotation: -8, duration: 0.28, ease: 'power4.in', immediateRender: false }, t);
     cue(t + 0.26, 'stamp');
   }
@@ -365,7 +365,7 @@ CENA.split = (c, t0, d, L) => {
     tl.fromTo(rk, { width: '0%' }, { width: '100%', duration: 0.25, immediateRender: false }, t + 0.25 + c.antes.length * 0.05);
     cue(t + 0.25, 'scribble');
   });
-  const td = t0 + 0.7 + c.antes.length * 0.3;
+  const td = t0 + (c.tDepois != null ? c.tDepois : 0.7 + c.antes.length * 0.3);
   c.depois.forEach((txt, i) => {
     const p = $('p', null, b, txt);
     tl.fromTo(p, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.25, immediateRender: false }, td + i * 0.28);
@@ -417,7 +417,7 @@ CENA.pergunta = (c, t0, d, L) => {
   tl.fromTo(s, { scale: 0.5, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.4, ease: 'back.out(1.8)', immediateRender: false }, t0 + 0.05);
   cue(t0 + 0.05, 'pop');
   const resp = c.resposta || '';
-  const ti = t0 + 0.6, dur = Math.min(1.4, resp.length * 0.055);
+  const ti = t0 + (c.tResp != null ? c.tResp : 0.6), dur = Math.min(1.4, resp.length * 0.055);
   const o = { n: 0 };
   tl.fromTo(o, { n: 0 }, { n: resp.length, duration: dur, ease: 'none', immediateRender: false, onUpdate: () => { tx.textContent = resp.slice(0, Math.round(o.n)); } }, ti);
   for (let k = 0; k < dur; k += 0.11) cue(ti + k, 'type');

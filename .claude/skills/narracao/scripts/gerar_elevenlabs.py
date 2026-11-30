@@ -7,6 +7,10 @@ A chave vem de ELEVENLABS_API_KEY ou de um arquivo (--chave-arquivo). Nunca grav
       --saida takes/C1 --versoes 2 [--modelo eleven_v4] [--formato mp3_44100_192]
 
 Saída: takes/C1a.mp3, takes/C1b.mp3 … e, para cada uma, o alinhamento por caractere (C1a.alinhamento.json).
+
+Diálogo (duas ou mais vozes numa geração só, com a troca de turno natural do modelo):
+  ELEVENLABS_API_KEY=... python3 gerar_elevenlabs.py --dialogo dialogo.json --saida takes/C7 --versoes 2 --adicionar
+  dialogo.json: [{"voz": "<voice_id>", "texto": "[curious] Oi! ..."}, {"voz": "<voice_id>", "texto": "..."}]
 Vozes da biblioteca pública precisam estar em "My Voices": use --adicionar para incluir a voz no espaço antes.
 """
 import argparse, base64, json, os, sys, urllib.error, urllib.parse, urllib.request
@@ -44,8 +48,9 @@ def adicionar_voz(chave, voz):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--voz', required=True)
-    ap.add_argument('--texto', required=True, help='arquivo com o texto (pode ter tags do v4 entre colchetes)')
+    ap.add_argument('--voz')
+    ap.add_argument('--texto', help='arquivo com o texto (pode ter tags do v4 entre colchetes)')
+    ap.add_argument('--dialogo', help='arquivo .json com [{"voz", "texto"}, …] para um diálogo')
     ap.add_argument('--saida', required=True, help='prefixo: takes/C1 → takes/C1a.mp3, takes/C1b.mp3…')
     ap.add_argument('--versoes', type=int, default=2)
     ap.add_argument('--modelo', default='eleven_v4')
@@ -57,15 +62,29 @@ def main():
     chave = os.environ.get('ELEVENLABS_API_KEY') or (Path(a.chave_arquivo).read_text().strip() if a.chave_arquivo else '')
     if not chave:
         raise SystemExit('defina ELEVENLABS_API_KEY ou --chave-arquivo')
-    texto = Path(a.texto).read_text(encoding='utf-8').strip()
+    if a.dialogo:
+        falas = json.loads(Path(a.dialogo).read_text(encoding='utf-8'))
+        texto = ' '.join(f['texto'] for f in falas)
+        vozes = list(dict.fromkeys(f['voz'] for f in falas))
+    elif a.voz and a.texto:
+        texto = Path(a.texto).read_text(encoding='utf-8').strip()
+        vozes = [a.voz]
+    else:
+        raise SystemExit('passe --voz e --texto, ou --dialogo')
     if a.adicionar:
-        adicionar_voz(chave, a.voz)
+        for v in vozes:
+            adicionar_voz(chave, v)
     Path(a.saida).parent.mkdir(parents=True, exist_ok=True)
     for k in range(a.versoes):
         letra = 'abcdefgh'[k]
-        r = chamar(chave, 'POST', f'/text-to-speech/{a.voz}/with-timestamps',
-                   {'text': texto, 'model_id': a.modelo, 'seed': a.semente + 101 * k},
-                   {'output_format': a.formato})
+        if a.dialogo:
+            r = chamar(chave, 'POST', '/text-to-dialogue/with-timestamps',
+                       {'inputs': [{'text': f['texto'], 'voice_id': f['voz']} for f in falas], 'model_id': a.modelo,
+                        'seed': a.semente + 101 * k}, {'output_format': a.formato})
+        else:
+            r = chamar(chave, 'POST', f'/text-to-speech/{a.voz}/with-timestamps',
+                       {'text': texto, 'model_id': a.modelo, 'seed': a.semente + 101 * k},
+                       {'output_format': a.formato})
         ext = a.formato.split('_')[0]
         arq = Path(f'{a.saida}{letra}.{ext}')
         arq.write_bytes(base64.b64decode(r['audio_base64']))
