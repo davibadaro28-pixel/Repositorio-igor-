@@ -590,7 +590,7 @@ async function celular(c, t0, L) {
   const t1 = t + 0.35;
   const baseY = pxY(c.centroY || 1165);
   const escala = c.escala || 1.02;
-  const lg = seq.filter((s) => s.legenda).map((s, i, arr) => ({ t: s.a - (i === 0 ? ENT - 0.05 : 0.05), ate: (arr[i + 1]?.a ?? t1) - 0.05, texto: s.legenda, rot: i === 0 ? RT : null }));
+  const lg = seq.filter((s) => s.legenda).map((s, i, arr) => ({ t: s.a - (i === 0 ? ENT - 0.05 : 0.05), ate: (arr[i + 1]?.a ?? t1) - 0.05, texto: s.legenda, rot: i === 0 ? (c.rotulo || RT) : null }));
   if (c.legenda) lg.unshift({ t: t0 + 0.05, ate: (lg[0]?.t ?? t1) - 0.02, texto: c.legenda, rot: RT });
   if (!lg.some((x) => x.rot) && lg.length) lg[0].rot = RT;
   legendas(L, lg, c.alturaLegenda || 260);
