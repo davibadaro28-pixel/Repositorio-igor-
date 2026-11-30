@@ -303,35 +303,36 @@ V = {
     # Tom de conversa, não de anúncio: primeira pessoa, frases curtas, sem bordão, voz de gente (não de locutor).
     'I1': {
         'titulo': 'O que é a Sua Hamburgueria', 'paleta': None, 'musica': 'lofi',
-        'voz': {'elevenlabs': ('BECjFqjKpX1jVslC0trK', 'Gabriel - Casual'), 'kokoro': 'pm_alex'},
-        'fala': '[relaxed] Oi! A gente é a Sua Hamburgueria. Deixa eu te contar o que a gente faz. A gente trabalha só com hamburgueria… e junta '
-                'num lugar só o que o seu delivery precisa. Tem o cardápio digital: o link onde o cliente faz o pedido, sem comissão. Tem o '
-                'sistema, que organiza os pedidos, a cozinha, o caixa e o estoque. Tem o site da sua loja. E tem o tráfego pago: a gente faz '
-                'os anúncios pra sua loja aparecer pra quem tá com fome ali perto. Resumindo… você cuida do lanche, e a gente cuida do resto. '
-                'O link tá na bio.',
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},   # escolhida pelo usuário entre 4 amostras
+        'fala': '[relaxed] Oi! A gente é a Sua Hamburgueria. Deixa eu te contar o que a gente faz. Basicamente, a gente trabalha só com '
+                'hamburgueria, e junta num lugar só tudo o que o seu delivery precisa. Primeiro, o cardápio digital: é o link onde o seu '
+                'cliente faz o pedido, e você não paga comissão. Aí vem o sistema, que organiza os pedidos, a cozinha, o caixa e o estoque. '
+                'Tem também o site da sua loja. E o tráfego pago, que é a gente cuidando dos anúncios pra sua loja aparecer pra quem tá com '
+                'fome ali perto. No fim das contas, você cuida do lanche, e a gente cuida do resto. O link tá na bio.',
         'cenas': [
             {'ancora': 'Oi! A gente', 'tipo': 'texto', 'texto': 'Oi! A gente é a *Sua Hamburgueria.*', 'etiqueta': 'Quem somos', 'sem_legenda': True},
-            {'ancora': 'A gente trabalha', 'tipo': 'texto', 'texto': 'Só *hamburgueria.*', 'foto': 'smash-duplo', 'sem_legenda': True},
+            {'ancora': 'Deixa eu te', 'tipo': 'texto', 'texto': 'Deixa eu te contar *o que a gente faz.*', 'sem_legenda': True},
+            {'ancora': 'a gente trabalha', 'tipo': 'texto', 'texto': 'Só *hamburgueria.*', 'foto': 'smash-duplo', 'sem_legenda': True},
             {'ancora': 'e junta num', 'tipo': 'texto', 'texto': 'Tudo o que o delivery precisa, *num lugar só.*', 'sem_legenda': True},
-            {'ancora': 'Tem o cardápio', 'tipo': 'celular', 'telas': [T('Tem o cardápio', 'p01_menu', toque=True), T('faz o pedido', 'p02_produto', toque=True)]},
-            {'ancora': 'Tem o sistema', 'tipo': 'painel', 'telas': [
-                T('Tem o sistema', 'd_pedidos_depois'), T('a cozinha, o', 'k01_cozinha', foco=COZ), T('e o estoque', 'd_estoque', foco=[0.19, 0.14, 0.62, 0.5])]},
-            {'ancora': 'Tem o site', 'tipo': 'painel', 'telas': [T('Tem o site', 'site_desktop', foco=[0.12, 0.0, 0.76, 0.4])]},
-            {'ancora': 'E tem o tráfego', 'tipo': 'carrossel', 'rot': RT_ANUNCIO, 'telas': [
+            {'ancora': 'Primeiro, o cardápio', 'tipo': 'celular', 'telas': [T('Primeiro, o cardápio', 'p01_menu', toque=True), T('faz o pedido', 'p02_produto', toque=True)]},
+            {'ancora': 'Aí vem o sistema', 'tipo': 'painel', 'telas': [
+                T('Aí vem o sistema', 'd_pedidos_depois'), T('a cozinha, o', 'k01_cozinha', foco=COZ), T('e o estoque', 'd_estoque', foco=[0.19, 0.14, 0.62, 0.5])]},
+            {'ancora': 'Tem também o site', 'tipo': 'painel', 'telas': [T('Tem também o site', 'site_desktop', foco=[0.12, 0.0, 0.76, 0.4])]},
+            {'ancora': 'E o tráfego pago', 'tipo': 'carrossel', 'rot': RT_ANUNCIO, 'telas': [
                 {'img': 'ad_V07', 'legenda': 'Anúncios *da sua loja*'}, {'img': 'ad_V22', 'legenda': 'Pra quem tá *com fome*'}, {'img': 'ad_V29', 'legenda': 'Ali *perto*'}]},
-            {'ancora': 'Resumindo', 'tipo': 'texto', 'texto': 'Você cuida do *lanche.* A gente cuida *do resto.*', 'sem_legenda': True},
+            {'ancora': 'No fim das contas', 'tipo': 'texto', 'texto': 'Você cuida do *lanche.* A gente cuida *do resto.*', 'sem_legenda': True},
             {'ancora': 'O link tá', 'tipo': 'marca', 'linha': 'Cardápio, sistema, site e tráfego para hamburguerias', 'botao': 'Link na bio',
              'rodape': 'Fale com a gente no WhatsApp', 'leg_y': 1290},
         ],
     },
     'I2': {
         'titulo': 'Como funciona na prática', 'paleta': None, 'musica': 'lofi',
-        'voz': {'elevenlabs': ('BECjFqjKpX1jVslC0trK', 'Gabriel - Casual'), 'kokoro': 'pm_alex'},
-        'fala': '[relaxed] Quer ver como funciona na prática? Vou te mostrar o caminho de um pedido. Começa no anúncio: a gente faz os vídeos e '
-                'mostra a sua loja pra quem tá com fome ali perto. Aí o cliente chama no WhatsApp… e você manda o link do cardápio. Ele '
-                'escolhe o lanche, coloca bacon, paga no Pix. Pronto. O pedido apita no seu painel, a cozinha já vê na tela, e o motoboy sai '
-                'com a rota. No fim do dia, você vê quanto vendeu e por onde veio cada pedido. É tudo ligado. Quer ver isso com o seu '
-                'cardápio? Me chama pelo link da bio.',
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},   # escolhida pelo usuário entre 4 amostras
+        'fala': '[relaxed] Quer ver como funciona na prática? Vou te mostrar o caminho de um pedido, do começo ao fim. Começa no anúncio. A '
+                'gente faz os vídeos e mostra a sua loja pra quem tá com fome ali perto. Aí o cliente chama no WhatsApp, e você manda o link '
+                'do cardápio. Ele escolhe o lanche, coloca um bacon, paga no Pix, e pronto. Na hora, o pedido apita no seu painel. A cozinha '
+                'já vê na tela, e o motoboy sai com a rota. E no fim do dia, você vê quanto vendeu e por onde veio cada pedido. É tudo '
+                'ligado. Quer ver isso com o seu cardápio? Me chama pelo link da bio.',
         'cenas': [
             {'ancora': 'Quer ver como', 'tipo': 'texto', 'texto': 'O caminho *de um pedido*', 'etiqueta': 'Como funciona', 'sem_legenda': True},
             {'ancora': 'Começa no anúncio', 'tipo': 'carrossel', 'rot': RT_ANUNCIO, 'telas': [
@@ -339,13 +340,13 @@ V = {
             {'ancora': 'Aí o cliente', 'tipo': 'chat', 'nome': 'cliente.novo', 'msgs': [['r', 'Oi! Vi o anúncio de vocês 😋'], ['l', 'Oi! Pede pelo link 👇']],
              'ancoras_itens': ['Aí o cliente', 'e você manda'], 'leg_y': 1420},
             {'ancora': 'Ele escolhe', 'tipo': 'celular', 'telas': [
-                T('Ele escolhe', 'p01_menu', toque=True), T('coloca bacon', 'p04_bacon', toque=True), T('paga no Pix', 'p11_pagamento', zoom={'x': 0.4, 'y': 0.74, 's': 1.8})]},
-            {'ancora': 'O pedido apita', 'tipo': 'painel', 'telas': [
-                T('O pedido apita', 'd_pedidos_depois', foco=pad(NOVO, 0.03, 0.04), destaque={'caixa': NOVO, 'rotulo': 'Pedido novo'}, som='ding'),
+                T('Ele escolhe', 'p01_menu', toque=True), T('coloca um bacon', 'p04_bacon', toque=True), T('paga no Pix', 'p11_pagamento', zoom={'x': 0.4, 'y': 0.74, 's': 1.8})]},
+            {'ancora': 'o pedido apita', 'tipo': 'painel', 'telas': [
+                T('o pedido apita', 'd_pedidos_depois', foco=pad(NOVO, 0.03, 0.04), destaque={'caixa': NOVO, 'rotulo': 'Pedido novo'}, som='ding'),
                 T('a cozinha já', 'k01_cozinha', foco=COZ, toque=True)]},
             {'ancora': 'e o motoboy', 'tipo': 'celular', 'telas': [T('e o motoboy', 'e01_entregador', zoom={'x': 0.4, 'y': 0.27, 's': 1.6})]},
-            {'ancora': 'No fim do dia', 'tipo': 'painel', 'telas': [
-                T('No fim do dia', 'd_relatorios_longo', rolar=[0, 0]),
+            {'ancora': 'E no fim do dia', 'tipo': 'painel', 'telas': [
+                T('E no fim do dia', 'd_relatorios_longo', rolar=[0, 0]),
                 T('por onde veio', 'd_relatorios_longo', rolar=[0, 0], foco=[0.19, 0.52, 0.8, 0.3], destaque={'caixa': [0.395, 0.6, 0.6, 0.24], 'rotulo': 'Por canal'})]},
             {'ancora': 'É tudo ligado', 'tipo': 'texto', 'texto': 'Tudo ligado, *do anúncio até a entrega.*', 'sem_legenda': True},
             {'ancora': 'Quer ver isso', 'tipo': 'marca', 'linha': 'Do anúncio até a entrega', 'botao': 'Me chama pelo link da bio', 'rodape': 'Sua Hamburgueria', 'leg_y': 1290},
@@ -353,20 +354,26 @@ V = {
     },
     'I3': {
         'titulo': 'Planos', 'paleta': None, 'musica': 'lofi',
-        'voz': {'elevenlabs': ('BECjFqjKpX1jVslC0trK', 'Gabriel - Casual'), 'kokoro': 'pm_alex'},
-        'fala': '[relaxed] Vamos falar de preço? Vou ser direto. Só o cardápio digital… é R$ 199,90 por mês. O sistema completo, com caixa, '
-                'cozinha, estoque e cardápio em site… R$ 299,90. Se quiser também o app, com o ícone da sua loja no celular do cliente… '
-                'R$ 599,90. E o tráfego pago é à parte: R$ 999,99, e soma com qualquer plano. Tudo mensal, sem comissão nenhuma por pedido. '
-                'Ah, e o cardápio a gente monta pra você, com as suas fotos e os seus preços. Ficou alguma dúvida? Me chama pelo link da bio.',
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},   # escolhida pelo usuário entre 4 amostras
+        'fala': '[relaxed] Vamos falar de preço? Vou ser direto com você. Se você quer só o cardápio digital, fica R$ 199,90 por mês. Se quer '
+                'o sistema completo, com caixa, cozinha, estoque e o cardápio em site, aí é R$ 299,90. Quer também o app, com o ícone da '
+                'sua loja no celular do cliente? R$ 599,90. O tráfego pago é à parte: R$ 999,99, e dá pra somar com qualquer plano. Tudo '
+                'mensal, e sem comissão nenhuma por pedido. Ah, e o cardápio a gente monta pra você, com as suas fotos e os seus preços. '
+                'Ficou alguma dúvida? Me chama pelo link da bio.',
         'cenas': [
             {'ancora': 'Vamos falar', 'tipo': 'texto', 'texto': 'Vamos falar *de preço?*', 'foto': 'combo-smash', 'sem_legenda': True},
-            {'ancora': 'Só o cardápio', 'tipo': 'preco', 'plano': 'Cardápio digital', 'valor': '199,90', 'texto': 'Só o cardápio',
+            {'ancora': 'só o cardápio', 'tipo': 'preco', 'plano': 'Cardápio digital', 'valor': '199,90', 'texto': 'Só o cardápio',
              'itens': ['Pedidos pelo seu link', 'Link e QR Code', 'Sem comissão por pedido'], 'leg_y': 1420},
-            {'ancora': 'O sistema completo', 'tipo': 'preco', 'plano': 'Sistema + cardápio em site', 'valor': '299,90', 'texto': 'O sistema completo',
+            {'ancora': 'o sistema completo', 'tipo': 'painel', 'telas': [
+                T('o sistema completo', 'd_inicio'), T('com caixa', 'd_caixa', foco=pad(CX['caixa_gaveta'], 0.03, 0.04)),
+                T('estoque e o', 'd_estoque', foco=[0.19, 0.14, 0.62, 0.5])]},
+            {'ancora': 'aí é', 'tipo': 'preco', 'plano': 'Sistema + cardápio em site', 'valor': '299,90', 'texto': 'O sistema completo',
              'itens': ['Caixa, cozinha e balcão', 'Estoque e financeiro', 'Relatórios'], 'leg_y': 1420},
-            {'ancora': 'Se quiser também', 'tipo': 'preco', 'plano': 'Sistema + cardápio em app', 'valor': '599,90', 'texto': 'Com app',
+            {'ancora': 'Quer também o app', 'tipo': 'appicone', 'ancora_menu': 'no celular', 'legenda1': 'O ícone *da sua loja*',
+             'legenda2': 'no celular *do cliente*', 'rotulo': 'Ilustração · o cardápio que abre é a tela real'},
+            {'ancora': 'R$599,90', 'tipo': 'preco', 'plano': 'Sistema + cardápio em app', 'valor': '599,90', 'texto': 'Com app',
              'itens': ['Ícone da loja no celular do cliente', 'Tudo do sistema completo', 'Sem comissão por pedido'], 'leg_y': 1420},
-            {'ancora': 'E o tráfego', 'tipo': 'preco', 'plano': 'Tráfego pago', 'valor': '999,99', 'texto': 'À parte, soma a qualquer plano',
+            {'ancora': 'O tráfego pago é', 'tipo': 'preco', 'plano': 'Tráfego pago', 'valor': '999,99', 'texto': 'À parte, soma a qualquer plano',
              'itens': ['Criação dos vídeos', 'Gestão das campanhas', 'Relatório mensal'], 'nota': 'A verba dos anúncios é paga direto ao Meta.', 'leg_y': 1420},
             {'ancora': 'Tudo mensal', 'tipo': 'texto', 'texto': 'Tudo mensal. *Sem comissão* por pedido.', 'sem_legenda': True},
             {'ancora': 'Ah, e o cardápio', 'tipo': 'painel', 'telas': [T('Ah, e o cardápio', 'g01_produtos', foco=[0.38, 0.15, 0.6, 0.5])]},

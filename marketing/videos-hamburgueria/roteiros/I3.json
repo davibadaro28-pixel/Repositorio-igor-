@@ -2,31 +2,54 @@
  "id": "I3",
  "tema": "pro",
  "paleta": null,
- "musica": "boombap",
+ "musica": "lofi",
  "cenas": [
   {
    "tipo": "texto",
-   "texto": "Quanto custa ter a *Sua Hamburgueria?*",
+   "texto": "Vamos falar *de preço?*",
    "foto": "combo-smash",
-   "dur": 2.0
-  },
-  {
-   "tipo": "texto",
-   "texto": "Um plano para *cada momento* da sua loja.",
-   "modo": "bate",
-   "dur": 2.5
+   "dur": 3.8
   },
   {
    "tipo": "preco",
    "plano": "Cardápio digital",
    "valor": "199,90",
-   "texto": "Para começar",
+   "texto": "Só o cardápio",
    "itens": [
     "Pedidos pelo seu link",
     "Link e QR Code",
     "Sem comissão por pedido"
    ],
-   "dur": 4.58
+   "dur": 5.22
+  },
+  {
+   "tipo": "painel",
+   "telas": [
+    {
+     "img": "d_inicio",
+     "dur": 0.6
+    },
+    {
+     "img": "d_caixa",
+     "foco": [
+      0.7624,
+      0.1278,
+      0.2376,
+      0.1933
+     ],
+     "dur": 1.36
+    },
+    {
+     "img": "d_estoque",
+     "foco": [
+      0.19,
+      0.14,
+      0.62,
+      0.5
+     ],
+     "dur": 1.51
+    }
+   ]
   },
   {
    "tipo": "preco",
@@ -34,42 +57,49 @@
    "valor": "299,90",
    "texto": "O sistema completo",
    "itens": [
-    "Balcão, caixa e cozinha",
+    "Caixa, cozinha e balcão",
     "Estoque e financeiro",
     "Relatórios"
    ],
-   "dur": 5.04
+   "dur": 3.36
+  },
+  {
+   "tipo": "appicone",
+   "legenda1": "O ícone *da sua loja*",
+   "legenda2": "no celular *do cliente*",
+   "rotulo": "Ilustração · o cardápio que abre é a tela real",
+   "durHome": 1.36,
+   "durMenu": 1.73
   },
   {
    "tipo": "preco",
    "plano": "Sistema + cardápio em app",
    "valor": "599,90",
-   "texto": "Com app próprio",
+   "texto": "Com app",
    "itens": [
     "Ícone da loja no celular do cliente",
     "Tudo do sistema completo",
     "Sem comissão por pedido"
    ],
-   "dur": 5.58
+   "dur": 2.42
   },
   {
    "tipo": "preco",
    "plano": "Tráfego pago",
    "valor": "999,99",
-   "texto": "Soma a qualquer plano",
+   "texto": "À parte, soma a qualquer plano",
    "itens": [
     "Criação dos vídeos",
     "Gestão das campanhas",
     "Relatório mensal"
    ],
    "nota": "A verba dos anúncios é paga direto ao Meta.",
-   "dur": 6.14
+   "dur": 6.12
   },
   {
    "tipo": "texto",
    "texto": "Tudo mensal. *Sem comissão* por pedido.",
-   "modo": "bate",
-   "dur": 2.2
+   "dur": 3.54
   },
   {
    "tipo": "painel",
@@ -82,449 +112,567 @@
       0.6,
       0.5
      ],
-     "dur": 2.93
+     "dur": 3.87
     }
    ]
   },
   {
    "tipo": "marca",
    "linha": "Planos a partir de R$ 199,90 por mês",
-   "botao": "Chamar no WhatsApp",
-   "rodape": "Link na bio",
-   "dur": 3.485
+   "botao": "Me chama pelo link da bio",
+   "rodape": "Sua Hamburgueria",
+   "dur": 4.105
   }
  ],
  "legendas": [
   {
-   "t0": 4.58,
-   "t1": 5.28,
+   "t0": 3.88,
+   "t1": 4.58,
    "palavras": [
     {
-     "p": "Só",
-     "ini": 4.62
+     "p": "só",
+     "ini": 3.92
     },
     {
      "p": "o",
-     "ini": 4.82
+     "ini": 4.18
     },
     {
      "p": "cardápio",
-     "ini": 5.0
+     "ini": 4.28
     }
    ],
    "y": 1420
   },
   {
-   "t0": 5.28,
-   "t1": 6.56,
+   "t0": 4.58,
+   "t1": 5.42,
    "palavras": [
     {
      "p": "digital",
-     "ini": 5.32
-    },
-    {
-     "p": "sai",
-     "ini": 5.78
-    },
-    {
-     "p": "por",
-     "ini": 5.98
+     "ini": 4.62
     }
    ],
    "y": 1420
   },
   {
-   "t0": 6.56,
-   "t1": 9.16,
+   "t0": 5.42,
+   "t1": 5.88,
+   "palavras": [
+    {
+     "p": "fica",
+     "ini": 5.46
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 5.9,
+   "t1": 8.66,
    "palavras": [
     {
      "p": "R$ 199,90",
-     "ini": 6.6
+     "ini": 5.94
     },
     {
      "p": "por",
-     "ini": 8.08
+     "ini": 7.48
     },
     {
      "p": "mês",
-     "ini": 8.6
+     "ini": 7.98
     }
    ],
    "y": 1420
   },
   {
-   "t0": 9.16,
-   "t1": 10.12,
+   "t0": 8.84,
+   "t1": 9.1,
    "palavras": [
     {
-     "p": "O",
-     "ini": 9.2
+     "p": "Se",
+     "ini": 8.88
+    },
+    {
+     "p": "quer",
+     "ini": 9.0
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 9.1,
+   "t1": 10.16,
+   "palavras": [
+    {
+     "p": "o",
+     "ini": 9.14
     },
     {
      "p": "sistema",
-     "ini": 9.26
+     "ini": 9.24
     },
     {
      "p": "completo",
-     "ini": 9.62
+     "ini": 9.5
     }
    ],
-   "y": 1420
+   "y": 1440
   },
   {
-   "t0": 10.12,
-   "t1": 10.96,
+   "t0": 10.16,
+   "t1": 10.84,
    "palavras": [
     {
      "p": "com",
-     "ini": 10.16
+     "ini": 10.2
     },
     {
-     "p": "cardápio",
-     "ini": 10.4
-    },
-    {
-     "p": "em",
-     "ini": 10.84
+     "p": "caixa",
+     "ini": 10.42
     }
    ],
-   "y": 1420
+   "y": 1440
   },
   {
-   "t0": 10.96,
+   "t0": 10.84,
    "t1": 11.64,
    "palavras": [
     {
-     "p": "site",
-     "ini": 11.0
+     "p": "cozinha",
+     "ini": 10.88
     }
    ],
-   "y": 1420
+   "y": 1440
   },
   {
-   "t0": 11.9,
-   "t1": 14.14,
+   "t0": 11.64,
+   "t1": 12.34,
    "palavras": [
     {
-     "p": "R$ 299,90",
-     "ini": 11.94
-    }
-   ],
-   "y": 1420
-  },
-  {
-   "t0": 14.2,
-   "t1": 15.08,
-   "palavras": [
-    {
-     "p": "Com",
-     "ini": 14.24
+     "p": "estoque",
+     "ini": 11.68
     },
-    {
-     "p": "app",
-     "ini": 14.44
-    },
-    {
-     "p": "próprio",
-     "ini": 14.72
-    }
-   ],
-   "y": 1420
-  },
-  {
-   "t0": 15.08,
-   "t1": 15.64,
-   "palavras": [
     {
      "p": "e",
-     "ini": 15.12
+     "ini": 12.06
     },
     {
      "p": "o",
-     "ini": 15.3
-    },
-    {
-     "p": "ícone",
-     "ini": 15.42
-    }
-   ],
-   "y": 1420
-  },
-  {
-   "t0": 15.64,
-   "t1": 16.3,
-   "palavras": [
-    {
-     "p": "da",
-     "ini": 15.68
-    },
-    {
-     "p": "sua",
-     "ini": 15.92
-    },
-    {
-     "p": "loja",
-     "ini": 16.06
-    }
-   ],
-   "y": 1420
-  },
-  {
-   "t0": 16.3,
-   "t1": 17.04,
-   "palavras": [
-    {
-     "p": "no",
-     "ini": 16.34
-    },
-    {
-     "p": "celular",
-     "ini": 16.5
-    },
-    {
-     "p": "do",
-     "ini": 16.86
-    }
-   ],
-   "y": 1420
-  },
-  {
-   "t0": 17.04,
-   "t1": 17.78,
-   "palavras": [
-    {
-     "p": "cliente",
-     "ini": 17.08
-    }
-   ],
-   "y": 1420
-  },
-  {
-   "t0": 17.78,
-   "t1": 19.78,
-   "palavras": [
-    {
-     "p": "R$ 599,90",
-     "ini": 17.82
-    }
-   ],
-   "y": 1420
-  },
-  {
-   "t0": 19.78,
-   "t1": 21.02,
-   "palavras": [
-    {
-     "p": "E",
-     "ini": 19.82
-    },
-    {
-     "p": "o",
-     "ini": 20.62
-    },
-    {
-     "p": "tráfego",
-     "ini": 20.76
-    }
-   ],
-   "y": 1420
-  },
-  {
-   "t0": 21.02,
-   "t1": 21.86,
-   "palavras": [
-    {
-     "p": "pago",
-     "ini": 21.06
-    },
-    {
-     "p": "soma",
-     "ini": 21.44
-    },
-    {
-     "p": "a",
-     "ini": 21.74
-    }
-   ],
-   "y": 1420
-  },
-  {
-   "t0": 21.86,
-   "t1": 22.54,
-   "palavras": [
-    {
-     "p": "qualquer",
-     "ini": 21.9
-    },
-    {
-     "p": "plano",
-     "ini": 22.24
-    }
-   ],
-   "y": 1420
-  },
-  {
-   "t0": 22.54,
-   "t1": 23.2,
-   "palavras": [
-    {
-     "p": "por",
-     "ini": 22.58
-    }
-   ],
-   "y": 1420
-  },
-  {
-   "t0": 23.48,
-   "t1": 25.88,
-   "palavras": [
-    {
-     "p": "R$ 999,99",
-     "ini": 23.52
-    }
-   ],
-   "y": 1420
-  },
-  {
-   "t0": 28.12,
-   "t1": 28.78,
-   "palavras": [
-    {
-     "p": "E",
-     "ini": 28.16
-    },
-    {
-     "p": "a",
-     "ini": 28.5
-    },
-    {
-     "p": "gente",
-     "ini": 28.62
+     "ini": 12.22
     }
    ],
    "y": 1440
   },
   {
-   "t0": 28.78,
-   "t1": 29.34,
-   "palavras": [
-    {
-     "p": "monta",
-     "ini": 28.82
-    },
-    {
-     "p": "o",
-     "ini": 29.16
-    },
-    {
-     "p": "seu",
-     "ini": 29.22
-    }
-   ],
-   "y": 1440
-  },
-  {
-   "t0": 29.34,
-   "t1": 30.16,
+   "t0": 12.34,
+   "t1": 13.5,
    "palavras": [
     {
      "p": "cardápio",
-     "ini": 29.38
+     "ini": 12.38
+    },
+    {
+     "p": "em",
+     "ini": 12.74
+    },
+    {
+     "p": "site",
+     "ini": 12.92
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 13.52,
+   "t1": 16.42,
+   "palavras": [
+    {
+     "p": "aí",
+     "ini": 13.56
+    },
+    {
+     "p": "é",
+     "ini": 13.68
+    },
+    {
+     "p": "R$ 299,90",
+     "ini": 14.3
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 16.88,
+   "t1": 17.46,
+   "palavras": [
+    {
+     "p": "Quer",
+     "ini": 16.92
+    },
+    {
+     "p": "também",
+     "ini": 17.06
+    },
+    {
+     "p": "o",
+     "ini": 17.34
+    }
+   ]
+  },
+  {
+   "t0": 17.46,
+   "t1": 17.66,
+   "palavras": [
+    {
+     "p": "app",
+     "ini": 17.5
+    }
+   ]
+  },
+  {
+   "t0": 17.66,
+   "t1": 18.28,
+   "palavras": [
+    {
+     "p": "com",
+     "ini": 17.7
+    },
+    {
+     "p": "o",
+     "ini": 17.94
+    },
+    {
+     "p": "ícone",
+     "ini": 18.06
+    }
+   ]
+  },
+  {
+   "t0": 18.28,
+   "t1": 18.82,
+   "palavras": [
+    {
+     "p": "da",
+     "ini": 18.32
+    },
+    {
+     "p": "sua",
+     "ini": 18.5
+    },
+    {
+     "p": "loja",
+     "ini": 18.64
+    }
+   ]
+  },
+  {
+   "t0": 18.82,
+   "t1": 19.44,
+   "palavras": [
+    {
+     "p": "no",
+     "ini": 18.86
+    },
+    {
+     "p": "celular",
+     "ini": 18.98
+    },
+    {
+     "p": "do",
+     "ini": 19.28
+    }
+   ]
+  },
+  {
+   "t0": 19.44,
+   "t1": 20.58,
+   "palavras": [
+    {
+     "p": "cliente?",
+     "ini": 19.48
+    }
+   ]
+  },
+  {
+   "t0": 20.92,
+   "t1": 23.18,
+   "palavras": [
+    {
+     "p": "R$ 599,90",
+     "ini": 20.96
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 23.34,
+   "t1": 24.12,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 23.38
+    },
+    {
+     "p": "tráfego",
+     "ini": 23.54
+    },
+    {
+     "p": "pago",
+     "ini": 23.88
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 24.12,
+   "t1": 25.08,
+   "palavras": [
+    {
+     "p": "é",
+     "ini": 24.16
+    },
+    {
+     "p": "à",
+     "ini": 24.32
+    },
+    {
+     "p": "parte",
+     "ini": 24.48
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 25.22,
+   "t1": 27.56,
+   "palavras": [
+    {
+     "p": "R$ 999,99",
+     "ini": 25.26
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 27.56,
+   "t1": 28.36,
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 27.6
+    },
+    {
+     "p": "dá",
+     "ini": 28.1
+    },
+    {
+     "p": "pra",
+     "ini": 28.26
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 28.36,
+   "t1": 29.16,
+   "palavras": [
+    {
+     "p": "somar",
+     "ini": 28.4
     },
     {
      "p": "com",
-     "ini": 29.8
+     "ini": 28.66
+    },
+    {
+     "p": "qualquer",
+     "ini": 28.86
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 29.16,
+   "t1": 29.8,
+   "palavras": [
+    {
+     "p": "plano",
+     "ini": 29.2
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 33.0,
+   "t1": 33.2,
+   "palavras": [
+    {
+     "p": "Ah",
+     "ini": 33.04
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 33.14,
+   "t1": 34.0,
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 33.18
+    },
+    {
+     "p": "o",
+     "ini": 33.46
+    },
+    {
+     "p": "cardápio",
+     "ini": 33.58
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 34.0,
+   "t1": 34.5,
+   "palavras": [
+    {
+     "p": "a",
+     "ini": 34.04
+    },
+    {
+     "p": "gente",
+     "ini": 34.06
+    },
+    {
+     "p": "monta",
+     "ini": 34.26
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 34.5,
+   "t1": 35.2,
+   "palavras": [
+    {
+     "p": "pra",
+     "ini": 34.54
+    },
+    {
+     "p": "você",
+     "ini": 34.72
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 35.2,
+   "t1": 35.62,
+   "palavras": [
+    {
+     "p": "com",
+     "ini": 35.24
     },
     {
      "p": "as",
-     "ini": 30.02
+     "ini": 35.38
+    },
+    {
+     "p": "suas",
+     "ini": 35.48
     }
    ],
    "y": 1440
   },
   {
-   "t0": 30.16,
-   "t1": 30.92,
+   "t0": 35.62,
+   "t1": 36.38,
    "palavras": [
     {
-     "p": "suas",
-     "ini": 30.2
-    },
-    {
      "p": "fotos",
-     "ini": 30.38
+     "ini": 35.66
     },
     {
      "p": "e",
-     "ini": 30.74
+     "ini": 36.04
+    },
+    {
+     "p": "os",
+     "ini": 36.32
     }
    ],
    "y": 1440
   },
   {
-   "t0": 30.92,
-   "t1": 32.0,
+   "t0": 36.38,
+   "t1": 37.82,
    "palavras": [
     {
-     "p": "os",
-     "ini": 30.96
-    },
-    {
      "p": "seus",
-     "ini": 31.08
+     "ini": 36.42
     },
     {
      "p": "preços",
-     "ini": 31.26
+     "ini": 36.62
     }
    ],
    "y": 1440
   },
   {
-   "t0": 32.0,
-   "t1": 32.74,
+   "t0": 37.82,
+   "t1": 38.94,
    "palavras": [
     {
-     "p": "Chama",
-     "ini": 32.04
+     "p": "Ficou",
+     "ini": 37.86
     },
     {
-     "p": "no",
-     "ini": 32.2
+     "p": "alguma",
+     "ini": 37.98
     },
     {
-     "p": "WhatsApp",
-     "ini": 32.3
+     "p": "dúvida?",
+     "ini": 38.22
     }
    ],
    "y": 1290
   },
   {
-   "t0": 32.74,
-   "t1": 33.44,
+   "t0": 39.1,
+   "t1": 39.64,
    "palavras": [
     {
-     "p": "pelo",
-     "ini": 32.78
+     "p": "Me",
+     "ini": 39.14
     },
     {
+     "p": "chama",
+     "ini": 39.32
+    },
+    {
+     "p": "pelo",
+     "ini": 39.48
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 39.64,
+   "t1": 40.52,
+   "palavras": [
+    {
      "p": "link",
-     "ini": 33.04
+     "ini": 39.68
     },
     {
      "p": "da",
-     "ini": 33.3
-    }
-   ],
-   "y": 1290
-  },
-  {
-   "t0": 33.44,
-   "t1": 34.02,
-   "palavras": [
+     "ini": 39.86
+    },
     {
      "p": "bio",
-     "ini": 33.48
+     "ini": 40.02
     }
    ],
    "y": 1290
