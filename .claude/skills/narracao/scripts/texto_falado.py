@@ -258,11 +258,15 @@ FIM_FRASE = re.compile(r'(?<=[.!?…])\s+')
 def ler_roteiro(caminho_ou_texto):
     """Devolve lista de frases: [{'texto', 'inicio'?, 'fim'?}]. Aceita .txt, .json ou texto direto."""
     p = Path(caminho_ou_texto)
-    if p.exists() and p.suffix.lower() == '.json':
+    try:
+        existe = p.exists()
+    except OSError:              # texto longo passado direto (não é caminho de arquivo)
+        existe = False
+    if existe and p.suffix.lower() == '.json':
         d = json.loads(p.read_text(encoding='utf-8'))
         frases = d.get('frases', d) if isinstance(d, dict) else d
         return [f if isinstance(f, dict) else {'texto': f} for f in frases]
-    texto = p.read_text(encoding='utf-8') if p.exists() else str(caminho_ou_texto)
+    texto = p.read_text(encoding='utf-8') if existe else str(caminho_ou_texto)
     frases = []
     for linha in texto.splitlines():
         linha = linha.strip()

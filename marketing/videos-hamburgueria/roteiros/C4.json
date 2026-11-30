@@ -1,0 +1,482 @@
+{
+ "id": "C4",
+ "tema": "pro",
+ "paleta": "mostarda",
+ "musica": "funk",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "texto": "3 sinais de que *o dinheiro não sobra*",
+   "etiqueta": "Dono de hamburgueria",
+   "dur": 4.66
+  },
+  {
+   "tipo": "burger",
+   "texto": "Quanto custa *o seu lanche?*",
+   "rotulo": "Ilustração 3D",
+   "camadas": [
+    {
+     "camada": "pao_cima",
+     "nome": "Pão",
+     "valor": "R$ ?"
+    },
+    {
+     "camada": "bacon",
+     "nome": "Bacon",
+     "valor": "R$ ?"
+    },
+    {
+     "camada": "queijo",
+     "nome": "Cheddar",
+     "valor": "R$ ?"
+    },
+    {
+     "camada": "carne",
+     "nome": "Blend",
+     "valor": "R$ ?"
+    }
+   ],
+   "total": "Preço no chute",
+   "explode": 0.9,
+   "dur": 5.64
+  },
+  {
+   "tipo": "nota",
+   "nota": "ACABOU O PÃO!!\n(sexta, 21h40)",
+   "texto": "E *ninguém avisou.*",
+   "atraso": 0.6,
+   "dur": 3.4
+  },
+  {
+   "tipo": "conta",
+   "titulo": "FECHAMENTO DO CAIXA · EXEMPLO",
+   "linhas": [
+    {
+     "rotulo": "No sistema",
+     "valor": 1840,
+     "prefixo": "R$ ",
+     "em": 0.6
+    },
+    {
+     "rotulo": "Na gaveta",
+     "valor": 1712,
+     "prefixo": "R$ ",
+     "em": 0.9
+    },
+    {
+     "rotulo": "Diferença",
+     "valor": 128,
+     "prefixo": "− R$ ",
+     "tipo": "tot",
+     "em": 1.9
+    }
+   ],
+   "dur": 3.18
+  },
+  {
+   "tipo": "texto",
+   "texto": "Não é venda. *É controle.*",
+   "modo": "bate",
+   "dur": 4.94
+  },
+  {
+   "tipo": "painel",
+   "telas": [
+    {
+     "img": "d_cmv",
+     "foco": [
+      0.19,
+      0.2,
+      0.62,
+      0.55
+     ],
+     "destaque": {
+      "caixa": [
+       0.655,
+       0.255,
+       0.082,
+       0.5
+      ],
+      "rotulo": "CMV"
+     },
+     "dur": 2.2
+    },
+    {
+     "img": "d_estoque",
+     "foco": [
+      0.19,
+      0.14,
+      0.62,
+      0.5
+     ],
+     "dur": 0.88
+    },
+    {
+     "img": "d_caixa",
+     "foco": [
+      0.7624,
+      0.1278,
+      0.2376,
+      0.1933
+     ],
+     "dur": 1.01
+    }
+   ]
+  },
+  {
+   "tipo": "marca",
+   "linha": "Custo, estoque e caixa sob controle",
+   "botao": "Fale com a equipe",
+   "rodape": "Sistema + cardápio a partir de <b>R$ 299,90</b>/mês",
+   "dur": 2.812
+  }
+ ],
+ "legendas": [
+  {
+   "t0": 4.74,
+   "t1": 4.94,
+   "palavras": [
+    {
+     "p": "Um",
+     "ini": 4.78
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 4.88,
+   "t1": 5.74,
+   "palavras": [
+    {
+     "p": "você",
+     "ini": 4.92
+    },
+    {
+     "p": "não",
+     "ini": 5.24
+    },
+    {
+     "p": "sabe",
+     "ini": 5.54
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 5.74,
+   "t1": 6.56,
+   "palavras": [
+    {
+     "p": "quanto",
+     "ini": 5.78
+    },
+    {
+     "p": "custa",
+     "ini": 6.12
+    },
+    {
+     "p": "o",
+     "ini": 6.52
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 6.56,
+   "t1": 7.72,
+   "palavras": [
+    {
+     "p": "seu",
+     "ini": 6.6
+    },
+    {
+     "p": "lanche",
+     "ini": 6.8
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 7.72,
+   "t1": 9.0,
+   "palavras": [
+    {
+     "p": "Sem",
+     "ini": 7.76
+    },
+    {
+     "p": "ficha",
+     "ini": 8.0
+    },
+    {
+     "p": "técnica",
+     "ini": 8.3
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 9.0,
+   "t1": 9.56,
+   "palavras": [
+    {
+     "p": "o",
+     "ini": 9.04
+    },
+    {
+     "p": "preço",
+     "ini": 9.16
+    },
+    {
+     "p": "é",
+     "ini": 9.36
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 9.56,
+   "t1": 10.22,
+   "palavras": [
+    {
+     "p": "chute",
+     "ini": 9.6
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 13.78,
+   "t1": 14.26,
+   "palavras": [
+    {
+     "p": "Três",
+     "ini": 13.82
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 14.26,
+   "t1": 14.8,
+   "palavras": [
+    {
+     "p": "no",
+     "ini": 14.3
+    },
+    {
+     "p": "fim",
+     "ini": 14.44
+    },
+    {
+     "p": "da",
+     "ini": 14.6
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 14.8,
+   "t1": 15.2,
+   "palavras": [
+    {
+     "p": "noite",
+     "ini": 14.84
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 15.2,
+   "t1": 15.9,
+   "palavras": [
+    {
+     "p": "o",
+     "ini": 15.24
+    },
+    {
+     "p": "caixa",
+     "ini": 15.38
+    },
+    {
+     "p": "nunca",
+     "ini": 15.6
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 15.9,
+   "t1": 16.62,
+   "palavras": [
+    {
+     "p": "bate",
+     "ini": 15.94
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 21.9,
+   "t1": 22.7,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 21.94
+    },
+    {
+     "p": "nosso",
+     "ini": 22.14
+    },
+    {
+     "p": "sistema",
+     "ini": 22.36
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 22.7,
+   "t1": 23.54,
+   "palavras": [
+    {
+     "p": "mostra",
+     "ini": 22.74
+    },
+    {
+     "p": "o",
+     "ini": 23.14
+    },
+    {
+     "p": "custo",
+     "ini": 23.26
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 23.54,
+   "t1": 24.68,
+   "palavras": [
+    {
+     "p": "de",
+     "ini": 23.58
+    },
+    {
+     "p": "cada",
+     "ini": 23.76
+    },
+    {
+     "p": "lanche",
+     "ini": 23.94
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 24.68,
+   "t1": 25.4,
+   "palavras": [
+    {
+     "p": "avisa",
+     "ini": 24.72
+    },
+    {
+     "p": "o",
+     "ini": 24.92
+    },
+    {
+     "p": "estoque",
+     "ini": 25.16
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 25.4,
+   "t1": 25.96,
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 25.44
+    },
+    {
+     "p": "fecha",
+     "ini": 25.6
+    },
+    {
+     "p": "o",
+     "ini": 25.8
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 25.96,
+   "t1": 26.64,
+   "palavras": [
+    {
+     "p": "caixa",
+     "ini": 26.0
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 26.94,
+   "t1": 27.6,
+   "palavras": [
+    {
+     "p": "Fala",
+     "ini": 26.98
+    },
+    {
+     "p": "com",
+     "ini": 27.22
+    },
+    {
+     "p": "a",
+     "ini": 27.46
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 27.6,
+   "t1": 28.3,
+   "palavras": [
+    {
+     "p": "gente",
+     "ini": 27.64
+    }
+   ],
+   "y": 1290
+  }
+ ],
+ "extras": [
+  {
+   "tipo": "badge",
+   "texto": "1",
+   "ini": 4.81,
+   "fim": 10.3,
+   "x": 860,
+   "y": 96
+  },
+  {
+   "tipo": "badge",
+   "texto": "2",
+   "ini": 10.45,
+   "fim": 13.7,
+   "x": 860,
+   "y": 96
+  },
+  {
+   "tipo": "badge",
+   "texto": "3",
+   "ini": 13.85,
+   "fim": 16.88,
+   "x": 860,
+   "y": 96
+  }
+ ]
+}

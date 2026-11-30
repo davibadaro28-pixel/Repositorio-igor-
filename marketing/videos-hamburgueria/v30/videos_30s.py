@@ -1,0 +1,329 @@
+"""Cinco vídeos de ~30 s para vender a Sua Hamburgueria, cada um com um conceito de anúncio diferente, editados no tempo
+da narração (a voz manda: cada cena começa na palavra em que a fala chega nela, e as legendas seguem palavra por palavra).
+
+Conceitos (formatos que mais aparecem entre os anúncios que escalam no Meta, e diferentes entre si de propósito):
+  C1 A conta                  resultado/dados: quanto a comissão custa em um ano
+  C2 Sexta, 21h               história/POV: o caos no WhatsApp e a mesma noite organizada
+  C3 Do clique à entrega      demonstração do sistema real, com cronômetro
+  C4 3 sinais                 lista/educativo: "vende bem, mas o dinheiro não sobra"
+  C5 Impulsionar não é tráfego  contrário/quebra de crença sobre tráfego pago
+
+Uso:
+  python3 videos_30s.py textos                       → falas/<id>.txt (uma frase por linha) e falas/<id>.elevenlabs.txt
+  python3 videos_30s.py montar C1 narracao/C1.wav     → ../roteiros/C1.json (cenas com duração, legendas, extras)
+                                                       e tempos/C1.json (o tempo de cada palavra)
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+SKILL = AQUI.parents[2] / '.claude' / 'skills' / 'narracao' / 'scripts'
+sys.path.insert(0, str(SKILL))
+sys.path.insert(0, str(AQUI.parent))
+
+from roteiros import COZ, CX, NOVO, TOQUE, pad  # noqa: E402
+
+RT_ANUNCIO = 'Exemplos de anúncios'
+
+
+def T(ancora, img, **k):
+    d = {'img': img, 'ancora': ancora}
+    d.update(k)
+    if d.get('toque') is True:          # o ponto do toque gravado na captura da tela
+        d['toque'] = TOQUE[img]
+    return d
+
+
+V = {
+    'C1': {
+        'titulo': 'A conta', 'paleta': 'creme', 'musica': 'boombap',
+        'voz': {'elevenlabs': ('F6z5r8W1ZxTsvUyVlvpG', 'Samuel - Deep & Corporate'), 'kokoro': 'pm_santa'},
+        'fala': '[confident] Faz essa conta comigo. Pedido médio de R$ 50. Seiscentos pedidos por mês. Se o aplicativo fica com 23%, são '
+                'R$ 6.900 por mês. Em um ano, passa de R$ 82 mil. Agora pensa: e se metade viesse pelo seu próprio cardápio? Sem comissão. '
+                'Mensalidade fixa de R$ 199,90. O cliente pede pelo seu link, e o pedido cai direto no seu painel. Manda uma mensagem, e a gente '
+                'faz essa conta com os seus números.',
+        'cenas': [
+            {'ancora': 'Faz essa conta', 'tipo': 'texto', 'texto': 'Faz essa *conta* comigo.', 'etiqueta': 'Para donos de hamburgueria', 'sem_legenda': True},
+            {'ancora': 'Pedido médio', 'tipo': 'conta', 'titulo': 'EXEMPLO COM NÚMEROS REDONDOS',
+             'linhas': [{'rotulo': 'Pedido médio', 'valor': 50, 'prefixo': 'R$ ', 'ancora': 'Pedido médio'},
+                        {'rotulo': 'Pedidos por mês', 'valor': 600, 'ancora': 'Seiscentos'},
+                        {'rotulo': 'Comissão de 23%', 'valor': 6900, 'prefixo': 'R$ ', 'sufixo': '/mês', 'tipo': 'tot', 'ancora': 'são'},
+                        {'rotulo': 'Em 12 meses', 'valor': 82800, 'prefixo': 'R$ ', 'tipo': 'ano', 'ancora': 'Em um ano'}],
+             'rodape': 'A comissão muda conforme o aplicativo e o plano.', 'leg_y': 1420},
+            {'ancora': 'Agora pensa', 'tipo': 'texto', 'texto': 'E se *metade* viesse pelo seu próprio cardápio?', 'foto': 'smash-duplo', 'sem_legenda': True},
+            {'ancora': 'Sem comissão', 'tipo': 'preco', 'plano': 'Cardápio digital', 'valor': '199,90', 'texto': 'Mensalidade fixa',
+             'itens': ['Sem comissão por pedido', 'Pedidos em tempo real', 'Link e QR Code'], 'leg_y': 1420},
+            {'ancora': 'O cliente pede', 'tipo': 'celular', 'telas': [T('O cliente pede', 'p01_menu', toque=True), T('seu link', 'p02_produto', toque=True)]},
+            {'ancora': 'e o pedido cai', 'tipo': 'painel', 'telas': [T('e o pedido cai', 'd_pedidos_depois', foco=pad(NOVO, 0.03, 0.04), destaque={'caixa': NOVO, 'rotulo': 'Pedido novo'}, som='ding')]},
+            {'ancora': 'Manda uma mensagem', 'tipo': 'marca', 'linha': 'Cardápio digital sem comissão', 'botao': 'Faça a conta com a gente', 'rodape': 'Fale com a nossa equipe no WhatsApp', 'leg_y': 1290},
+        ],
+    },
+    'C2': {
+        'titulo': 'Sexta, 21h', 'paleta': 'noite', 'musica': 'house',
+        'voz': {'elevenlabs': ('RPK3rjRcGgrmLKag7pHZ', 'Viviane - Vendedora Simpática e Natural'), 'kokoro': 'pf_dora'},
+        'fala': '[tired] Sexta, nove da noite. O WhatsApp não para de apitar. Um quer sem cebola, outro pergunta o preço, outro cobra o lanche. '
+                'E você anotando tudo no papel, com a chapa cheia. [relieved] Agora, a mesma sexta com a Sua Hamburgueria. O pedido chega pronto, '
+                'do jeito que o cliente escolheu. A cozinha vê tudo na tela, na ordem certa. O motoboy sai com a rota. E você só acompanha. '
+                'Quer ver isso na sua loja? Fala com a gente.',
+        'cenas': [
+            {'ancora': 'Sexta, nove', 'tipo': 'relogio', 'dia': 'Sexta-feira', 'de': '20:59', 'para': '21:00'},
+            {'ancora': 'O WhatsApp', 'tipo': 'avisos', 'texto': 'O WhatsApp *não para.*', 'tela': False, 'rotulo': 'Ilustração', 'passo': 0.5,
+             'itens': [['WhatsApp · Carlos', 'Tem sem cebola?', '21:00', 'vd'], ['WhatsApp · Ana', 'Quanto tá o combo?', '21:00', 'vd'],
+                       ['WhatsApp · Rafael', 'Meu lanche não chegou ainda', '21:01', 'vd'], ['WhatsApp · Júlia', 'Aceita Pix?', '21:01', 'vd']],
+             'ancoras_itens': ['O WhatsApp', 'Um quer', 'outro pergunta', 'outro cobra'], 'leg_y': 1420},
+            {'ancora': 'E você anotando', 'tipo': 'nota', 'nota': 'smash duplo\nsem cebola!!\n+ bacon\nentrega?? pix??', 'texto': 'E você *anotando no papel.*', 'atraso': 0.5, 'sem_legenda': True},
+            {'ancora': 'Agora, a mesma', 'tipo': 'texto', 'texto': 'A mesma sexta, *organizada.*', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'O pedido chega', 'tipo': 'painel', 'telas': [T('O pedido chega', 'd_pedidos_depois', foco=pad(NOVO, 0.03, 0.04), destaque={'caixa': NOVO, 'rotulo': 'Pedido novo'}, som='ding')]},
+            {'ancora': 'A cozinha vê', 'tipo': 'painel', 'telas': [T('A cozinha vê', 'k01_cozinha', foco=COZ, toque=True), T('na ordem certa', 'k02_cozinha_pronto', foco=COZ, som='success')]},
+            {'ancora': 'O motoboy sai', 'tipo': 'celular', 'telas': [T('O motoboy sai', 'e01_entregador', zoom={'x': 0.4, 'y': 0.27, 's': 1.6})]},
+            {'ancora': 'E você só', 'tipo': 'celular', 'telas': [T('E você só', 'm_inicio_longo', rolar=[0, 0.3])]},
+            {'ancora': 'Quer ver isso', 'tipo': 'marca', 'linha': 'Pedidos, cozinha e entrega num sistema só', 'botao': 'Ver na minha loja', 'rodape': 'Fale com a gente no WhatsApp', 'leg_y': 1290},
+        ],
+    },
+    'C3': {
+        'titulo': 'Do clique à entrega', 'paleta': None, 'musica': 'pop',
+        'voz': {'elevenlabs': ('gHd1exuPmjC5yOMlzA9t', 'Cajó - Natural, Articulate Brazilian'), 'kokoro': 'pm_alex'},
+        'fala': '[warmly] Olha o caminho de um pedido no seu delivery. O cliente abre o seu link e escolhe o lanche: ponto da carne, adicional de '
+                'bacon, batata grande. Escolhe o bairro, e a taxa de entrega entra sozinha. Paga no Pix. Na mesma hora, o pedido apita no seu '
+                'painel. A cozinha vê na tela e marca como pronto. O motoboy recebe a rota e o valor. E o cliente acompanha tudo pelo celular. '
+                'Teste esse mesmo sistema agora, no nosso site.',
+        'cenas': [
+            {'ancora': 'Olha o caminho', 'tipo': 'texto', 'texto': 'Do clique à entrega, *em tempo real.*', 'etiqueta': 'Sistema real · dados de demonstração', 'sem_legenda': True},
+            {'ancora': 'O cliente abre', 'tipo': 'celular', 'telas': [
+                T('O cliente abre', 'p01_menu', toque=True), T('ponto da carne', 'p02_produto', zoom={'x': 0.4, 'y': 0.67, 's': 2.0}),
+                T('adicional de', 'p04_bacon', toque=True), T('batata grande', 'p07_batata_grande', toque=True)]},
+            {'ancora': 'Escolhe o bairro', 'tipo': 'celular', 'telas': [
+                T('Escolhe o bairro', 'p10_endereco', zoom={'x': 0.35, 'y': 0.2, 's': 2.2}), T('Paga no Pix', 'p11_pagamento', zoom={'x': 0.4, 'y': 0.74, 's': 1.8})]},
+            {'ancora': 'Na mesma hora', 'tipo': 'painel', 'telas': [T('Na mesma hora', 'd_pedidos_depois', foco=pad(NOVO, 0.03, 0.04), destaque={'caixa': NOVO, 'rotulo': 'Pedido novo'}, som='ding')]},
+            {'ancora': 'A cozinha vê', 'tipo': 'painel', 'telas': [T('A cozinha vê', 'k01_cozinha', foco=COZ, toque=True), T('marca como pronto', 'k02_cozinha_pronto', foco=COZ, som='success')]},
+            {'ancora': 'O motoboy recebe', 'tipo': 'celular', 'telas': [T('O motoboy recebe', 'e01_entregador', zoom={'x': 0.4, 'y': 0.27, 's': 1.6})]},
+            {'ancora': 'E o cliente acompanha', 'tipo': 'celular', 'telas': [T('E o cliente acompanha', 'p15_saiu', zoom={'x': 0.45, 'y': 0.5, 's': 1.7})]},
+            {'ancora': 'Teste esse mesmo', 'tipo': 'marca', 'linha': 'Cardápio, painel, cozinha e entrega', 'botao': 'Testar o sistema', 'rodape': 'Demonstração aberta no nosso site', 'leg_y': 1290},
+        ],
+        'extras': [{'tipo': 'crono', 'de_cena': 1, 'ate_cena': 6}],
+    },
+    'C4': {
+        'titulo': '3 sinais', 'paleta': 'mostarda', 'musica': 'funk',
+        'voz': {'elevenlabs': ('Vt2wXa5zSaS5HQMb3E9Q', 'Marianne - Advertisement'), 'kokoro': 'pf_dora'},
+        'fala': 'Três sinais de que a sua hamburgueria vende bem, mas o dinheiro não sobra. Um: você não sabe quanto custa o seu lanche. Sem '
+                'ficha técnica, o preço é chute. Dois: o pão acaba no meio da sexta, e ninguém avisou. Três: no fim da noite, o caixa nunca bate. '
+                'Viu dois desses? O problema não é venda. É controle. O nosso sistema mostra o custo de cada lanche, avisa o estoque e fecha o '
+                'caixa. Fala com a gente.',
+        'cenas': [
+            {'ancora': 'Três sinais', 'tipo': 'texto', 'texto': '3 sinais de que *o dinheiro não sobra*', 'etiqueta': 'Dono de hamburgueria', 'sem_legenda': True},
+            {'ancora': 'Um: você', 'tipo': 'burger', 'texto': 'Quanto custa *o seu lanche?*', 'rotulo': 'Ilustração 3D',
+             'camadas': [{'camada': 'pao_cima', 'nome': 'Pão', 'valor': 'R$ ?'}, {'camada': 'bacon', 'nome': 'Bacon', 'valor': 'R$ ?'},
+                         {'camada': 'queijo', 'nome': 'Cheddar', 'valor': 'R$ ?'}, {'camada': 'carne', 'nome': 'Blend', 'valor': 'R$ ?'}],
+             'total': 'Preço no chute', 'explode': 0.9, 'leg_y': 1420},
+            {'ancora': 'Dois: o pão', 'tipo': 'nota', 'nota': 'ACABOU O PÃO!!\n(sexta, 21h40)', 'texto': 'E *ninguém avisou.*', 'atraso': 0.6, 'sem_legenda': True},
+            {'ancora': 'Três: no fim', 'tipo': 'conta', 'titulo': 'FECHAMENTO DO CAIXA · EXEMPLO',
+             'linhas': [{'rotulo': 'No sistema', 'valor': 1840, 'prefixo': 'R$ ', 'ancora': 'no fim'},
+                        {'rotulo': 'Na gaveta', 'valor': 1712, 'prefixo': 'R$ ', 'ancora': 'da noite'},
+                        {'rotulo': 'Diferença', 'valor': 128, 'prefixo': '− R$ ', 'tipo': 'tot', 'ancora': 'nunca bate'}], 'leg_y': 1420},
+            {'ancora': 'Viu dois', 'tipo': 'texto', 'texto': 'Não é venda. *É controle.*', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'O nosso sistema', 'tipo': 'painel', 'telas': [
+                T('mostra o custo', 'd_cmv', foco=[0.19, 0.2, 0.62, 0.55], destaque={'caixa': [0.655, 0.255, 0.082, 0.5], 'rotulo': 'CMV'}),
+                T('avisa o estoque', 'd_estoque', foco=[0.19, 0.14, 0.62, 0.5]),
+                T('fecha o caixa', 'd_caixa', foco=pad(CX['caixa_gaveta'], 0.03, 0.04))]},
+            {'ancora': 'Fala com a gente', 'tipo': 'marca', 'linha': 'Custo, estoque e caixa sob controle', 'botao': 'Fale com a equipe', 'rodape': 'Sistema + cardápio a partir de <b>R$ 299,90</b>/mês', 'leg_y': 1290},
+        ],
+        'extras': [{'tipo': 'badge', 'texto': '1', 'cena': 1}, {'tipo': 'badge', 'texto': '2', 'cena': 2}, {'tipo': 'badge', 'texto': '3', 'cena': 3}],
+    },
+    'C5': {
+        'titulo': 'Impulsionar não é tráfego', 'paleta': 'vinho', 'musica': 'trap',
+        'voz': {'elevenlabs': ('PKoLMZQNTkKzc8W7Fy4P', 'Mateus - Anúncio, Notícia e Explicação'), 'kokoro': 'pm_alex'},
+        'fala': '[confident] Impulsionar post não é tráfego pago. O botão azul compra curtida, não pedido. Tráfego de verdade fala com quem está com '
+                'fome, hoje, perto da sua loja. A gente cria vídeos pra sua hamburgueria, testa vários ângulos e mede quanto custa cada conversa '
+                'que chega no seu WhatsApp. E quando o cliente chama, o seu cardápio digital fecha o pedido. Tráfego pago por R$ 999,99 por mês, '
+                'somando a qualquer plano. Fala com a nossa equipe.',
+        'cenas': [
+            {'ancora': 'Impulsionar post', 'tipo': 'botao', 'texto': 'Impulsionar *não é* tráfego pago.', 'foto': 'smash-duplo', 'carimbo': 'curtida ≠ pedido',
+             'ancora_carimbo': 'compra curtida', 'sem_legenda': True},
+            {'ancora': 'Tráfego de verdade', 'tipo': 'texto', 'texto': 'Quem está *com fome*, hoje, perto da sua loja.', 'foto': 'cheese-bacon', 'sem_legenda': True},
+            {'ancora': 'A gente cria', 'tipo': 'carrossel', 'rot': RT_ANUNCIO, 'telas': [
+                {'img': 'ad_V07', 'legenda': 'Vídeos para *hamburgueria*'}, {'img': 'ad_V03', 'legenda': 'Vários *ângulos*'}, {'img': 'ad_V02', 'legenda': 'Cada um com *um problema*'}]},
+            {'ancora': 'e mede', 'tipo': 'lista', 'texto': 'Todo mês, *você vê*:', 'icone': 'ok',
+             'itens': ['Quanto investiu', 'Quantas conversas chegaram', 'Quanto custou cada uma'], 'ancoras_itens': ['e mede', 'quanto custa', 'que chega'], 'leg_y': 1420},
+            {'ancora': 'E quando o cliente', 'tipo': 'chat', 'nome': 'cliente.novo', 'gap': 0.45,
+             'msgs': [['r', 'Oi! Vi o vídeo de vocês'], ['r', 'Tem smash duplo hoje?'], ['l', 'Tem sim! Pede pelo link 👇']], 'leg_y': 1420},
+            {'ancora': 'o seu cardápio', 'tipo': 'celular', 'telas': [T('o seu cardápio', 'p01_menu', toque=True), T('fecha o pedido', 'p12_recebido')]},
+            {'ancora': 'Tráfego pago por', 'tipo': 'preco', 'plano': 'Tráfego pago', 'valor': '999,99', 'texto': 'Soma a qualquer plano',
+             'itens': ['Criação dos vídeos', 'Gestão das campanhas', 'Relatório mensal'], 'nota': 'A verba dos anúncios é paga direto ao Meta.', 'leg_y': 1420},
+            {'ancora': 'Fala com a nossa', 'tipo': 'marca', 'linha': 'Anúncios que trazem conversa', 'botao': 'Fale com a equipe', 'rodape': 'Tráfego, cardápio e sistema', 'leg_y': 1290},
+        ],
+    },
+}
+
+TAG = re.compile(r'\[[^\]]+\]\s*')
+SEM_ACENTO = str.maketrans('áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÜÇ', 'aaaaeeiooouucAAAAEEIOOOUUC')
+
+
+def limpa(fala):
+    return re.sub(r'\s+', ' ', TAG.sub('', fala)).strip()
+
+
+def norm(w):
+    return re.sub(r'[^\w$%]', '', w.translate(SEM_ACENTO).lower())
+
+
+def textos():
+    out = AQUI / 'falas'
+    out.mkdir(exist_ok=True)
+    for vid, v in V.items():
+        frases = re.split(r'(?<=[.!?])\s+', limpa(v['fala']))
+        (out / f'{vid}.txt').write_text('\n'.join(frases) + '\n', encoding='utf-8')
+        (out / f'{vid}.elevenlabs.txt').write_text(v['fala'] + '\n', encoding='utf-8')
+    print('falas em', out)
+
+
+# ---------------------------------------------------------------- montagem no tempo da voz
+def tempos_palavras(audio, fala, modelo='medium'):
+    import avaliar as av
+    import texto_falado as tf
+    x = av.carregar(audio)
+    asr = av.transcrever(x, modelo)
+    frases = tf.ler_roteiro(limpa(fala))
+    pals, difs = av.alinhar(frases, asr)
+    # palavras sem tempo (a transcrição não reconheceu) ficam entre as vizinhas
+    for i, p in enumerate(pals):
+        if p['ini'] is None:
+            ant = next((pals[j] for j in range(i - 1, -1, -1) if pals[j]['ini'] is not None), None)
+            prox = next((pals[j] for j in range(i + 1, len(pals)) if pals[j]['ini'] is not None), None)
+            a = ant['fim'] if ant else 0.0
+            b = prox['ini'] if prox else a + 0.3
+            p['ini'], p['fim'] = a, max(a + 0.05, b)
+    # o fim real da fala pelo som (o reconhecedor marca o fim da última palavra cedo)
+    pr = av.prosodia(x)
+    soando = [(a, b) for a, b, lab in pr['intervalos'] if lab == 'sounding']
+    fim_fala = soando[-1][1] if soando else pals[-1]['fim']
+    return [{'p': p['p'], 'pont': p['pont'], 'ini': round(p['ini'], 3), 'fim': round(p['fim'], 3)} for p in pals], difs, fim_fala, len(x) / 16000
+
+
+class Ancoras:
+    def __init__(self, pals):
+        self.pals = pals
+        self.n = [norm(p['p']) for p in pals]
+
+    def acha(self, texto, desde=0):
+        alvo = [norm(w) for w in texto.split() if norm(w)]
+        for i in range(desde, len(self.n) - len(alvo) + 1):
+            if self.n[i:i + len(alvo)] == alvo:
+                return i
+        for i in range(0, len(self.n) - len(alvo) + 1):          # fora de ordem (âncora repetida antes)
+            if self.n[i:i + len(alvo)] == alvo:
+                return i
+        raise SystemExit(f'âncora não encontrada na fala: "{texto}"')
+
+    def t(self, texto, desde=0):
+        return self.pals[self.acha(texto, desde)]['ini']
+
+
+def legendas(pals, cortes, sem, y_cena):
+    """Blocos de até 3 palavras (ou 20 letras), quebrando na pontuação e nas pausas."""
+    def cena_de(t):
+        k = 0
+        while k + 1 < len(cortes) and cortes[k + 1] <= t + 1e-6:
+            k += 1
+        return k
+    blocos, cur = [], []
+    for i, p in enumerate(pals):
+        if cena_de(p['ini']) in sem:
+            if cur:
+                blocos.append(cur)
+                cur = []
+            continue
+        cur.append(p)
+        txt = ' '.join(re.sub(r'^R\$', 'R$ ', q['p']) for q in cur)
+        prox = pals[i + 1] if i + 1 < len(pals) else None
+        quebra = (len(cur) >= 3 or len(txt) >= 17 or re.search(r'[.!?:;,]', p['pont'] or '')
+                  or (prox and prox['ini'] - p['fim'] > 0.35) or (prox and cena_de(prox['ini']) != cena_de(p['ini'])))
+        if quebra:
+            blocos.append(cur)
+            cur = []
+    if cur:
+        blocos.append(cur)
+    out = []
+    for k, b in enumerate(blocos):
+        t0 = max(0.0, b[0]['ini'] - 0.04)
+        t1 = b[-1]['fim'] + 0.3
+        if k + 1 < len(blocos):
+            t1 = min(t1, blocos[k + 1][0]['ini'] - 0.04)
+        ws = [{'p': re.sub(r'^R\$', 'R$ ', w['p']) + ('?' if '?' in (w['pont'] or '') else ''), 'ini': round(w['ini'], 3)} for w in b]
+        y = y_cena[cena_de(b[0]['ini'])]
+        out.append({'t0': round(t0, 3), 't1': round(max(t1, t0 + 0.2), 3), 'palavras': ws, **({'y': y} if y else {})})
+    return out
+
+
+def montar(vid, audio):
+    v = V[vid]
+    pals, difs, fim_fala, dur_audio = tempos_palavras(audio, v['fala'])
+    A = Ancoras(pals)
+    cenas = v['cenas']
+    ini = []
+    pos = 0
+    for k, c in enumerate(cenas):
+        i = A.acha(c['ancora'], pos)
+        pos = i
+        t = 0.0 if k == 0 else max(ini[-1] + 0.8, pals[i]['ini'] - 0.12)
+        ini.append(round(t, 3))
+    fim_video = max(fim_fala + 1.6, dur_audio + 0.3)
+    cortes = ini + [fim_video]
+    saida = []
+    for k, c in enumerate(cenas):
+        t0, t1 = cortes[k], cortes[k + 1]
+        D = round(t1 - t0, 3)
+        s = {kk: vv for kk, vv in c.items() if kk not in ('ancora', 'sem_legenda', 'leg_y', 'ancoras_itens', 'ancora_carimbo')}
+        rel = lambda txt: max(0.15, A.t(txt) - t0)  # noqa: E731
+        if c['tipo'] in ('celular', 'painel'):
+            telas = [dict(x) for x in c['telas']]
+            starts = []
+            for j, tl_ in enumerate(telas):
+                a = t0 + 0.6 if j == 0 else max(starts[-1] + 0.6, A.t(tl_['ancora']) - 0.1) if tl_.get('ancora') else None
+                starts.append(a)
+            # telas sem âncora dividem o tempo que sobra
+            fim3d = t1 - 0.35
+            for j, tl_ in enumerate(telas):
+                b = starts[j + 1] if j + 1 < len(telas) and starts[j + 1] is not None else fim3d
+                tl_['dur'] = round(max(0.6, b - starts[j]), 3)
+                tl_.pop('ancora', None)
+            ajuste = (fim3d - (t0 + 0.6)) - sum(x['dur'] for x in telas)
+            telas[-1]['dur'] = round(telas[-1]['dur'] + ajuste, 3)
+            s['telas'] = telas
+        elif c['tipo'] == 'carrossel':
+            s['passo'] = round((D - 0.8) / len(c['telas']), 3)
+        else:
+            s['dur'] = D
+        if c['tipo'] == 'conta':
+            s['linhas'] = [{**{kk: vv for kk, vv in ln.items() if kk != 'ancora'}, 'em': round(rel(ln['ancora']), 3)} for ln in c['linhas']]
+        if c.get('ancoras_itens'):
+            s['tempos'] = [round(rel(x), 3) for x in c['ancoras_itens']]
+        if c.get('ancora_carimbo'):
+            s['em'] = round(rel(c['ancora_carimbo']), 3)
+        saida.append(s)
+    extras = []
+    for e in v.get('extras', []):
+        if e['tipo'] == 'badge':
+            extras.append({'tipo': 'badge', 'texto': e['texto'], 'ini': round(cortes[e['cena']] + 0.15, 3), 'fim': round(cortes[e['cena'] + 1], 3), 'x': 860, 'y': 96})
+        elif e['tipo'] == 'crono':
+            extras.append({'tipo': 'crono', 'ini': round(cortes[e['de_cena']], 3), 'fim': round(cortes[e['ate_cena'] + 1], 3)})
+    sem = {k for k, c in enumerate(cenas) if c.get('sem_legenda')}
+    y_cena = [c.get('leg_y', 1440 if c['tipo'] == 'painel' else None) for c in cenas]   # no painel a legenda fica abaixo do pedido
+    legs = legendas(pals, cortes, sem, y_cena)
+    spec = {'id': vid, 'tema': 'pro', 'paleta': v['paleta'], 'musica': v['musica'], 'cenas': saida, 'legendas': legs, 'extras': extras}
+    (AQUI.parent / 'roteiros' / f'{vid}.json').write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding='utf-8')
+    (AQUI / 'tempos').mkdir(exist_ok=True)
+    (AQUI / 'tempos' / f'{vid}.json').write_text(json.dumps({'audio': str(audio), 'fim_fala': fim_fala, 'fim_video': fim_video, 'cortes': cortes,
+                                                             'palavras': pals, 'divergencias': difs}, ensure_ascii=False, indent=1, default=str), encoding='utf-8')
+    print(f'{vid}: {len(cenas)} cenas, vídeo de {fim_video:.1f} s (fala até {fim_fala:.1f} s), {len(legs)} legendas, '
+          f'{len(difs)} divergência(s) de texto: ' + '; '.join(f'{d["esperado"]}→{d["ouvido"]}' for d in difs[:4]))
+    for k, c in enumerate(cenas):
+        print(f'   {cortes[k]:5.2f}–{cortes[k + 1]:5.2f}  {c["tipo"]:9s} {c["ancora"]}')
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'textos':
+        textos()
+    elif sys.argv[1] == 'montar':
+        montar(sys.argv[2], sys.argv[3])

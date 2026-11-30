@@ -11,7 +11,7 @@ const FOTOS = '/lojas/sua-hamburgueria/public/img/produtos/';
 const W = 1080, H = 1920;
 const id = new URLSearchParams(location.search).get('v');
 const SPEC = await (await fetch(`${BASE}roteiros/${id}.json`)).json();
-document.body.className = 't-' + (SPEC.tema || 'brasa');
+document.body.className = 't-' + (SPEC.tema || 'brasa') + (SPEC.paleta ? ' p-' + SPEC.paleta : '');
 
 const $ = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -297,7 +297,7 @@ CENA.lista = (c, t0, d, L) => {
     const row = $('div', 'it', ls);
     const ic = $('div', 'ic ' + (c.icone || 'x'), row, (c.icone || 'x') === 'x' ? '✕' : '✓');
     const tx = $('div', 'tx', row); const s1 = $('span', null, tx, a);
-    const t = t0 + 0.55 + i * gap;
+    const t = t0 + (c.tempos ? c.tempos[i] : 0.55 + i * gap);
     tl.fromTo(row, { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, immediateRender: false }, t);
     cue(t, 'pop');
     if (b) {   // vira solução
@@ -477,18 +477,20 @@ CENA.avisos = (c, t0, d, L) => {
     const h = $('h1', 'hk', z); const ws = palavras(c.texto, h); fit(h, 960, 290, 104);
     entraPalavras(ws, t0 + 0.05, 0.06, null);
   }
-  const f = $('div', 'fone', L); const im = $('img', null, f); im.src = `${BASE}telas/${c.tela || 'p01_menu'}.jpg`;
-  tl.fromTo(f, { y: 500, opacity: 0, xPercent: -50 }, { y: 0, opacity: 1, xPercent: -50, duration: 0.8, ease: 'power3.out', immediateRender: false }, t0 + 0.1);
-  tl.fromTo(f, { y: 0 }, { y: -40, duration: d, ease: 'none', immediateRender: false }, t0 + 0.9);
+  if (c.tela !== false) {
+    const f = $('div', 'fone', L); const im = $('img', null, f); im.src = `${BASE}telas/${c.tela || 'p01_menu'}.jpg`;
+    tl.fromTo(f, { y: 500, opacity: 0, xPercent: -50 }, { y: 0, opacity: 1, xPercent: -50, duration: 0.8, ease: 'power3.out', immediateRender: false }, t0 + 0.1);
+    tl.fromTo(f, { y: 0 }, { y: -40, duration: d, ease: 'none', immediateRender: false }, t0 + 0.9);
+  }
   cue(t0 + 0.1, 'whoosh');
   const box = $('div', 'toasts', L);
   (c.itens || []).forEach(([titulo, sub, valor, cor], i) => {
     const el = $('div', 'toast', box, `<i class="${cor || ''}"></i><div><b>${titulo}</b><small>${sub}</small></div><em>${valor || ''}</em>`);
-    const t = t0 + 0.9 + i * (c.passo || 0.85);
+    const t = t0 + (c.tempos ? c.tempos[i] : 0.9 + i * (c.passo || 0.85));
     tl.fromTo(el, { x: 140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'power3.out', immediateRender: false }, t);
     cue(t + 0.05, i === 0 ? 'ding' : 'pop');
   });
-  const r = $('div', 'rot', L, RT); Object.assign(r.style, { position: 'absolute', left: '72px', top: c.texto ? '548px' : '560px' });
+  const r = $('div', 'rot', L, c.rotulo || RT); Object.assign(r.style, { position: 'absolute', left: '72px', top: c.texto ? '548px' : '560px' });
   tl.fromTo(r, { opacity: 0 }, { opacity: 0.9, duration: 0.3, immediateRender: false }, t0 + 0.6);
 };
 
@@ -516,6 +518,48 @@ CENA.marca = (c, t0, d, L) => {
   tl.to(dd, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, tt + 0.28);
   cue(tt + 0.28, 'tap');
   tl.to(dd, { opacity: 0, duration: 0.2 }, tt + 0.7);
+};
+
+const brl = (v, casas = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+
+// a conta: linhas que entram quando a voz fala delas, com o número contando
+CENA.conta = (c, t0, d, L) => {
+  const z = $('div', 'conta', L);
+  if (c.titulo) $('div', 'tit', z, c.titulo);
+  (c.linhas || []).forEach((ln) => {
+    const el = $('div', 'lin' + (ln.tipo ? ' ' + ln.tipo : ''), z, `<span>${ln.rotulo}</span><b></b>`);
+    const b = el.querySelector('b');
+    const t = t0 + (ln.em ?? 0.2);
+    const fmt = (v) => (ln.prefixo || '') + brl(v, ln.casas || 0) + (ln.sufixo || '');
+    b.textContent = fmt(ln.valor);
+    tl.fromTo(el, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'back.out(1.5)', immediateRender: false }, t);
+    const o = { v: 0 };
+    tl.fromTo(o, { v: ln.de ?? 0 }, { v: ln.valor, duration: ln.conta ?? 0.6, ease: 'power2.out', immediateRender: false, onUpdate: () => { b.textContent = fmt(o.v); } }, t + 0.05);
+    cue(t, ln.tipo ? 'cash' : 'pop');
+  });
+  if (c.rodape) { const r = $('div', 'rod', z, c.rodape); tl.fromTo(r, { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, t0 + 0.4); }
+};
+
+// um post com o botão de impulsionar, riscado
+CENA.botao = (c, t0, d, L) => {
+  if (c.texto) {
+    const zt = $('div', 'zona topo', L); zt.style.height = '330px';
+    const h = $('h1', 'hk', zt); const ws = palavras(c.texto, h); fit(h, 960, 320, 110); entraPalavras(ws, t0 + 0.05, 0.06, null);
+  }
+  const p = $('div', 'post', L, `<div class="hd"><img src="/lojas/sua-hamburgueria/public/img/logo.webp"><span>sua.hamburgueria</span></div>
+    <img class="ft" src="${FOTOS}${c.foto || 'smash-duplo'}.webp"><div class="lk"><span>♥ curtir</span><span>💬 comentar</span><span>➦ enviar</span></div>
+    <div class="bt">${c.botao || 'Impulsionar publicação'}</div>`);
+  tl.fromTo(p, { y: 400, opacity: 0, rotation: 4 }, { y: 0, opacity: 1, rotation: 0, duration: 0.55, ease: 'back.out(1.3)', immediateRender: false }, t0 + 0.1);
+  cue(t0 + 0.1, 'whoosh');
+  const bt = p.querySelector('.bt');
+  tl.to(bt, { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1 }, t0 + (c.pulso ?? 0.9));
+  if (c.carimbo) {
+    const x = $('div', 'x', p, c.carimbo);
+    const t = t0 + (c.em ?? 1.4);
+    tl.fromTo(x, { scale: 2.2, opacity: 0, xPercent: -50, yPercent: -50, rotation: -18 }, { scale: 1, opacity: 1, xPercent: -50, yPercent: -50, rotation: -10, duration: 0.25, ease: 'power4.in', immediateRender: false }, t);
+    cue(t + 0.23, 'stamp');
+  }
+  const r = $('div', 'rot', L, 'Ilustração'); Object.assign(r.style, { position: 'absolute', left: '140px', top: '1440px' });
 };
 
 // ---------------------------------------------------------------- cenas 3D
@@ -864,6 +908,49 @@ for (const c of SPEC.cenas) {
   cenaInfo.push({ tipo: c.tipo, t0: t, t1: t + d });
   t += d;
 }
+// legendas dinâmicas (vídeos narrados): blocos de 2 a 4 palavras no tempo da voz, a palavra da vez em destaque
+const frameEl = document.getElementById('frame');
+if (SPEC.legendas?.length) {
+  const box = document.createElement('div'); box.id = 'legs'; cenasEl.after(box);
+  for (const ch of SPEC.legendas) {
+    const el = $('div', 'leg', box);
+    if (ch.y) el.style.setProperty('--leg-y', ch.y + 'px');
+    const sp = ch.palavras.map((w) => $('span', null, el, w.p));
+    tl.set(el, { visibility: 'visible' }, ch.t0);
+    tl.set(el, { visibility: 'hidden' }, ch.t1);
+    tl.fromTo(el, { xPercent: -50, x: 0, scale: 0.9, opacity: 0 }, { xPercent: -50, x: 0, scale: 1, opacity: 1, duration: 0.1, immediateRender: false }, ch.t0);
+    sp.forEach((s_, i) => {
+      tl.set(s_, { color: '#ffb020' }, ch.palavras[i].ini);
+      if (i + 1 < sp.length) tl.set(s_, { color: '#ffffff' }, ch.palavras[i + 1].ini);
+    });
+  }
+}
+// extras por cima das cenas: número grande, cronômetro, etiqueta
+if (SPEC.extras?.length) {
+  const ex = document.createElement('div'); ex.id = 'extras'; cenasEl.after(ex);
+  for (const e of SPEC.extras) {
+    let el;
+    if (e.tipo === 'badge') {
+      el = $('div', 'badge', ex, e.texto);
+      el.style.left = (e.x ?? 60) + 'px'; el.style.top = (e.y ?? 120) + 'px';
+      tl.fromTo(el, { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, e.ini);
+      cue(e.ini, 'pop');
+    } else if (e.tipo === 'crono') {
+      el = $('div', 'crono', ex, '<i></i><span>00:00</span>');
+      const sp = el.querySelector('span'); const o = { v: 0 };
+      tl.fromTo(o, { v: 0 }, { v: e.fim - e.ini, duration: e.fim - e.ini, ease: 'none', immediateRender: false,
+        onUpdate: () => { sp.textContent = '00:' + String(Math.floor(o.v)).padStart(2, '0'); } }, e.ini);
+    } else {
+      el = $('div', 'etq', ex, e.texto);
+      if (e.x != null) el.style.left = e.x + 'px';
+      if (e.y != null) el.style.top = e.y + 'px';
+    }
+    tl.set(el, { visibility: 'visible' }, e.ini);
+    tl.set(el, { visibility: 'hidden' }, e.fim);
+  }
+}
+void frameEl;
+
 const DURATION = Math.round(t * 30) / 30;
 // fundo vivo
 tl.fromTo('#blob', { x: -120, y: -80, scale: 1 }, { x: 140, y: 120, scale: 1.25, duration: DURATION, ease: 'sine.inOut' }, 0);

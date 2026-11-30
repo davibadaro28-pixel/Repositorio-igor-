@@ -1,0 +1,536 @@
+{
+ "audio": "/tmp/claude-0/-home-user/d13e7730-b232-52a3-8613-89562454aeab/scratchpad/vid/v30/rasc/C4.wav",
+ "fim_fala": 28.072343749999998,
+ "fim_video": 29.67234375,
+ "cortes": [
+  0.0,
+  4.66,
+  10.3,
+  13.7,
+  16.88,
+  21.82,
+  26.86,
+  29.67234375
+ ],
+ "palavras": [
+  {
+   "p": "Três",
+   "pont": "",
+   "ini": 0.0,
+   "fim": 0.44
+  },
+  {
+   "p": "sinais",
+   "pont": "",
+   "ini": 0.44,
+   "fim": 0.9
+  },
+  {
+   "p": "de",
+   "pont": "",
+   "ini": 0.9,
+   "fim": 1.02
+  },
+  {
+   "p": "que",
+   "pont": "",
+   "ini": 1.02,
+   "fim": 1.14
+  },
+  {
+   "p": "a",
+   "pont": "",
+   "ini": 1.14,
+   "fim": 1.2
+  },
+  {
+   "p": "sua",
+   "pont": "",
+   "ini": 1.2,
+   "fim": 1.34
+  },
+  {
+   "p": "hamburgueria",
+   "pont": "",
+   "ini": 1.34,
+   "fim": 1.86
+  },
+  {
+   "p": "vende",
+   "pont": "",
+   "ini": 1.86,
+   "fim": 2.2
+  },
+  {
+   "p": "bem",
+   "pont": ",",
+   "ini": 2.2,
+   "fim": 2.56
+  },
+  {
+   "p": "mas",
+   "pont": "",
+   "ini": 2.86,
+   "fim": 3.0
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 3.0,
+   "fim": 3.18
+  },
+  {
+   "p": "dinheiro",
+   "pont": "",
+   "ini": 3.18,
+   "fim": 3.52
+  },
+  {
+   "p": "não",
+   "pont": "",
+   "ini": 3.52,
+   "fim": 3.8
+  },
+  {
+   "p": "sobra",
+   "pont": ".",
+   "ini": 3.8,
+   "fim": 4.58
+  },
+  {
+   "p": "Um",
+   "pont": ":",
+   "ini": 4.78,
+   "fim": 4.92
+  },
+  {
+   "p": "você",
+   "pont": "",
+   "ini": 4.92,
+   "fim": 5.24
+  },
+  {
+   "p": "não",
+   "pont": "",
+   "ini": 5.24,
+   "fim": 5.54
+  },
+  {
+   "p": "sabe",
+   "pont": "",
+   "ini": 5.54,
+   "fim": 5.78
+  },
+  {
+   "p": "quanto",
+   "pont": "",
+   "ini": 5.78,
+   "fim": 6.12
+  },
+  {
+   "p": "custa",
+   "pont": "",
+   "ini": 6.12,
+   "fim": 6.52
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 6.52,
+   "fim": 6.6
+  },
+  {
+   "p": "seu",
+   "pont": "",
+   "ini": 6.6,
+   "fim": 6.8
+  },
+  {
+   "p": "lanche",
+   "pont": ".",
+   "ini": 6.8,
+   "fim": 7.62
+  },
+  {
+   "p": "Sem",
+   "pont": "",
+   "ini": 7.76,
+   "fim": 8.0
+  },
+  {
+   "p": "ficha",
+   "pont": "",
+   "ini": 8.0,
+   "fim": 8.3
+  },
+  {
+   "p": "técnica",
+   "pont": ",",
+   "ini": 8.3,
+   "fim": 8.8
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 9.04,
+   "fim": 9.16
+  },
+  {
+   "p": "preço",
+   "pont": "",
+   "ini": 9.16,
+   "fim": 9.36
+  },
+  {
+   "p": "é",
+   "pont": "",
+   "ini": 9.36,
+   "fim": 9.6
+  },
+  {
+   "p": "chute",
+   "pont": ".",
+   "ini": 9.6,
+   "fim": 9.92
+  },
+  {
+   "p": "Dois",
+   "pont": ":",
+   "ini": 10.42,
+   "fim": 10.78
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 10.84,
+   "fim": 10.94
+  },
+  {
+   "p": "pão",
+   "pont": "",
+   "ini": 10.94,
+   "fim": 11.12
+  },
+  {
+   "p": "acaba",
+   "pont": "",
+   "ini": 11.12,
+   "fim": 11.4
+  },
+  {
+   "p": "no",
+   "pont": "",
+   "ini": 11.4,
+   "fim": 11.58
+  },
+  {
+   "p": "meio",
+   "pont": "",
+   "ini": 11.58,
+   "fim": 11.7
+  },
+  {
+   "p": "da",
+   "pont": "",
+   "ini": 11.7,
+   "fim": 11.98
+  },
+  {
+   "p": "sexta",
+   "pont": ",",
+   "ini": 11.98,
+   "fim": 12.3
+  },
+  {
+   "p": "e",
+   "pont": "",
+   "ini": 12.3,
+   "fim": 12.52
+  },
+  {
+   "p": "ninguém",
+   "pont": "",
+   "ini": 12.52,
+   "fim": 12.86
+  },
+  {
+   "p": "avisou",
+   "pont": ".",
+   "ini": 12.86,
+   "fim": 13.44
+  },
+  {
+   "p": "Três",
+   "pont": ":",
+   "ini": 13.82,
+   "fim": 14.22
+  },
+  {
+   "p": "no",
+   "pont": "",
+   "ini": 14.3,
+   "fim": 14.44
+  },
+  {
+   "p": "fim",
+   "pont": "",
+   "ini": 14.44,
+   "fim": 14.6
+  },
+  {
+   "p": "da",
+   "pont": "",
+   "ini": 14.6,
+   "fim": 14.84
+  },
+  {
+   "p": "noite",
+   "pont": ",",
+   "ini": 14.84,
+   "fim": 15.14
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 15.24,
+   "fim": 15.38
+  },
+  {
+   "p": "caixa",
+   "pont": "",
+   "ini": 15.38,
+   "fim": 15.6
+  },
+  {
+   "p": "nunca",
+   "pont": "",
+   "ini": 15.6,
+   "fim": 15.94
+  },
+  {
+   "p": "bate",
+   "pont": ".",
+   "ini": 15.94,
+   "fim": 16.32
+  },
+  {
+   "p": "Viu",
+   "pont": "",
+   "ini": 17.0,
+   "fim": 17.18
+  },
+  {
+   "p": "dois",
+   "pont": "",
+   "ini": 17.18,
+   "fim": 17.52
+  },
+  {
+   "p": "desses",
+   "pont": "?",
+   "ini": 17.52,
+   "fim": 17.9
+  },
+  {
+   "p": "O",
+   "pont": "",
+   "ini": 18.6,
+   "fim": 18.86
+  },
+  {
+   "p": "problema",
+   "pont": "",
+   "ini": 18.86,
+   "fim": 19.3
+  },
+  {
+   "p": "não",
+   "pont": "",
+   "ini": 19.3,
+   "fim": 19.54
+  },
+  {
+   "p": "é",
+   "pont": "",
+   "ini": 19.54,
+   "fim": 19.74
+  },
+  {
+   "p": "venda",
+   "pont": ".",
+   "ini": 19.74,
+   "fim": 20.24
+  },
+  {
+   "p": "É",
+   "pont": "",
+   "ini": 20.24,
+   "fim": 20.9
+  },
+  {
+   "p": "controle",
+   "pont": ".",
+   "ini": 20.9,
+   "fim": 21.3
+  },
+  {
+   "p": "O",
+   "pont": "",
+   "ini": 21.94,
+   "fim": 22.14
+  },
+  {
+   "p": "nosso",
+   "pont": "",
+   "ini": 22.14,
+   "fim": 22.36
+  },
+  {
+   "p": "sistema",
+   "pont": "",
+   "ini": 22.36,
+   "fim": 22.74
+  },
+  {
+   "p": "mostra",
+   "pont": "",
+   "ini": 22.74,
+   "fim": 23.14
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 23.14,
+   "fim": 23.26
+  },
+  {
+   "p": "custo",
+   "pont": "",
+   "ini": 23.26,
+   "fim": 23.58
+  },
+  {
+   "p": "de",
+   "pont": "",
+   "ini": 23.58,
+   "fim": 23.76
+  },
+  {
+   "p": "cada",
+   "pont": "",
+   "ini": 23.76,
+   "fim": 23.94
+  },
+  {
+   "p": "lanche",
+   "pont": ",",
+   "ini": 23.94,
+   "fim": 24.4
+  },
+  {
+   "p": "avisa",
+   "pont": "",
+   "ini": 24.72,
+   "fim": 24.92
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 24.92,
+   "fim": 25.16
+  },
+  {
+   "p": "estoque",
+   "pont": "",
+   "ini": 25.16,
+   "fim": 25.44
+  },
+  {
+   "p": "e",
+   "pont": "",
+   "ini": 25.44,
+   "fim": 25.6
+  },
+  {
+   "p": "fecha",
+   "pont": "",
+   "ini": 25.6,
+   "fim": 25.8
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 25.8,
+   "fim": 26.0
+  },
+  {
+   "p": "caixa",
+   "pont": ".",
+   "ini": 26.0,
+   "fim": 26.34
+  },
+  {
+   "p": "Fala",
+   "pont": "",
+   "ini": 26.98,
+   "fim": 27.22
+  },
+  {
+   "p": "com",
+   "pont": "",
+   "ini": 27.22,
+   "fim": 27.46
+  },
+  {
+   "p": "a",
+   "pont": "",
+   "ini": 27.46,
+   "fim": 27.64
+  },
+  {
+   "p": "gente",
+   "pont": ".",
+   "ini": 27.64,
+   "fim": 28.0
+  }
+ ],
+ "divergencias": [
+  {
+   "tipo": "trocada",
+   "esperado": "sexta",
+   "ouvido": "cesta",
+   "similaridade": 0.8,
+   "conf": 0.9410429298877716,
+   "ini": 11.98,
+   "fim": 12.3,
+   "repetida": false,
+   "palavras": [
+    37
+   ]
+  },
+  {
+   "tipo": "trocada",
+   "esperado": "venda",
+   "ouvido": "vendas.",
+   "similaridade": 0.91,
+   "conf": 0.8318277299404144,
+   "ini": 19.74,
+   "fim": 20.24,
+   "repetida": false,
+   "palavras": [
+    57
+   ]
+  },
+  {
+   "tipo": "a mais",
+   "esperado": "",
+   "ouvido": "Obrigado por assistir!",
+   "similaridade": 0.0,
+   "conf": 0.26097872853279114,
+   "ini": 28.0,
+   "fim": 28.06,
+   "repetida": false,
+   "palavras": []
+  }
+ ]
+}

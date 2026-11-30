@@ -1,0 +1,9 @@
+Olha o caminho de um pedido no seu delivery.
+O cliente abre o seu link e escolhe o lanche: ponto da carne, adicional de bacon, batata grande.
+Escolhe o bairro, e a taxa de entrega entra sozinha.
+Paga no Pix.
+Na mesma hora, o pedido apita no seu painel.
+A cozinha vê na tela e marca como pronto.
+O motoboy recebe a rota e o valor.
+E o cliente acompanha tudo pelo celular.
+Teste esse mesmo sistema agora, no nosso site.

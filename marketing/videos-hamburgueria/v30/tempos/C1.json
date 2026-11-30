@@ -1,0 +1,490 @@
+{
+ "audio": "/tmp/claude-0/-home-user/d13e7730-b232-52a3-8613-89562454aeab/scratchpad/vid/v30/rasc/C1.wav",
+ "fim_fala": 31.962,
+ "fim_video": 33.562,
+ "cortes": [
+  0.0,
+  1.94,
+  15.1,
+  18.94,
+  24.0,
+  25.68,
+  28.16,
+  33.562
+ ],
+ "palavras": [
+  {
+   "p": "Faz",
+   "pont": "",
+   "ini": 0.0,
+   "fim": 0.38
+  },
+  {
+   "p": "essa",
+   "pont": "",
+   "ini": 0.38,
+   "fim": 0.66
+  },
+  {
+   "p": "conta",
+   "pont": "",
+   "ini": 0.66,
+   "fim": 0.98
+  },
+  {
+   "p": "comigo",
+   "pont": ".",
+   "ini": 0.98,
+   "fim": 1.58
+  },
+  {
+   "p": "Pedido",
+   "pont": "",
+   "ini": 2.06,
+   "fim": 2.56
+  },
+  {
+   "p": "médio",
+   "pont": "",
+   "ini": 2.56,
+   "fim": 3.0
+  },
+  {
+   "p": "de",
+   "pont": "",
+   "ini": 3.0,
+   "fim": 3.16
+  },
+  {
+   "p": "R$50",
+   "pont": ".",
+   "ini": 3.16,
+   "fim": 3.64
+  },
+  {
+   "p": "Seiscentos",
+   "pont": "",
+   "ini": 4.74,
+   "fim": 5.08
+  },
+  {
+   "p": "pedidos",
+   "pont": "",
+   "ini": 5.08,
+   "fim": 5.72
+  },
+  {
+   "p": "por",
+   "pont": "",
+   "ini": 5.72,
+   "fim": 5.98
+  },
+  {
+   "p": "mês",
+   "pont": ".",
+   "ini": 5.98,
+   "fim": 6.3
+  },
+  {
+   "p": "Se",
+   "pont": "",
+   "ini": 6.78,
+   "fim": 6.88
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 6.88,
+   "fim": 7.04
+  },
+  {
+   "p": "aplicativo",
+   "pont": "",
+   "ini": 7.04,
+   "fim": 7.54
+  },
+  {
+   "p": "fica",
+   "pont": "",
+   "ini": 7.54,
+   "fim": 7.84
+  },
+  {
+   "p": "com",
+   "pont": "",
+   "ini": 7.84,
+   "fim": 8.12
+  },
+  {
+   "p": "23%",
+   "pont": ",",
+   "ini": 8.12,
+   "fim": 8.64
+  },
+  {
+   "p": "são",
+   "pont": "",
+   "ini": 9.48,
+   "fim": 9.78
+  },
+  {
+   "p": "R$6.900",
+   "pont": "",
+   "ini": 9.78,
+   "fim": 10.8
+  },
+  {
+   "p": "por",
+   "pont": "",
+   "ini": 11.24,
+   "fim": 11.44
+  },
+  {
+   "p": "mês",
+   "pont": ".",
+   "ini": 11.44,
+   "fim": 11.82
+  },
+  {
+   "p": "Em",
+   "pont": "",
+   "ini": 12.22,
+   "fim": 12.4
+  },
+  {
+   "p": "um",
+   "pont": "",
+   "ini": 12.4,
+   "fim": 12.62
+  },
+  {
+   "p": "ano",
+   "pont": ",",
+   "ini": 12.62,
+   "fim": 12.8
+  },
+  {
+   "p": "passa",
+   "pont": "",
+   "ini": 12.8,
+   "fim": 13.08
+  },
+  {
+   "p": "de",
+   "pont": "",
+   "ini": 13.08,
+   "fim": 13.22
+  },
+  {
+   "p": "R$82",
+   "pont": "",
+   "ini": 13.22,
+   "fim": 13.8
+  },
+  {
+   "p": "mil",
+   "pont": ".",
+   "ini": 14.44,
+   "fim": 14.76
+  },
+  {
+   "p": "Agora",
+   "pont": "",
+   "ini": 15.22,
+   "fim": 15.54
+  },
+  {
+   "p": "pensa",
+   "pont": ":",
+   "ini": 15.54,
+   "fim": 16.0
+  },
+  {
+   "p": "e",
+   "pont": "",
+   "ini": 16.0,
+   "fim": 16.2
+  },
+  {
+   "p": "se",
+   "pont": "",
+   "ini": 16.2,
+   "fim": 16.36
+  },
+  {
+   "p": "metade",
+   "pont": "",
+   "ini": 16.36,
+   "fim": 16.74
+  },
+  {
+   "p": "viesse",
+   "pont": "",
+   "ini": 16.74,
+   "fim": 17.08
+  },
+  {
+   "p": "pelo",
+   "pont": "",
+   "ini": 17.08,
+   "fim": 17.3
+  },
+  {
+   "p": "seu",
+   "pont": "",
+   "ini": 17.3,
+   "fim": 17.6
+  },
+  {
+   "p": "próprio",
+   "pont": "",
+   "ini": 17.6,
+   "fim": 17.88
+  },
+  {
+   "p": "cardápio",
+   "pont": "?",
+   "ini": 17.88,
+   "fim": 18.8
+  },
+  {
+   "p": "Sem",
+   "pont": "",
+   "ini": 19.06,
+   "fim": 19.22
+  },
+  {
+   "p": "comissão",
+   "pont": ".",
+   "ini": 19.22,
+   "fim": 20.28
+  },
+  {
+   "p": "Mensalidade",
+   "pont": "",
+   "ini": 20.42,
+   "fim": 21.1
+  },
+  {
+   "p": "fixa",
+   "pont": "",
+   "ini": 21.1,
+   "fim": 21.4
+  },
+  {
+   "p": "de",
+   "pont": "",
+   "ini": 21.4,
+   "fim": 21.7
+  },
+  {
+   "p": "R$199,90",
+   "pont": ".",
+   "ini": 21.7,
+   "fim": 23.58
+  },
+  {
+   "p": "O",
+   "pont": "",
+   "ini": 24.12,
+   "fim": 24.34
+  },
+  {
+   "p": "cliente",
+   "pont": "",
+   "ini": 24.34,
+   "fim": 24.72
+  },
+  {
+   "p": "pede",
+   "pont": "",
+   "ini": 24.72,
+   "fim": 24.98
+  },
+  {
+   "p": "pelo",
+   "pont": "",
+   "ini": 24.98,
+   "fim": 25.26
+  },
+  {
+   "p": "seu",
+   "pont": "",
+   "ini": 25.26,
+   "fim": 25.46
+  },
+  {
+   "p": "link",
+   "pont": ",",
+   "ini": 25.46,
+   "fim": 25.8
+  },
+  {
+   "p": "e",
+   "pont": "",
+   "ini": 25.8,
+   "fim": 26.02
+  },
+  {
+   "p": "o",
+   "pont": "",
+   "ini": 26.02,
+   "fim": 26.26
+  },
+  {
+   "p": "pedido",
+   "pont": "",
+   "ini": 26.26,
+   "fim": 26.54
+  },
+  {
+   "p": "cai",
+   "pont": "",
+   "ini": 26.54,
+   "fim": 26.78
+  },
+  {
+   "p": "direto",
+   "pont": "",
+   "ini": 26.78,
+   "fim": 27.2
+  },
+  {
+   "p": "no",
+   "pont": "",
+   "ini": 27.2,
+   "fim": 27.36
+  },
+  {
+   "p": "seu",
+   "pont": "",
+   "ini": 27.36,
+   "fim": 27.54
+  },
+  {
+   "p": "painel",
+   "pont": ".",
+   "ini": 27.54,
+   "fim": 28.28
+  },
+  {
+   "p": "Manda",
+   "pont": "",
+   "ini": 28.28,
+   "fim": 28.64
+  },
+  {
+   "p": "uma",
+   "pont": "",
+   "ini": 28.64,
+   "fim": 28.82
+  },
+  {
+   "p": "mensagem",
+   "pont": ",",
+   "ini": 28.82,
+   "fim": 29.52
+  },
+  {
+   "p": "e",
+   "pont": "",
+   "ini": 29.52,
+   "fim": 29.8
+  },
+  {
+   "p": "a",
+   "pont": "",
+   "ini": 29.8,
+   "fim": 29.9
+  },
+  {
+   "p": "gente",
+   "pont": "",
+   "ini": 29.9,
+   "fim": 30.16
+  },
+  {
+   "p": "faz",
+   "pont": "",
+   "ini": 30.16,
+   "fim": 30.4
+  },
+  {
+   "p": "essa",
+   "pont": "",
+   "ini": 30.4,
+   "fim": 30.66
+  },
+  {
+   "p": "conta",
+   "pont": "",
+   "ini": 30.66,
+   "fim": 30.94
+  },
+  {
+   "p": "com",
+   "pont": "",
+   "ini": 30.94,
+   "fim": 31.24
+  },
+  {
+   "p": "os",
+   "pont": "",
+   "ini": 31.24,
+   "fim": 31.34
+  },
+  {
+   "p": "seus",
+   "pont": "",
+   "ini": 31.34,
+   "fim": 31.54
+  },
+  {
+   "p": "números",
+   "pont": ".",
+   "ini": 31.54,
+   "fim": 31.88
+  }
+ ],
+ "divergencias": [
+  {
+   "tipo": "faltando",
+   "esperado": "23%",
+   "ouvido": "",
+   "similaridade": 0.0,
+   "conf": null,
+   "ini": null,
+   "fim": null,
+   "repetida": false,
+   "palavras": [
+    17
+   ]
+  },
+  {
+   "tipo": "faltando",
+   "esperado": "R$6.900",
+   "ouvido": "",
+   "similaridade": 0.0,
+   "conf": null,
+   "ini": null,
+   "fim": null,
+   "repetida": false,
+   "palavras": [
+    19
+   ]
+  },
+  {
+   "tipo": "trocada",
+   "esperado": "Mensalidade",
+   "ouvido": "pensalidade",
+   "similaridade": 0.91,
+   "conf": 0.7841467161973318,
+   "ini": 20.42,
+   "fim": 21.1,
+   "repetida": false,
+   "palavras": [
+    41
+   ]
+  }
+ ]
+}

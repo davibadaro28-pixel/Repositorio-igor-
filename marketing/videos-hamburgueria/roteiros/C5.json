@@ -1,0 +1,435 @@
+{
+ "id": "C5",
+ "tema": "pro",
+ "paleta": "vinho",
+ "musica": "trap",
+ "cenas": [
+  {
+   "tipo": "botao",
+   "texto": "Impulsionar *não é* tráfego pago.",
+   "foto": "smash-duplo",
+   "carimbo": "curtida ≠ pedido",
+   "dur": 6.06,
+   "em": 3.8
+  },
+  {
+   "tipo": "texto",
+   "texto": "Quem está *com fome*, hoje, perto da sua loja.",
+   "foto": "cheese-bacon",
+   "dur": 4.58
+  },
+  {
+   "tipo": "carrossel",
+   "rot": "Exemplos de anúncios",
+   "telas": [
+    {
+     "img": "ad_V07",
+     "legenda": "Vídeos para *hamburgueria*"
+    },
+    {
+     "img": "ad_V03",
+     "legenda": "Vários *ângulos*"
+    },
+    {
+     "img": "ad_V02",
+     "legenda": "Cada um com *um problema*"
+    }
+   ],
+   "passo": 0.973
+  },
+  {
+   "tipo": "lista",
+   "texto": "Todo mês, *você vê*:",
+   "icone": "ok",
+   "itens": [
+    "Quanto investiu",
+    "Quantas conversas chegaram",
+    "Quanto custou cada uma"
+   ],
+   "dur": 3.16,
+   "tempos": [
+    0.15,
+    0.58,
+    2.1
+   ]
+  },
+  {
+   "tipo": "chat",
+   "nome": "cliente.novo",
+   "gap": 0.45,
+   "msgs": [
+    [
+     "r",
+     "Oi! Vi o vídeo de vocês"
+    ],
+    [
+     "r",
+     "Tem smash duplo hoje?"
+    ],
+    [
+     "l",
+     "Tem sim! Pede pelo link 👇"
+    ]
+   ],
+   "dur": 2.1
+  },
+  {
+   "tipo": "celular",
+   "telas": [
+    {
+     "img": "p01_menu",
+     "toque": {
+      "x": 0.6872,
+      "y": 0.5489
+     },
+     "dur": 0.6
+    },
+    {
+     "img": "p12_recebido",
+     "dur": 1.19
+    }
+   ]
+  },
+  {
+   "tipo": "preco",
+   "plano": "Tráfego pago",
+   "valor": "999,99",
+   "texto": "Soma a qualquer plano",
+   "itens": [
+    "Criação dos vídeos",
+    "Gestão das campanhas",
+    "Relatório mensal"
+   ],
+   "nota": "A verba dos anúncios é paga direto ao Meta.",
+   "dur": 5.14
+  },
+  {
+   "tipo": "marca",
+   "linha": "Anúncios que trazem conversa",
+   "botao": "Fale com a equipe",
+   "rodape": "Tráfego, cardápio e sistema",
+   "dur": 3.653
+  }
+ ],
+ "legendas": [
+  {
+   "t0": 10.72,
+   "t1": 11.44,
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 10.76
+    },
+    {
+     "p": "gente",
+     "ini": 10.88
+    },
+    {
+     "p": "cria",
+     "ini": 11.18
+    }
+   ]
+  },
+  {
+   "t0": 11.44,
+   "t1": 12.26,
+   "palavras": [
+    {
+     "p": "vídeos",
+     "ini": 11.48
+    },
+    {
+     "p": "pra",
+     "ini": 11.88
+    },
+    {
+     "p": "sua",
+     "ini": 12.12
+    }
+   ]
+  },
+  {
+   "t0": 12.26,
+   "t1": 13.28,
+   "palavras": [
+    {
+     "p": "hamburgueria",
+     "ini": 12.3
+    }
+   ]
+  },
+  {
+   "t0": 13.28,
+   "t1": 14.44,
+   "palavras": [
+    {
+     "p": "testa",
+     "ini": 13.32
+    },
+    {
+     "p": "vários",
+     "ini": 13.58
+    },
+    {
+     "p": "ângulos",
+     "ini": 13.98
+    }
+   ]
+  },
+  {
+   "t0": 14.44,
+   "t1": 15.18,
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 14.48
+    },
+    {
+     "p": "mede",
+     "ini": 14.68
+    },
+    {
+     "p": "quanto",
+     "ini": 14.94
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 15.18,
+   "t1": 16.42,
+   "palavras": [
+    {
+     "p": "custa",
+     "ini": 15.22
+    },
+    {
+     "p": "cada",
+     "ini": 15.62
+    },
+    {
+     "p": "conversa",
+     "ini": 15.92
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 16.42,
+   "t1": 17.02,
+   "palavras": [
+    {
+     "p": "que",
+     "ini": 16.46
+    },
+    {
+     "p": "chega",
+     "ini": 16.72
+    },
+    {
+     "p": "no",
+     "ini": 16.88
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 17.02,
+   "t1": 17.6,
+   "palavras": [
+    {
+     "p": "seu",
+     "ini": 17.06
+    },
+    {
+     "p": "WhatsApp",
+     "ini": 17.16
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 17.6,
+   "t1": 18.72,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 17.64
+    },
+    {
+     "p": "quando",
+     "ini": 18.38
+    },
+    {
+     "p": "o",
+     "ini": 18.6
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 18.72,
+   "t1": 19.7,
+   "palavras": [
+    {
+     "p": "cliente",
+     "ini": 18.76
+    },
+    {
+     "p": "chama",
+     "ini": 19.18
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 19.7,
+   "t1": 20.44,
+   "palavras": [
+    {
+     "p": "o",
+     "ini": 19.74
+    },
+    {
+     "p": "seu",
+     "ini": 19.84
+    },
+    {
+     "p": "cardápio",
+     "ini": 20.0
+    }
+   ]
+  },
+  {
+   "t0": 20.44,
+   "t1": 21.42,
+   "palavras": [
+    {
+     "p": "digital",
+     "ini": 20.48
+    },
+    {
+     "p": "fecha",
+     "ini": 20.88
+    },
+    {
+     "p": "o",
+     "ini": 21.28
+    }
+   ]
+  },
+  {
+   "t0": 21.42,
+   "t1": 22.32,
+   "palavras": [
+    {
+     "p": "pedido",
+     "ini": 21.46
+    }
+   ]
+  },
+  {
+   "t0": 22.44,
+   "t1": 23.36,
+   "palavras": [
+    {
+     "p": "Tráfego",
+     "ini": 22.48
+    },
+    {
+     "p": "pago",
+     "ini": 22.88
+    },
+    {
+     "p": "por",
+     "ini": 23.16
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 23.36,
+   "t1": 26.58,
+   "palavras": [
+    {
+     "p": "R$ 999,99",
+     "ini": 23.4
+    },
+    {
+     "p": "por",
+     "ini": 25.48
+    },
+    {
+     "p": "mês",
+     "ini": 25.98
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 26.58,
+   "t1": 27.24,
+   "palavras": [
+    {
+     "p": "somando",
+     "ini": 26.62
+    },
+    {
+     "p": "a",
+     "ini": 26.88
+    },
+    {
+     "p": "qualquer",
+     "ini": 27.06
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 27.24,
+   "t1": 27.58,
+   "palavras": [
+    {
+     "p": "plano",
+     "ini": 27.28
+    }
+   ],
+   "y": 1420
+  },
+  {
+   "t0": 27.58,
+   "t1": 28.78,
+   "palavras": [
+    {
+     "p": "Fala",
+     "ini": 27.62
+    },
+    {
+     "p": "com",
+     "ini": 28.44
+    },
+    {
+     "p": "a",
+     "ini": 28.72
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 28.78,
+   "t1": 29.86,
+   "palavras": [
+    {
+     "p": "nossa",
+     "ini": 28.82
+    },
+    {
+     "p": "equipe",
+     "ini": 29.08
+    }
+   ],
+   "y": 1290
+  }
+ ],
+ "extras": []
+}
