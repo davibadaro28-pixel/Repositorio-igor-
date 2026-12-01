@@ -411,6 +411,86 @@ V = {
         'extras': [{'tipo': 'badge', 'texto': '1', 'cena': 2}, {'tipo': 'badge', 'texto': '2', 'cena': 3},
                    {'tipo': 'badge', 'texto': '3', 'cena': 4}, {'tipo': 'badge', 'texto': '4', 'cena': 5}],
     },
+    # ------------------------------------------------------------------ Instagram: conteúdo, cada um com um design diferente
+    'I5': {
+        'titulo': 'O lanche que mais vende', 'paleta': 'creme', 'design': 'editorial', 'musica': 'boombap',
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},
+        'fala': '[relaxed] Sabia que o seu lanche mais vendido pode não ser o que mais te dá lucro? Parece estranho, mas faz sentido. Olha '
+                'esse exemplo, com dados de demonstração. Aqui, o Smash Duplo é o que mais vende. Depois de pagar os ingredientes, sobra 59% '
+                'do preço. Já o Smash Clássico vende menos, mas deixa 67%. Quem mostra isso é a ficha técnica: o custo de cada ingrediente, '
+                'grama por grama. Com esse número na mão, dá pra ajustar o preço, mexer na porção, ou colocar no combo o lanche que te dá mais '
+                'lucro. No sistema da Sua Hamburgueria, a margem de cada lanche aparece do lado do preço. Quer ver a do seu? Me chama pelo '
+                'link da bio.',
+        'cenas': [
+            {'ancora': 'Sabia que', 'tipo': 'texto', 'texto': 'O lanche que mais vende *nem sempre é o que mais lucra.*', 'foto': 'smash-duplo',
+             'etiqueta': 'Gestão de hamburgueria', 'sem_legenda': True},
+            {'ancora': 'Parece estranho', 'tipo': 'texto', 'texto': 'Parece estranho. *Mas faz sentido.*', 'sem_legenda': True},
+            {'ancora': 'Olha esse exemplo', 'tipo': 'painel', 'telas': [
+                T('Olha esse exemplo', 'd_inicio', foco=pad(CX['inicio_maisvendidos'], 0.02, 0.03), destaque={'caixa': [0.7278, 0.37, 0.2556, 0.05], 'rotulo': 'O que mais vende'})]},
+            {'ancora': 'Depois de pagar', 'tipo': 'painel', 'telas': [
+                T('Depois de pagar', 'g01_produtos', foco=[0.38, 0.15, 0.6, 0.4], destaque={'caixa': [0.385, 0.325, 0.6, 0.085], 'rotulo': 'Sobra 59%'}),
+                T('Já o Smash', 'g01_produtos', foco=[0.38, 0.15, 0.6, 0.4], destaque={'caixa': [0.385, 0.225, 0.6, 0.085], 'rotulo': 'Sobra 67%'})]},
+            {'ancora': 'Quem mostra isso', 'tipo': 'painel', 'telas': [T('Quem mostra isso', 'd_ficha', foco=[0.28, 0.12, 0.44, 0.66])]},
+            {'ancora': 'Com esse número', 'tipo': 'lista', 'texto': 'Com esse número *na mão:*', 'icone': 'ok',
+             'itens': ['Ajustar o preço', 'Mexer na porção', 'Montar o combo certo'],
+             'ancoras_itens': ['ajustar o preço', 'mexer na porção', 'colocar no combo'], 'leg_y': 1560},
+            {'ancora': 'No sistema da', 'tipo': 'painel', 'telas': [T('No sistema da', 'g01_produtos', foco=[0.38, 0.15, 0.6, 0.5])]},
+            {'ancora': 'Quer ver a', 'tipo': 'marca', 'linha': 'A margem de cada lanche, do lado do preço', 'botao': 'Me chama pelo link da bio',
+             'rodape': 'Sua Hamburgueria', 'leg_y': 1290},
+        ],
+    },
+    'I6': {
+        'titulo': '3 jeitos de fazer o cliente voltar', 'paleta': 'tomate', 'design': 'poster', 'musica': 'funk',
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},
+        'fala': '[relaxed] Conseguir cliente novo dá trabalho e custa caro. Fazer ele voltar costuma sair bem mais barato. Então anota aí: três '
+                'jeitos de fazer o cliente pedir de novo. Um: cupom de primeira compra. Quem já comprou uma vez ganha um motivo pra voltar. '
+                'Dois: aniversário. Uma mensagem no dia, com um presente, e ele lembra de você. Três: o cliente que sumiu. Passou um mês sem '
+                'pedir? Manda um oi, com uma oferta. No sistema da Sua Hamburgueria, isso já vem separado: os cupons, os aniversariantes do mês '
+                'e quem sumiu, com a mensagem pronta no WhatsApp. Me chama pelo link da bio que eu te mostro.',
+        'cenas': [
+            {'ancora': 'Conseguir cliente', 'tipo': 'texto', 'texto': 'Cliente novo *custa caro.*', 'foto': 'cheese-bacon', 'sem_legenda': True},
+            {'ancora': 'Fazer ele voltar', 'tipo': 'texto', 'texto': 'Fazer ele voltar *sai mais barato.*', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'Então anota', 'tipo': 'texto', 'texto': '3 jeitos de fazer o cliente *pedir de novo*', 'sem_legenda': True},
+            {'ancora': 'Um: cupom', 'tipo': 'painel', 'telas': [
+                T('Um: cupom', 'd_cupons', foco=pad(CX['cupons_tabela'], 0.02, 0.04), destaque={'caixa': [0.195, 0.262, 0.79, 0.048], 'rotulo': 'Primeira compra'})]},
+            {'ancora': 'Dois: aniversário', 'tipo': 'painel', 'telas': [
+                T('Dois: aniversário', 'd_aniversariantes', foco=pad(CX['aniv_tabela'], 0.01, 0.04)),
+                T('e ele lembra', 'd_aniversariantes', foco=[0.6, 0.25, 0.39, 0.45])]},
+            {'ancora': 'Três: o cliente', 'tipo': 'painel', 'telas': [
+                T('Três: o cliente', 'd_clientes', foco=pad(CX['clientes_abas'], 0.02, 0.06), destaque={'caixa': CX['clientes_sumidos'], 'rotulo': 'Sumidos'})]},
+            {'ancora': 'No sistema da', 'tipo': 'carrossel', 'rot': 'Tela real do sistema · dados de demonstração', 'telas': [
+                {'img': 'd_cupons', 'legenda': 'Os *cupons*'}, {'img': 'd_aniversariantes', 'legenda': 'Os *aniversariantes*'}, {'img': 'd_clientes', 'legenda': 'Quem *sumiu*'}]},
+            {'ancora': 'Me chama pelo', 'tipo': 'marca', 'linha': 'Clientes que voltam a pedir', 'botao': 'Me chama pelo link da bio',
+             'rodape': 'Sua Hamburgueria', 'leg_y': 1290},
+        ],
+        'extras': [{'tipo': 'badge', 'texto': '1', 'cena': 3}, {'tipo': 'badge', 'texto': '2', 'cena': 4}, {'tipo': 'badge', 'texto': '3', 'cena': 5}],
+    },
+    'I7': {
+        'titulo': '4 números para olhar toda semana', 'paleta': 'painel', 'design': 'dados', 'musica': 'house',
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},
+        'fala': '[relaxed] Tem quatro números que todo dono de hamburgueria devia olhar toda semana. Primeiro, o ticket médio: quanto cada '
+                'cliente gasta por pedido. Se ele sobe, você tá vendendo melhor, com adicional, combo e bebida. Segundo, o CMV: quanto do preço '
+                'vai embora em ingrediente. Terceiro, o horário de pico: é ele que diz quando reforçar a equipe. E quarto, de onde vem o pedido: '
+                'cardápio próprio, balcão ou aplicativo, porque cada canal deixa uma margem diferente. No painel da Sua Hamburgueria, esses '
+                'quatro números já aparecem prontos. Quer ver os seus? Me chama pelo link da bio.',
+        'cenas': [
+            {'ancora': 'Tem quatro números', 'tipo': 'texto', 'texto': '4 números que todo dono *devia olhar*', 'etiqueta': 'toda semana', 'sem_legenda': True},
+            {'ancora': 'Primeiro, o ticket', 'tipo': 'painel', 'telas': [
+                T('Primeiro, o ticket', 'd_inicio', foco=pad(CX['inicio_ticket'], 0.05, 0.05), destaque={'caixa': CX['inicio_ticket'], 'rotulo': 'Ticket médio'})]},
+            {'ancora': 'Se ele sobe', 'tipo': 'celular', 'telas': [T('Se ele sobe', 'p04_bacon', toque=True), T('combo e bebida', 'c02_combo')]},
+            {'ancora': 'Segundo, o CMV', 'tipo': 'painel', 'telas': [
+                T('Segundo, o CMV', 'd_cmv', foco=[0.19, 0.2, 0.62, 0.55], destaque={'caixa': [0.655, 0.255, 0.082, 0.5], 'rotulo': 'CMV'})]},
+            {'ancora': 'Terceiro, o horário', 'tipo': 'painel', 'telas': [
+                T('Terceiro, o horário', 'd_relatorios_longo', rolar=[REL_H, REL_H], foco=[0.19, 0.36, 0.39, 0.3])]},
+            {'ancora': 'E quarto', 'tipo': 'painel', 'telas': [
+                T('E quarto', 'd_relatorios_longo', rolar=[0, 0], foco=[0.19, 0.52, 0.8, 0.3], destaque={'caixa': [0.395, 0.6, 0.6, 0.24], 'rotulo': 'Por canal'})]},
+            {'ancora': 'No painel da', 'tipo': 'painel', 'telas': [T('No painel da', 'd_inicio')]},
+            {'ancora': 'Quer ver os', 'tipo': 'marca', 'linha': 'Os números da sua loja, prontos', 'botao': 'Me chama pelo link da bio',
+             'rodape': 'Sua Hamburgueria', 'leg_y': 1290},
+        ],
+        'extras': [{'tipo': 'badge', 'texto': '1', 'cena': 1}, {'tipo': 'badge', 'texto': '1', 'cena': 2}, {'tipo': 'badge', 'texto': '2', 'cena': 3},
+                   {'tipo': 'badge', 'texto': '3', 'cena': 4}, {'tipo': 'badge', 'texto': '4', 'cena': 5}],
+    },
 }
 
 TAG = re.compile(r'\[[^\]]+\]\s*')
@@ -579,7 +659,7 @@ def montar(vid, audio):
     sem = {k for k, c in enumerate(cenas) if c.get('sem_legenda')}
     y_cena = [c.get('leg_y', 1440 if c['tipo'] == 'painel' else None) for c in cenas]   # no painel a legenda fica abaixo do pedido
     legs = legendas(pals, cortes, sem, y_cena)
-    spec = {'id': vid, 'tema': 'pro', 'paleta': v['paleta'], 'musica': v['musica'], 'cenas': saida, 'legendas': legs, 'extras': extras}
+    spec = {'id': vid, 'tema': 'pro', 'paleta': v['paleta'], 'design': v.get('design'), 'musica': v['musica'], 'cenas': saida, 'legendas': legs, 'extras': extras}
     (AQUI.parent / 'roteiros' / f'{vid}.json').write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding='utf-8')
     (AQUI / 'tempos').mkdir(exist_ok=True)
     (AQUI / 'tempos' / f'{vid}.json').write_text(json.dumps({'audio': str(audio), 'fim_fala': fim_fala, 'fim_video': fim_video, 'cortes': cortes,

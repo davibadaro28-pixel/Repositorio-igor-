@@ -11,7 +11,7 @@ const FOTOS = '/lojas/sua-hamburgueria/public/img/produtos/';
 const W = 1080, H = 1920;
 const id = new URLSearchParams(location.search).get('v');
 const SPEC = await (await fetch(`${BASE}roteiros/${id}.json`)).json();
-document.body.className = 't-' + (SPEC.tema || 'brasa') + (SPEC.paleta ? ' p-' + SPEC.paleta : '');
+document.body.className = 't-' + (SPEC.tema || 'brasa') + (SPEC.paleta ? ' p-' + SPEC.paleta : '') + (SPEC.design ? ' d-' + SPEC.design : '');
 
 const $ = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -910,6 +910,9 @@ for (const c of SPEC.cenas) {
 }
 // legendas dinâmicas (vídeos narrados): blocos de 2 a 4 palavras no tempo da voz, a palavra da vez em destaque
 const frameEl = document.getElementById('frame');
+// cores da legenda vêm do design (--leg-on: palavra da vez, --leg-tx: as outras)
+const LEG_ON = getComputedStyle(document.body).getPropertyValue('--leg-on').trim() || '#ffb020';
+const LEG_TX = getComputedStyle(document.body).getPropertyValue('--leg-tx').trim() || '#ffffff';
 if (SPEC.legendas?.length) {
   const box = document.createElement('div'); box.id = 'legs'; cenasEl.after(box);
   for (const ch of SPEC.legendas) {
@@ -920,8 +923,8 @@ if (SPEC.legendas?.length) {
     tl.set(el, { visibility: 'hidden' }, ch.t1);
     tl.fromTo(el, { xPercent: -50, x: 0, scale: 0.9, opacity: 0 }, { xPercent: -50, x: 0, scale: 1, opacity: 1, duration: 0.1, immediateRender: false }, ch.t0);
     sp.forEach((s_, i) => {
-      tl.set(s_, { color: '#ffb020' }, ch.palavras[i].ini);
-      if (i + 1 < sp.length) tl.set(s_, { color: '#ffffff' }, ch.palavras[i + 1].ini);
+      tl.set(s_, { color: LEG_ON }, ch.palavras[i].ini);
+      if (i + 1 < sp.length) tl.set(s_, { color: LEG_TX }, ch.palavras[i + 1].ini);
     });
   }
 }

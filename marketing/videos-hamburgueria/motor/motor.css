@@ -281,3 +281,35 @@ body { font-family: Poppins, sans-serif; -webkit-font-smoothing: antialiased; }
 .conta .lin.tot b { font-size: 70px; }
 .conta .lin.tot span { font-size: 40px; }
 .badge { width: 160px; height: 160px; font-size: 108px; }
+
+/* ---------------------------------------------------------------- designs: o mesmo motor com outra cara (SPEC.design)
+   editorial: papel creme, títulos serifados (Playfair) com o destaque em itálico, legenda em fita clara
+   poster:    vermelho de cartaz, títulos condensados em caixa alta (Anton), legenda em faixa amarela
+   dados:     azul-marinho com grade, títulos em Space Grotesk, números em fonte de painel (JetBrains Mono)        */
+.t-pro.p-tomate { --bg: #c8231b; --bg2: #e0352b; --tx: #fff6e6; --mu: #ffd9c7; --ac: #ffd23f; --ac2: #ffd23f; --card: #8f1a14; --on: #2a0f0a; }
+.t-pro.p-tomate #bg { background: radial-gradient(1000px 700px at 80% 0%, rgba(255, 210, 63, .20), transparent 60%), radial-gradient(900px 600px at 10% 110%, rgba(0, 0, 0, .25), transparent 60%), linear-gradient(180deg, #e0352b, #b81f18 70%); }
+.t-pro.p-painel { --bg: #0b1020; --bg2: #101a33; --tx: #e8f0ff; --mu: #9fb0d0; --ac: #3ee6a8; --ac2: #5b8cff; --card: #121c36; --on: #06281c; }
+.t-pro.p-painel #bg { background: linear-gradient(rgba(91, 140, 255, .08) 1px, transparent 1px) 0 0 / 60px 60px, linear-gradient(90deg, rgba(91, 140, 255, .08) 1px, transparent 1px) 0 0 / 60px 60px,
+  radial-gradient(1000px 700px at 50% 110%, rgba(62, 230, 168, .16), transparent 60%), linear-gradient(180deg, #101a33, #0b1020 60%); }
+
+.d-editorial .hk, .d-editorial .lg, .d-editorial .marca-fim .nome { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; letter-spacing: -.01em; line-height: 1.07; }
+.d-editorial .hk .ac, .d-editorial .lg .ac { font-style: italic; }
+.d-editorial .leg { background: #fffaf0; color: #1a1410; border: 2px solid rgba(26, 20, 16, .12); box-shadow: 0 14px 40px rgba(60, 40, 20, .18);
+  font-family: 'Playfair Display', Georgia, serif; font-weight: 800; letter-spacing: 0; border-radius: 8px; }
+.d-editorial .tag { background: transparent; border: 2px solid rgba(26, 20, 16, .25); color: #1a1410; }
+.d-editorial .badge { background: #1a1410; color: #fffaf0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; }
+
+.d-poster .hk, .d-poster .lg, .d-poster .marca-fim .nome { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: .98; }
+.d-poster .leg { background: #ffd23f; color: #1a0a06; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .02em;
+  border-radius: 4px; box-shadow: 10px 10px 0 rgba(0, 0, 0, .28); }
+.d-poster .tag { background: #ffd23f; color: #1a0a06; }
+.d-poster .badge { background: #ffd23f; color: #1a0a06; font-family: Anton, Impact, sans-serif; border-radius: 16px; box-shadow: 8px 8px 0 rgba(0, 0, 0, .25); }
+
+.d-dados .hk, .d-dados .lg, .d-dados .marca-fim .nome { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -.035em; }
+.d-dados .big, .d-dados .pcard .pv b, .d-dados .conta .v, .d-dados .crono { font-family: 'JetBrains Mono', monospace; letter-spacing: -.04em; }
+.d-dados .leg { background: rgba(11, 16, 32, .88); border: 2px solid rgba(62, 230, 168, .55); font-family: 'Space Grotesk', sans-serif; border-radius: 14px; }
+.d-dados .tag { font-family: 'JetBrains Mono', monospace; font-weight: 700; background: rgba(62, 230, 168, .12); color: #3ee6a8; }
+.d-dados .badge { background: rgba(11, 16, 32, .9); color: #3ee6a8; border: 6px solid #3ee6a8; font-family: 'JetBrains Mono', monospace; }
+.d-editorial { --leg-tx: #1a1410; --leg-on: #c2410c; }
+.d-poster { --leg-tx: #1a0a06; --leg-on: #c8231b; }
+.d-dados { --leg-tx: #e8f0ff; --leg-on: #3ee6a8; }
