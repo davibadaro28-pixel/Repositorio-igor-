@@ -33,9 +33,9 @@ import avaliar as av  # noqa: E402
 import texto_falado as tf  # noqa: E402
 
 SR = 44100
-FECHA = ('no fim', 'resumindo', 'entao', 'ficou', 'me chama', 'o link', 'quer ver isso', 'fala com', 'chama a gente', 'conheca')
+FECHA = ('no fim', 'resumindo', 'a boa noticia', 'entao', 'ficou', 'me chama', 'o link', 'quer ver isso', 'fala com', 'chama a gente', 'conheca')
 ANUNCIA = ('deixa eu', 'vou te mostrar', 'vou te contar', 'vou ser direto', 'olha so', 'presta atencao')
-SEGUE = ('ai ', 'ai,', 'depois', 'tem tambem', 'e o ', 'e a ', 'e tem', 'tambem', 'na hora', 'segundo', 'terceiro')
+SEGUE = ('ai ', 'ai,', 'depois', 'tem tambem', 'e o ', 'e a ', 'e tem', 'tambem', 'na hora')
 
 
 def simples(s):

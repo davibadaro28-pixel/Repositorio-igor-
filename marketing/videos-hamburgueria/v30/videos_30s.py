@@ -380,6 +380,37 @@ V = {
             {'ancora': 'Ficou alguma', 'tipo': 'marca', 'linha': 'Planos a partir de R$ 199,90 por mês', 'botao': 'Me chama pelo link da bio', 'rodape': 'Sua Hamburgueria', 'leg_y': 1290},
         ],
     },
+    'I4': {
+        'titulo': 'O segredo das grandes hamburguerias', 'paleta': None, 'musica': 'lofi',
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},
+        'fala': '[relaxed] Sabe qual é o segredo das grandes hamburguerias? Não é só o lanche. É o jeito que elas trabalham. Primeiro, elas '
+                'têm o próprio canal de pedido: o cliente pede direto pra loja, sem depender de aplicativo. Segundo, cada lanche tem ficha '
+                'técnica. Elas sabem quanto custa cada um, e o lanche sai igual toda vez. Terceiro, a cozinha trabalha com tela, na ordem '
+                'certa, sem papelzinho. E quarto, elas olham os números todo dia, e chamam de volta o cliente que sumiu. A boa notícia? '
+                'Você não precisa ser uma rede pra ter isso. Na Sua Hamburgueria, tá tudo num sistema só. Quer ver? Me chama pelo link da bio.',
+        'cenas': [
+            {'ancora': 'Sabe qual é', 'tipo': 'texto', 'texto': 'O segredo das *grandes hamburguerias*', 'foto': 'monstro-duplo',
+             'etiqueta': 'Sua Hamburgueria', 'sem_legenda': True},
+            {'ancora': 'Não é só', 'tipo': 'texto', 'texto': 'Não é só o lanche. *É o jeito de trabalhar.*', 'sem_legenda': True},
+            {'ancora': 'Primeiro, elas', 'tipo': 'celular', 'telas': [
+                T('Primeiro, elas', 'p01_menu'), T('o cliente pede', 'p02_produto', toque=True), T('sem depender', 'p12_recebido')]},
+            {'ancora': 'Segundo, cada', 'tipo': 'painel', 'telas': [
+                T('Segundo, cada', 'd_ficha', foco=[0.28, 0.12, 0.44, 0.66]),
+                T('e o lanche sai', 'd_cmv', foco=[0.19, 0.2, 0.62, 0.55], destaque={'caixa': [0.655, 0.255, 0.082, 0.5], 'rotulo': 'Custo de cada um'})]},
+            {'ancora': 'Terceiro, a cozinha', 'tipo': 'painel', 'telas': [
+                T('Terceiro, a cozinha', 'k01_cozinha', foco=COZ), T('sem papelzinho', 'k02_cozinha_pronto', foco=COZ, som='success')]},
+            {'ancora': 'E quarto', 'tipo': 'painel', 'telas': [
+                T('E quarto', 'd_inicio', foco=[0.19, 0.12, 0.8, 0.22]),
+                T('e chamam de volta', 'd_clientes', foco=pad(CX['clientes_abas'], 0.02, 0.06), destaque={'caixa': CX['clientes_sumidos'], 'rotulo': 'Sumidos'})]},
+            {'ancora': 'A boa notícia', 'tipo': 'texto', 'texto': 'Você não precisa ser *uma rede* pra ter isso.', 'sem_legenda': True},
+            {'ancora': 'Na Sua Hamburgueria', 'tipo': 'carrossel', 'rot': 'Tela real do sistema · dados de demonstração', 'telas': [
+                {'img': 'p01_menu', 'legenda': 'O seu *cardápio*'}, {'img': 'k01_cozinha', 'legenda': 'A sua *cozinha*'}, {'img': 'd_inicio', 'legenda': 'O seu *painel*'}]},
+            {'ancora': 'Quer ver', 'tipo': 'marca', 'linha': 'O jeito das grandes, no tamanho da sua loja', 'botao': 'Me chama pelo link da bio',
+             'rodape': 'Sua Hamburgueria', 'leg_y': 1290},
+        ],
+        'extras': [{'tipo': 'badge', 'texto': '1', 'cena': 2}, {'tipo': 'badge', 'texto': '2', 'cena': 3},
+                   {'tipo': 'badge', 'texto': '3', 'cena': 4}, {'tipo': 'badge', 'texto': '4', 'cena': 5}],
+    },
 }
 
 TAG = re.compile(r'\[[^\]]+\]\s*')

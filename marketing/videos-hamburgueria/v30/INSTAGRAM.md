@@ -1,4 +1,4 @@
-# 3 vídeos para o Instagram da Sua Hamburgueria (orgânico)
+# 4 vídeos para o Instagram da Sua Hamburgueria (orgânico)
 
 Série de apresentação da empresa, em tom de conversa (primeira pessoa, sem cara de anúncio): mesma voz (Davi), mesma paleta
 (grafite e brasa) e o mesmo pedido no final (link da bio).
@@ -7,6 +7,9 @@ Não são anúncios: são os vídeos para quem chega no perfil entender, em meno
 **Sugestão:** publique os 3 como Reels, um por dia, nesta ordem, e depois **fixe os 3 no topo do perfil** (o Instagram deixa fixar
 até 3 posts). Quem vem de um anúncio e abre o perfil vê a empresa explicada logo de cara. Compartilhe cada Reel nos Stories no dia
 em que publicar.
+
+**O vídeo 4** (o segredo das grandes hamburguerias) é de conteúdo: fala com quem ainda não conhece a empresa e tende a ser
+mais salvo e compartilhado. Publique depois dos 3 (ou intercale com outros posts) e não precisa fixar.
 
 ## 1. O que é a Sua Hamburgueria (35 s)
 
@@ -76,6 +79,36 @@ em que publicar.
 > 👉 Chama no WhatsApp pelo link da bio.
 >
 > #hamburgueria #cardapiodigital #sistemaparadelivery #delivery #hamburgueriaartesanal #trafegopago #donodehamburgueria
+
+## 4. O segredo das grandes hamburguerias (38 s)
+
+> Sabe qual é o segredo das grandes hamburguerias? Não é só o lanche. É o jeito que elas trabalham. Primeiro, elas têm o próprio canal
+> de pedido: o cliente pede direto pra loja, sem depender de aplicativo. Segundo, cada lanche tem ficha técnica. Elas sabem quanto
+> custa cada um, e o lanche sai igual toda vez. Terceiro, a cozinha trabalha com tela, na ordem certa, sem papelzinho. E quarto, elas
+> olham os números todo dia, e chamam de volta o cliente que sumiu. A boa notícia? Você não precisa ser uma rede pra ter isso. Na Sua
+> Hamburgueria, tá tudo num sistema só. Quer ver? Me chama pelo link da bio.
+
+Cenas: "O segredo das grandes hamburguerias" (foto) → "Não é só o lanche. É o jeito de trabalhar." → **1** cardápio próprio no celular, pedido
+feito → **2** ficha técnica do Cheese Bacon com o custo de cada ingrediente e a tabela de custo por lanche → **3** tela da cozinha marcando
+pronto → **4** painel do dia e a aba "Sumidos" dos clientes → "Você não precisa ser uma rede pra ter isso." → cardápio, cozinha e painel → marca.
+
+**Legenda do post:**
+
+> O segredo das grandes hamburguerias não está só no lanche 🍔
+>
+> Está no jeito de trabalhar:
+>
+> 1️⃣ Canal próprio de pedido: o cliente pede direto pra loja
+> 2️⃣ Ficha técnica: o custo de cada lanche, e o lanche sempre igual
+> 3️⃣ Cozinha com tela: pedido na ordem certa, sem papelzinho
+> 4️⃣ Números todo dia, e o cliente que sumiu é chamado de volta
+>
+> Você não precisa ser uma rede pra trabalhar assim. Na Sua Hamburgueria, tá tudo num sistema só.
+> 👉 Quer ver? Link na bio.
+>
+> Salva esse post pra lembrar dos 4 pontos 📌
+>
+> #hamburgueria #hamburgueriaartesanal #donodehamburgueria #delivery #gestaoderestaurante #fichatecnica #cardapiodigital
 
 ## Arquivos
 

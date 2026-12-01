@@ -1,0 +1,742 @@
+{
+ "id": "I4",
+ "tema": "pro",
+ "paleta": null,
+ "musica": "lofi",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "texto": "O segredo das *grandes hamburguerias*",
+   "foto": "monstro-duplo",
+   "etiqueta": "Sua Hamburgueria",
+   "dur": 3.04
+  },
+  {
+   "tipo": "texto",
+   "texto": "Não é só o lanche. *É o jeito de trabalhar.*",
+   "dur": 3.28
+  },
+  {
+   "tipo": "celular",
+   "telas": [
+    {
+     "img": "p01_menu",
+     "dur": 1.88
+    },
+    {
+     "img": "p02_produto",
+     "toque": {
+      "x": 0.1905,
+      "y": 0.631
+     },
+     "dur": 1.7
+    },
+    {
+     "img": "p12_recebido",
+     "dur": 1.37
+    }
+   ]
+  },
+  {
+   "tipo": "painel",
+   "telas": [
+    {
+     "img": "d_ficha",
+     "foco": [
+      0.28,
+      0.12,
+      0.44,
+      0.66
+     ],
+     "dur": 3.74
+    },
+    {
+     "img": "d_cmv",
+     "foco": [
+      0.19,
+      0.2,
+      0.62,
+      0.55
+     ],
+     "destaque": {
+      "caixa": [
+       0.655,
+       0.255,
+       0.082,
+       0.5
+      ],
+      "rotulo": "Custo de cada um"
+     },
+     "dur": 2.03
+    }
+   ]
+  },
+  {
+   "tipo": "painel",
+   "telas": [
+    {
+     "img": "k01_cozinha",
+     "foco": [
+      0.19,
+      0.2,
+      0.8,
+      0.62
+     ],
+     "dur": 2.54
+    },
+    {
+     "img": "k02_cozinha_pronto",
+     "foco": [
+      0.19,
+      0.2,
+      0.8,
+      0.62
+     ],
+     "som": "success",
+     "dur": 0.43
+    }
+   ]
+  },
+  {
+   "tipo": "painel",
+   "telas": [
+    {
+     "img": "d_inicio",
+     "foco": [
+      0.19,
+      0.12,
+      0.8,
+      0.22
+     ],
+     "dur": 2.34
+    },
+    {
+     "img": "d_clientes",
+     "foco": [
+      0.1744,
+      0.1611,
+      0.6757,
+      0.1644
+     ],
+     "destaque": {
+      "caixa": [
+       0.578,
+       0.2256,
+       0.114,
+       0.0356
+      ],
+      "rotulo": "Sumidos"
+     },
+     "dur": 2.05
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "texto": "Você não precisa ser *uma rede* pra ter isso.",
+   "dur": 4.0
+  },
+  {
+   "tipo": "carrossel",
+   "rot": "Tela real do sistema · dados de demonstração",
+   "telas": [
+    {
+     "img": "p01_menu",
+     "legenda": "O seu *cardápio*"
+    },
+    {
+     "img": "k01_cozinha",
+     "legenda": "A sua *cozinha*"
+    },
+    {
+     "img": "d_inicio",
+     "legenda": "O seu *painel*"
+    }
+   ],
+   "passo": 0.633
+  },
+  {
+   "tipo": "marca",
+   "linha": "O jeito das grandes, no tamanho da sua loja",
+   "botao": "Me chama pelo link da bio",
+   "rodape": "Sua Hamburgueria",
+   "dur": 3.605
+  }
+ ],
+ "legendas": [
+  {
+   "t0": 6.4,
+   "t1": 6.96,
+   "palavras": [
+    {
+     "p": "Primeiro",
+     "ini": 6.44
+    }
+   ]
+  },
+  {
+   "t0": 6.96,
+   "t1": 7.48,
+   "palavras": [
+    {
+     "p": "elas",
+     "ini": 7.0
+    },
+    {
+     "p": "têm",
+     "ini": 7.14
+    },
+    {
+     "p": "o",
+     "ini": 7.32
+    }
+   ]
+  },
+  {
+   "t0": 7.48,
+   "t1": 8.22,
+   "palavras": [
+    {
+     "p": "próprio",
+     "ini": 7.52
+    },
+    {
+     "p": "canal",
+     "ini": 7.82
+    },
+    {
+     "p": "de",
+     "ini": 8.06
+    }
+   ]
+  },
+  {
+   "t0": 8.22,
+   "t1": 8.86,
+   "palavras": [
+    {
+     "p": "pedido",
+     "ini": 8.26
+    }
+   ]
+  },
+  {
+   "t0": 8.86,
+   "t1": 9.46,
+   "palavras": [
+    {
+     "p": "o",
+     "ini": 8.9
+    },
+    {
+     "p": "cliente",
+     "ini": 8.98
+    },
+    {
+     "p": "pede",
+     "ini": 9.28
+    }
+   ]
+  },
+  {
+   "t0": 9.46,
+   "t1": 10.56,
+   "palavras": [
+    {
+     "p": "direto",
+     "ini": 9.5
+    },
+    {
+     "p": "pra",
+     "ini": 9.98
+    },
+    {
+     "p": "loja",
+     "ini": 10.14
+    }
+   ]
+  },
+  {
+   "t0": 10.56,
+   "t1": 11.3,
+   "palavras": [
+    {
+     "p": "sem",
+     "ini": 10.6
+    },
+    {
+     "p": "depender",
+     "ini": 10.8
+    },
+    {
+     "p": "de",
+     "ini": 11.14
+    }
+   ]
+  },
+  {
+   "t0": 11.3,
+   "t1": 12.22,
+   "palavras": [
+    {
+     "p": "aplicativo",
+     "ini": 11.34
+    }
+   ]
+  },
+  {
+   "t0": 12.3,
+   "t1": 12.9,
+   "palavras": [
+    {
+     "p": "Segundo",
+     "ini": 12.34
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 12.9,
+   "t1": 13.62,
+   "palavras": [
+    {
+     "p": "cada",
+     "ini": 12.94
+    },
+    {
+     "p": "lanche",
+     "ini": 13.2
+    },
+    {
+     "p": "tem",
+     "ini": 13.5
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 13.62,
+   "t1": 14.78,
+   "palavras": [
+    {
+     "p": "ficha",
+     "ini": 13.66
+    },
+    {
+     "p": "técnica",
+     "ini": 14.0
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 15.0,
+   "t1": 15.78,
+   "palavras": [
+    {
+     "p": "Elas",
+     "ini": 15.04
+    },
+    {
+     "p": "sabem",
+     "ini": 15.22
+    },
+    {
+     "p": "quanto",
+     "ini": 15.42
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 15.78,
+   "t1": 16.62,
+   "palavras": [
+    {
+     "p": "custa",
+     "ini": 15.82
+    },
+    {
+     "p": "cada",
+     "ini": 16.2
+    },
+    {
+     "p": "um",
+     "ini": 16.48
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 16.62,
+   "t1": 17.16,
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 16.66
+    },
+    {
+     "p": "o",
+     "ini": 16.84
+    },
+    {
+     "p": "lanche",
+     "ini": 17.0
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 17.16,
+   "t1": 18.14,
+   "palavras": [
+    {
+     "p": "sai",
+     "ini": 17.2
+    },
+    {
+     "p": "igual",
+     "ini": 17.38
+    },
+    {
+     "p": "toda",
+     "ini": 17.8
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 18.14,
+   "t1": 18.88,
+   "palavras": [
+    {
+     "p": "vez",
+     "ini": 18.18
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 19.02,
+   "t1": 19.7,
+   "palavras": [
+    {
+     "p": "Terceiro",
+     "ini": 19.06
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 19.7,
+   "t1": 20.4,
+   "palavras": [
+    {
+     "p": "a",
+     "ini": 19.74
+    },
+    {
+     "p": "cozinha",
+     "ini": 19.86
+    },
+    {
+     "p": "trabalha",
+     "ini": 20.14
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 20.4,
+   "t1": 21.16,
+   "palavras": [
+    {
+     "p": "com",
+     "ini": 20.44
+    },
+    {
+     "p": "tela",
+     "ini": 20.72
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 21.16,
+   "t1": 22.14,
+   "palavras": [
+    {
+     "p": "na",
+     "ini": 21.2
+    },
+    {
+     "p": "ordem",
+     "ini": 21.28
+    },
+    {
+     "p": "certa",
+     "ini": 21.64
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 22.14,
+   "t1": 22.94,
+   "palavras": [
+    {
+     "p": "sem",
+     "ini": 22.18
+    },
+    {
+     "p": "papelzinho",
+     "ini": 22.38
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 22.94,
+   "t1": 24.22,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 22.98
+    },
+    {
+     "p": "quarto",
+     "ini": 23.64
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 24.22,
+   "t1": 24.8,
+   "palavras": [
+    {
+     "p": "elas",
+     "ini": 24.26
+    },
+    {
+     "p": "olham",
+     "ini": 24.46
+    },
+    {
+     "p": "os",
+     "ini": 24.68
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 24.8,
+   "t1": 25.86,
+   "palavras": [
+    {
+     "p": "números",
+     "ini": 24.84
+    },
+    {
+     "p": "todo",
+     "ini": 25.22
+    },
+    {
+     "p": "dia",
+     "ini": 25.66
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 25.86,
+   "t1": 26.54,
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 25.9
+    },
+    {
+     "p": "chamam",
+     "ini": 26.18
+    },
+    {
+     "p": "de",
+     "ini": 26.36
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 26.54,
+   "t1": 27.1,
+   "palavras": [
+    {
+     "p": "volta",
+     "ini": 26.58
+    },
+    {
+     "p": "o",
+     "ini": 26.76
+    },
+    {
+     "p": "cliente",
+     "ini": 26.84
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 27.1,
+   "t1": 28.02,
+   "palavras": [
+    {
+     "p": "que",
+     "ini": 27.14
+    },
+    {
+     "p": "sumiu",
+     "ini": 27.34
+    }
+   ],
+   "y": 1440
+  },
+  {
+   "t0": 32.28,
+   "t1": 33.26,
+   "palavras": [
+    {
+     "p": "Na",
+     "ini": 32.32
+    },
+    {
+     "p": "Sua",
+     "ini": 32.44
+    },
+    {
+     "p": "Hamburgueria",
+     "ini": 32.62
+    }
+   ]
+  },
+  {
+   "t0": 33.26,
+   "t1": 33.82,
+   "palavras": [
+    {
+     "p": "tá",
+     "ini": 33.3
+    },
+    {
+     "p": "tudo",
+     "ini": 33.46
+    },
+    {
+     "p": "num",
+     "ini": 33.72
+    }
+   ]
+  },
+  {
+   "t0": 33.82,
+   "t1": 34.88,
+   "palavras": [
+    {
+     "p": "sistema",
+     "ini": 33.86
+    },
+    {
+     "p": "só",
+     "ini": 34.24
+    }
+   ]
+  },
+  {
+   "t0": 34.98,
+   "t1": 35.66,
+   "palavras": [
+    {
+     "p": "Quer",
+     "ini": 35.02
+    },
+    {
+     "p": "ver?",
+     "ini": 35.08
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 35.78,
+   "t1": 36.3,
+   "palavras": [
+    {
+     "p": "Me",
+     "ini": 35.82
+    },
+    {
+     "p": "chama",
+     "ini": 35.96
+    },
+    {
+     "p": "pelo",
+     "ini": 36.12
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 36.3,
+   "t1": 37.18,
+   "palavras": [
+    {
+     "p": "link",
+     "ini": 36.34
+    },
+    {
+     "p": "da",
+     "ini": 36.54
+    },
+    {
+     "p": "bio",
+     "ini": 36.72
+    }
+   ],
+   "y": 1290
+  }
+ ],
+ "extras": [
+  {
+   "tipo": "badge",
+   "texto": "1",
+   "ini": 6.47,
+   "fim": 12.22,
+   "x": 860,
+   "y": 96
+  },
+  {
+   "tipo": "badge",
+   "texto": "2",
+   "ini": 12.37,
+   "fim": 18.94,
+   "x": 860,
+   "y": 96
+  },
+  {
+   "tipo": "badge",
+   "texto": "3",
+   "ini": 19.09,
+   "fim": 22.86,
+   "x": 860,
+   "y": 96
+  },
+  {
+   "tipo": "badge",
+   "texto": "4",
+   "ini": 23.01,
+   "fim": 28.2,
+   "x": 860,
+   "y": 96
+  }
+ ]
+}
