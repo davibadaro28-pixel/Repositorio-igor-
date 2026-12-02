@@ -1,0 +1,28 @@
+# Lições: o que já deu errado e como evitar
+
+## Voz e narração
+- **"Tá com cara de propaganda"** (vídeo de perfil): voz de locutor ("Announcer", "Ads") e texto de anúncio. Resolveu trocar
+  por voz de conversa e reescrever em primeira pessoa. O usuário escolheu o Davi ouvindo 4 amostras do mesmo trecho.
+- **"Tá robótico"** com o Davi: as pausas entre as frases eram todas iguais (0,25–0,5 s). O `respirar.py` resolveu. Esticar a
+  voz com `rubberband` piorou; `stability` menor quase não mudou.
+- **Voz rápida demais:** vozes "viral hook" e "Shorts & Reels" passaram de 9 sílabas/s. Diego (locutor) e Davi (conversa)
+  ficam entre 6 e 7,5.
+- **Palavra que vira outra em todas as versões:** "no achismo" → "machismo", "pediu" → "pedir". Reescreva a frase.
+- **A conta do ElevenLabs:** o conector do Claude ficou preso a um espaço de trabalho sem crédito; a API com a chave do espaço
+  certo resolveu. Vozes da biblioteca precisam ser adicionadas ao espaço (`--adicionar`).
+- **Diálogo:** `--dialogo` (text-to-dialogue) gera a conversa inteira com troca de turno natural.
+
+## Imagem
+- **Primeiro quadro de cada cena "piscando":** o GSAP voltava ao estado do CSS antes do início. Corrigido no motor (PARTIDA).
+- **Tela que contradiz a fala:** a aba Sumidos da demonstração está vazia; destaque a aba em `d_clientes`.
+- **Ilustração marcada como tela real:** a tela inicial do celular (appicone) é ilustração; use `rotulo`.
+- **Legenda invisível:** o motor pintava as palavras de branco por cima do design; agora usa `--leg-tx`/`--leg-on`.
+- **Botão ilegível:** texto branco sobre amarelo ou verde-menta. Texto escuro (`var(--on)`) no pôster e nos dados.
+- **Cenas paradas:** um título de 5 s ou um cartão de 7 s cansam. Divida com mais uma âncora (cortes a cada 2–5 s).
+- **Cena 3D curta demais** (< 1,5 s): não dá tempo de entrar e ser lida. Junte com a vizinha.
+
+## Processo
+- Confira os quadros (`render.cjs quadros`) **antes** de renderizar tudo: cada render leva 6–10 min por vídeo.
+- Rode o render em segundo plano e acompanhe o log; mixe e entregue cada vídeo assim que ele terminar.
+- `rm` com variável: use `"${D:?}"` (o shell para se a variável estiver vazia).
+- Depois de mudar o CSS de um design, re-renderize os vídeos já entregues que usam esse design e avise o usuário.
