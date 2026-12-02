@@ -1,0 +1,419 @@
+{
+ "id": "A3",
+ "tema": "pro",
+ "paleta": "azul",
+ "design": "editorial",
+ "musica": "boombap",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "texto": "Ninguém quer baixar *mais um app.*",
+   "foto": "smash-classico",
+   "dur": 3.96
+  },
+  {
+   "tipo": "celular",
+   "telas": [
+    {
+     "img": "p01_menu",
+     "toque": {
+      "x": 0.6872,
+      "y": 0.5489
+     },
+     "dur": 2.46
+    },
+    {
+     "img": "p02_produto",
+     "dur": 3.95
+    }
+   ]
+  },
+  {
+   "tipo": "perfil",
+   "texto": "Na *bio* do Instagram",
+   "dur": 1.52
+  },
+  {
+   "tipo": "chat",
+   "nome": "cliente.novo",
+   "msgs": [
+    [
+     "r",
+     "Boa noite! Tem cardápio?"
+    ],
+    [
+     "l",
+     "Tem sim! Pede por aqui 👇"
+    ]
+   ],
+   "dur": 1.22,
+   "tempos": [
+    0.15,
+    0.72
+   ]
+  },
+  {
+   "tipo": "nota",
+   "nota": "📦 Gostou?\nAponte a câmera\ne peça de novo",
+   "texto": "Um *QR Code* na embalagem.",
+   "atraso": 0.6,
+   "dur": 4.6
+  },
+  {
+   "tipo": "painel",
+   "telas": [
+    {
+     "img": "d_pedidos_depois",
+     "foco": [
+      0.17,
+      0.173,
+      0.196,
+      0.278
+     ],
+     "destaque": {
+      "caixa": [
+       0.2,
+       0.213,
+       0.136,
+       0.198
+      ],
+      "rotulo": "Pedido novo"
+     },
+     "som": "ding",
+     "dur": 3.19
+    }
+   ],
+   "centroY": 1000
+  },
+  {
+   "tipo": "marca",
+   "linha": "O seu cardápio onde o cliente já está",
+   "botao": "Quero o meu link",
+   "rodape": "Toque no botão aqui embaixo",
+   "dur": 4.965
+  }
+ ],
+ "legendas": [
+  {
+   "t0": 4.04,
+   "t1": 4.86,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 4.08
+    },
+    {
+     "p": "cardápio",
+     "ini": 4.2
+    },
+    {
+     "p": "digital",
+     "ini": 4.52
+    }
+   ]
+  },
+  {
+   "t0": 4.86,
+   "t1": 5.88,
+   "palavras": [
+    {
+     "p": "é",
+     "ini": 4.9
+    },
+    {
+     "p": "um",
+     "ini": 5.08
+    },
+    {
+     "p": "link",
+     "ini": 5.28
+    }
+   ]
+  },
+  {
+   "t0": 5.88,
+   "t1": 6.64,
+   "palavras": [
+    {
+     "p": "abre",
+     "ini": 5.92
+    },
+    {
+     "p": "direto",
+     "ini": 6.12
+    },
+    {
+     "p": "no",
+     "ini": 6.56
+    }
+   ]
+  },
+  {
+   "t0": 6.64,
+   "t1": 7.08,
+   "palavras": [
+    {
+     "p": "celular",
+     "ini": 6.68
+    }
+   ]
+  },
+  {
+   "t0": 7.08,
+   "t1": 8.28,
+   "palavras": [
+    {
+     "p": "sem",
+     "ini": 7.12
+    },
+    {
+     "p": "instalar",
+     "ini": 7.44
+    },
+    {
+     "p": "nada",
+     "ini": 7.9
+    }
+   ]
+  },
+  {
+   "t0": 8.28,
+   "t1": 9.38,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 8.32
+    },
+    {
+     "p": "esse",
+     "ini": 8.98
+    },
+    {
+     "p": "link",
+     "ini": 9.1
+    }
+   ]
+  },
+  {
+   "t0": 9.38,
+   "t1": 9.86,
+   "palavras": [
+    {
+     "p": "vai",
+     "ini": 9.42
+    },
+    {
+     "p": "onde",
+     "ini": 9.6
+    },
+    {
+     "p": "o",
+     "ini": 9.76
+    }
+   ]
+  },
+  {
+   "t0": 9.86,
+   "t1": 10.62,
+   "palavras": [
+    {
+     "p": "seu",
+     "ini": 9.9
+    },
+    {
+     "p": "cliente",
+     "ini": 10.02
+    },
+    {
+     "p": "já",
+     "ini": 10.38
+    }
+   ]
+  },
+  {
+   "t0": 10.62,
+   "t1": 11.24,
+   "palavras": [
+    {
+     "p": "está",
+     "ini": 10.66
+    }
+   ]
+  },
+  {
+   "t0": 18.74,
+   "t1": 19.74,
+   "palavras": [
+    {
+     "p": "Três",
+     "ini": 18.78
+    },
+    {
+     "p": "lugares",
+     "ini": 19.04
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 19.74,
+   "t1": 20.46,
+   "palavras": [
+    {
+     "p": "um",
+     "ini": 19.78
+    },
+    {
+     "p": "link",
+     "ini": 19.92
+    },
+    {
+     "p": "só",
+     "ini": 20.18
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 20.46,
+   "t1": 21.14,
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 20.5
+    },
+    {
+     "p": "o",
+     "ini": 20.8
+    },
+    {
+     "p": "pedido",
+     "ini": 20.94
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 21.14,
+   "t1": 22.0,
+   "palavras": [
+    {
+     "p": "cai",
+     "ini": 21.18
+    },
+    {
+     "p": "direto",
+     "ini": 21.38
+    },
+    {
+     "p": "no",
+     "ini": 21.88
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 22.0,
+   "t1": 22.88,
+   "palavras": [
+    {
+     "p": "seu",
+     "ini": 22.04
+    },
+    {
+     "p": "painel",
+     "ini": 22.16
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 22.88,
+   "t1": 23.7,
+   "palavras": [
+    {
+     "p": "Quer",
+     "ini": 22.92
+    },
+    {
+     "p": "o",
+     "ini": 23.04
+    },
+    {
+     "p": "seu?",
+     "ini": 23.2
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 23.88,
+   "t1": 24.56,
+   "palavras": [
+    {
+     "p": "Toca",
+     "ini": 23.92
+    },
+    {
+     "p": "no",
+     "ini": 24.24
+    },
+    {
+     "p": "botão",
+     "ini": 24.34
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 24.56,
+   "t1": 25.28,
+   "palavras": [
+    {
+     "p": "aqui",
+     "ini": 24.6
+    },
+    {
+     "p": "embaixo",
+     "ini": 24.76
+    },
+    {
+     "p": "e",
+     "ini": 25.12
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 25.28,
+   "t1": 25.72,
+   "palavras": [
+    {
+     "p": "me",
+     "ini": 25.32
+    },
+    {
+     "p": "chama",
+     "ini": 25.48
+    },
+    {
+     "p": "no",
+     "ini": 25.62
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 25.72,
+   "t1": 26.48,
+   "palavras": [
+    {
+     "p": "WhatsApp",
+     "ini": 25.76
+    }
+   ],
+   "y": 1290
+  }
+ ],
+ "extras": []
+}

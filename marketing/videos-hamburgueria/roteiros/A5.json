@@ -1,0 +1,409 @@
+{
+ "id": "A5",
+ "tema": "pro",
+ "paleta": "noite",
+ "design": null,
+ "musica": "lofi",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "texto": "Quando foi a sua última *folga?*",
+   "foto": "combo-casal",
+   "dur": 3.36
+  },
+  {
+   "tipo": "texto",
+   "texto": "Tudo passa *por você?*",
+   "modo": "bate",
+   "dur": 4.36
+  },
+  {
+   "tipo": "celular",
+   "telas": [
+    {
+     "img": "m_inicio_longo",
+     "dur": 2.36
+    },
+    {
+     "img": "m_pedidos",
+     "dur": 1.24
+    },
+    {
+     "img": "m_inicio_longo",
+     "dur": 1.84
+    },
+    {
+     "img": "m_inicio_longo",
+     "rolar": [
+      0.18,
+      0.3
+     ],
+     "dur": 1.21
+    }
+   ]
+  },
+  {
+   "tipo": "painel",
+   "telas": [
+    {
+     "img": "v01_pdv",
+     "foco": [
+      0.17,
+      0.05,
+      0.56,
+      0.6
+     ],
+     "dur": 1.54
+    },
+    {
+     "img": "k01_cozinha",
+     "foco": [
+      0.19,
+      0.2,
+      0.8,
+      0.62
+     ],
+     "dur": 0.37
+    }
+   ],
+   "centroY": 1000
+  },
+  {
+   "tipo": "texto",
+   "texto": "Tudo na *palma da mão.*",
+   "dur": 2.78
+  },
+  {
+   "tipo": "marca",
+   "linha": "A sua loja no seu bolso",
+   "botao": "Chamar no WhatsApp",
+   "rodape": "Toque no botão aqui embaixo",
+   "dur": 5.475
+  }
+ ],
+ "legendas": [
+  {
+   "t0": 7.8,
+   "t1": 8.18,
+   "palavras": [
+    {
+     "p": "Com",
+     "ini": 7.84
+    },
+    {
+     "p": "a",
+     "ini": 8.0
+    },
+    {
+     "p": "Sua",
+     "ini": 8.12
+    }
+   ]
+  },
+  {
+   "t0": 8.18,
+   "t1": 8.96,
+   "palavras": [
+    {
+     "p": "Hamburgueria",
+     "ini": 8.22
+    }
+   ]
+  },
+  {
+   "t0": 8.96,
+   "t1": 9.78,
+   "palavras": [
+    {
+     "p": "você",
+     "ini": 9.0
+    },
+    {
+     "p": "acompanha",
+     "ini": 9.12
+    },
+    {
+     "p": "tudo",
+     "ini": 9.56
+    }
+   ]
+  },
+  {
+   "t0": 9.78,
+   "t1": 10.74,
+   "palavras": [
+    {
+     "p": "pelo",
+     "ini": 9.82
+    },
+    {
+     "p": "celular",
+     "ini": 10.02
+    }
+   ]
+  },
+  {
+   "t0": 10.74,
+   "t1": 11.98,
+   "palavras": [
+    {
+     "p": "os",
+     "ini": 10.78
+    },
+    {
+     "p": "pedidos",
+     "ini": 10.94
+    },
+    {
+     "p": "entrando",
+     "ini": 11.3
+    }
+   ]
+  },
+  {
+   "t0": 11.98,
+   "t1": 12.56,
+   "palavras": [
+    {
+     "p": "as",
+     "ini": 12.02
+    },
+    {
+     "p": "vendas",
+     "ini": 12.16
+    },
+    {
+     "p": "do",
+     "ini": 12.4
+    }
+   ]
+  },
+  {
+   "t0": 12.56,
+   "t1": 13.04,
+   "palavras": [
+    {
+     "p": "dia",
+     "ini": 12.6
+    }
+   ]
+  },
+  {
+   "t0": 13.04,
+   "t1": 13.82,
+   "palavras": [
+    {
+     "p": "o",
+     "ini": 13.08
+    },
+    {
+     "p": "ticket",
+     "ini": 13.18
+    },
+    {
+     "p": "médio",
+     "ini": 13.44
+    }
+   ]
+  },
+  {
+   "t0": 13.82,
+   "t1": 14.32,
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 13.86
+    },
+    {
+     "p": "o",
+     "ini": 14.02
+    },
+    {
+     "p": "que",
+     "ini": 14.14
+    }
+   ]
+  },
+  {
+   "t0": 14.32,
+   "t1": 15.22,
+   "palavras": [
+    {
+     "p": "mais",
+     "ini": 14.36
+    },
+    {
+     "p": "vendeu",
+     "ini": 14.6
+    }
+   ]
+  },
+  {
+   "t0": 15.4,
+   "t1": 16.2,
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 15.44
+    },
+    {
+     "p": "equipe",
+     "ini": 15.6
+    },
+    {
+     "p": "trabalha",
+     "ini": 15.94
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 16.2,
+   "t1": 16.98,
+   "palavras": [
+    {
+     "p": "pela",
+     "ini": 16.24
+    },
+    {
+     "p": "tela",
+     "ini": 16.52
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 16.98,
+   "t1": 17.7,
+   "palavras": [
+    {
+     "p": "no",
+     "ini": 17.02
+    },
+    {
+     "p": "balcão",
+     "ini": 17.14
+    },
+    {
+     "p": "e",
+     "ini": 17.56
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 17.7,
+   "t1": 18.6,
+   "palavras": [
+    {
+     "p": "na",
+     "ini": 17.74
+    },
+    {
+     "p": "cozinha",
+     "ini": 17.88
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 21.04,
+   "t1": 21.48,
+   "palavras": [
+    {
+     "p": "Quer",
+     "ini": 21.08
+    },
+    {
+     "p": "ter",
+     "ini": 21.2
+    },
+    {
+     "p": "essa",
+     "ini": 21.4
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 21.48,
+   "t1": 22.38,
+   "palavras": [
+    {
+     "p": "liberdade?",
+     "ini": 21.52
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 22.64,
+   "t1": 23.22,
+   "palavras": [
+    {
+     "p": "Toca",
+     "ini": 22.68
+    },
+    {
+     "p": "no",
+     "ini": 22.92
+    },
+    {
+     "p": "botão",
+     "ini": 23.04
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 23.22,
+   "t1": 23.94,
+   "palavras": [
+    {
+     "p": "aqui",
+     "ini": 23.26
+    },
+    {
+     "p": "embaixo",
+     "ini": 23.46
+    },
+    {
+     "p": "e",
+     "ini": 23.8
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 23.94,
+   "t1": 24.36,
+   "palavras": [
+    {
+     "p": "me",
+     "ini": 23.98
+    },
+    {
+     "p": "chama",
+     "ini": 24.18
+    },
+    {
+     "p": "no",
+     "ini": 24.3
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 24.36,
+   "t1": 25.08,
+   "palavras": [
+    {
+     "p": "WhatsApp",
+     "ini": 24.4
+    }
+   ],
+   "y": 1290
+  }
+ ],
+ "extras": []
+}

@@ -491,6 +491,110 @@ V = {
         'extras': [{'tipo': 'badge', 'texto': '1', 'cena': 1}, {'tipo': 'badge', 'texto': '1', 'cena': 2}, {'tipo': 'badge', 'texto': '2', 'cena': 3},
                    {'tipo': 'badge', 'texto': '3', 'cena': 4}, {'tipo': 'badge', 'texto': '4', 'cena': 5}],
     },
+    # ------------------------------------------------------------------ anúncios para o Meta com a voz do Davi (botão: Enviar mensagem / WhatsApp)
+    # Sem selo no topo e legendas mais altas: no Reels o Meta cobre o topo (~14%) e a parte de baixo (texto do anúncio e botão).
+    'A1': {
+        'titulo': 'Quanto custa um pedido errado', 'paleta': 'tomate', 'design': 'poster', 'musica': 'trap',
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},
+        'fala': '[relaxed] Quanto custa um pedido errado? Faz a conta comigo. O lanche que volta, você faz de novo. O motoboy sai outra vez. '
+                'E o cliente, chateado, pode nem pedir mais. E onde esse erro começa? No pedido anotado às pressas: no papel, no áudio, na '
+                'mensagem. No cardápio digital, o próprio cliente escolhe o ponto da carne, o adicional, e marca o que quer tirar. E a cozinha '
+                'vê exatamente isso, na tela. Quer parar de pagar o lanche duas vezes? Toca no botão aqui embaixo e me chama no WhatsApp.',
+        'cenas': [
+            {'ancora': 'Quanto custa', 'tipo': 'texto', 'texto': 'Quanto custa *um pedido errado?*', 'foto': 'cheese-bacon', 'sem_legenda': True},
+            {'ancora': 'Faz a conta', 'tipo': 'conta', 'titulo': 'UM PEDIDO ERRADO · EXEMPLO',
+             'linhas': [{'rotulo': 'Lanche refeito (custo)', 'valor': 16.69, 'prefixo': 'R$ ', 'casas': 2, 'ancora': 'O lanche que volta'},
+                        {'rotulo': 'Nova corrida do motoboy', 'valor': 7, 'prefixo': 'R$ ', 'casas': 2, 'ancora': 'O motoboy sai'},
+                        {'rotulo': 'Prejuízo no pedido', 'valor': 23.69, 'prefixo': 'R$ ', 'casas': 2, 'tipo': 'tot', 'ancora': 'E o cliente'}],
+             'rodape': 'Custo do Cheese Bacon pela ficha técnica e a taxa de um bairro. Fora o cliente que pode não voltar.', 'leg_y': 1330},
+            {'ancora': 'E onde esse', 'tipo': 'nota', 'nota': 'smash SEM cebola??\nou COM?? 🤔', 'texto': 'Pedido *anotado às pressas.*', 'atraso': 0.6, 'sem_legenda': True},
+            {'ancora': 'No cardápio digital', 'tipo': 'celular', 'telas': [
+                T('No cardápio digital', 'p02_produto', zoom={'x': 0.4, 'y': 0.67, 's': 2.0}), T('o adicional', 'p04_bacon', toque=True),
+                T('e marca o que', 'p03_adicionais', zoom={'x': 0.4, 'y': 0.86, 's': 1.9})]},
+            {'ancora': 'E a cozinha vê', 'tipo': 'painel', 'telas': [T('E a cozinha vê', 'k01_cozinha', foco=COZ)], 'centroY': 1000, 'leg_y': 1330},
+            {'ancora': 'Quer parar', 'tipo': 'marca', 'linha': 'Pedido certo, do cliente direto pra cozinha', 'botao': 'Chamar no WhatsApp', 'rodape': 'Toque no botão aqui embaixo', 'leg_y': 1290},
+        ],
+    },
+    'A2': {
+        'titulo': 'Um link responde tudo', 'paleta': 'floresta', 'musica': 'pop',
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},
+        'fala': '[relaxed] Qual o preço? Tem combo? Entrega no meu bairro? Aceita Pix? Se você passa a noite respondendo isso no WhatsApp, '
+                'presta atenção. Um link responde tudo. No cardápio digital, o cliente vê a foto e o preço de cada lanche, os combos, a taxa do '
+                'bairro dele, e paga no Pix. Você não digita nada. Só confirma o pedido, que já chega pronto no painel. Quer o seu link? Toca no '
+                'botão aqui embaixo e me chama no WhatsApp.',
+        'cenas': [
+            {'ancora': 'Qual o preço', 'tipo': 'avisos', 'texto': 'O WhatsApp *a noite inteira.*', 'tela': False, 'rotulo': 'Ilustração',
+             'itens': [['WhatsApp · Carlos', 'Qual o preço do smash?', '21:02', 'vd'], ['WhatsApp · Ana', 'Tem combo?', '21:02', 'vd'],
+                       ['WhatsApp · Júlia', 'Entrega no Jardim América?', '21:03', 'vd'], ['WhatsApp · Rafael', 'Aceita Pix?', '21:03', 'vd']],
+             'ancoras_itens': ['Qual o preço', 'Tem combo', 'Entrega no meu', 'Aceita Pix'], 'sem_legenda': True},
+            {'ancora': 'Se você passa', 'tipo': 'texto', 'texto': 'Passa a noite *respondendo isso?*', 'sem_legenda': True},
+            {'ancora': 'Um link responde', 'tipo': 'texto', 'texto': 'Um link *responde tudo.*', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'No cardápio digital', 'tipo': 'celular', 'telas': [
+                T('No cardápio digital', 'p01_menu'), T('os combos', 'c01_menu'),
+                T('a taxa do', 'p10_endereco', zoom={'x': 0.35, 'y': 0.2, 's': 2.2}), T('e paga no Pix', 'p11_pagamento', zoom={'x': 0.4, 'y': 0.74, 's': 1.8})]},
+            {'ancora': 'Só confirma', 'tipo': 'painel', 'telas': [
+                T('Só confirma', 'd_pedidos_depois', foco=pad(NOVO, 0.03, 0.04), destaque={'caixa': NOVO, 'rotulo': 'Pedido pronto'}, som='ding')], 'centroY': 1000, 'leg_y': 1330},
+            {'ancora': 'Quer o seu link', 'tipo': 'marca', 'linha': 'Um link que atende por você', 'botao': 'Quero o meu link', 'rodape': 'Toque no botão aqui embaixo', 'leg_y': 1290},
+        ],
+    },
+    'A3': {
+        'titulo': 'Ninguém quer baixar mais um app', 'paleta': 'azul', 'design': 'editorial', 'musica': 'boombap',
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},
+        'fala': '[relaxed] Seu cliente não quer baixar mais um aplicativo. E nem precisa. O cardápio digital é um link: abre direto no celular, '
+                'sem instalar nada. E esse link vai onde o seu cliente já está. Na bio do Instagram. Na resposta do WhatsApp. E num QR Code '
+                'colado na embalagem, pra ele pedir de novo da próxima vez. Três lugares, um link só, e o pedido cai direto no seu painel. Quer '
+                'o seu? Toca no botão aqui embaixo e me chama no WhatsApp.',
+        'cenas': [
+            {'ancora': 'Seu cliente não', 'tipo': 'texto', 'texto': 'Ninguém quer baixar *mais um app.*', 'foto': 'smash-classico', 'sem_legenda': True},
+            {'ancora': 'O cardápio digital', 'tipo': 'celular', 'telas': [T('O cardápio digital', 'p01_menu', toque=True), T('sem instalar', 'p02_produto')]},
+            {'ancora': 'Na bio do', 'tipo': 'perfil', 'texto': 'Na *bio* do Instagram', 'sem_legenda': True},
+            {'ancora': 'Na resposta do', 'tipo': 'chat', 'nome': 'cliente.novo', 'msgs': [['r', 'Boa noite! Tem cardápio?'], ['l', 'Tem sim! Pede por aqui 👇']],
+             'ancoras_itens': ['Na resposta do', 'do WhatsApp'], 'sem_legenda': True},
+            {'ancora': 'E num QR', 'tipo': 'nota', 'nota': '📦 Gostou?\nAponte a câmera\ne peça de novo', 'texto': 'Um *QR Code* na embalagem.', 'atraso': 0.6, 'sem_legenda': True},
+            {'ancora': 'Três lugares', 'tipo': 'painel', 'telas': [
+                T('Três lugares', 'd_pedidos_depois', foco=pad(NOVO, 0.03, 0.04), destaque={'caixa': NOVO, 'rotulo': 'Pedido novo'}, som='ding')], 'centroY': 1000, 'leg_y': 1330},
+            {'ancora': 'Quer o seu', 'tipo': 'marca', 'linha': 'O seu cardápio onde o cliente já está', 'botao': 'Quero o meu link', 'rodape': 'Toque no botão aqui embaixo', 'leg_y': 1290},
+        ],
+    },
+    'A4': {
+        'titulo': 'Entrega no prejuízo', 'paleta': 'painel', 'design': 'dados', 'musica': 'house',
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},
+        'fala': '[relaxed] Você cobra a mesma taxa de entrega pra qualquer bairro? Então tem entrega que você paga pra fazer. O bairro do lado e o '
+                'do outro lado da cidade não podem custar igual. No sistema da Sua Hamburgueria, cada bairro tem a sua taxa, e ela entra sozinha '
+                'no pedido. O motoboy recebe a rota e o valor da entrega. E no fim da noite, o acerto com ele sai pronto, sem conta de cabeça. '
+                'Quer acertar as suas entregas? Toca no botão aqui embaixo e me chama no WhatsApp.',
+        'cenas': [
+            {'ancora': 'Você cobra', 'tipo': 'texto', 'texto': 'A mesma taxa *pra todo bairro?*', 'sem_legenda': True},
+            {'ancora': 'Então tem entrega', 'tipo': 'texto', 'texto': 'Tem entrega que *você paga pra fazer.*', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'O bairro do lado', 'tipo': 'texto', 'texto': 'Perto e longe *não custam igual.*', 'sem_legenda': True},
+            {'ancora': 'No sistema da', 'tipo': 'painel', 'telas': [
+                T('No sistema da', 'd_bairros', foco=[0.19, 0.15, 0.8, 0.5], destaque={'caixa': [0.625, 0.27, 0.105, 0.66], 'rotulo': 'Taxa por bairro'})], 'centroY': 1000, 'leg_y': 1330},
+            {'ancora': 'e ela entra', 'tipo': 'celular', 'telas': [T('e ela entra', 'p10_endereco', zoom={'x': 0.35, 'y': 0.2, 's': 2.2})]},
+            {'ancora': 'O motoboy recebe', 'tipo': 'celular', 'telas': [T('O motoboy recebe', 'e01_entregador', zoom={'x': 0.4, 'y': 0.27, 's': 1.6})]},
+            {'ancora': 'E no fim da noite', 'tipo': 'painel', 'telas': [
+                T('E no fim da noite', 'd_acerto', foco=pad(CX['acerto_tabela'], 0.02, 0.06), destaque={'caixa': CX['acerto_tabela'], 'rotulo': 'Acerto pronto'})], 'centroY': 1000, 'leg_y': 1330},
+            {'ancora': 'Quer acertar', 'tipo': 'marca', 'linha': 'A taxa certa em cada entrega', 'botao': 'Chamar no WhatsApp', 'rodape': 'Toque no botão aqui embaixo', 'leg_y': 1290},
+        ],
+    },
+    'A5': {
+        'titulo': 'A loja no seu bolso', 'paleta': 'noite', 'musica': 'lofi',
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},
+        'fala': '[relaxed] Quando foi a última vez que você tirou uma folga da hamburgueria? Se a loja só anda com você lá dentro, é porque tudo '
+                'passa por você. Com a Sua Hamburgueria, você acompanha tudo pelo celular: os pedidos entrando, as vendas do dia, o ticket médio '
+                'e o que mais vendeu. A equipe trabalha pela tela, no balcão e na cozinha. E você vê tudo de onde estiver. Quer ter essa '
+                'liberdade? Toca no botão aqui embaixo e me chama no WhatsApp.',
+        'cenas': [
+            {'ancora': 'Quando foi', 'tipo': 'texto', 'texto': 'Quando foi a sua última *folga?*', 'foto': 'combo-casal', 'sem_legenda': True},
+            {'ancora': 'Se a loja', 'tipo': 'texto', 'texto': 'Tudo passa *por você?*', 'modo': 'bate', 'sem_legenda': True},
+            {'ancora': 'Com a Sua', 'tipo': 'celular', 'telas': [
+                T('Com a Sua', 'm_inicio_longo'), T('os pedidos entrando', 'm_pedidos'), T('as vendas do', 'm_inicio_longo'),
+                T('e o que mais', 'm_inicio_longo', rolar=[0.18, 0.3])]},
+            {'ancora': 'A equipe trabalha', 'tipo': 'painel', 'telas': [
+                T('A equipe trabalha', 'v01_pdv', foco=[0.17, 0.05, 0.56, 0.6]), T('e na cozinha', 'k01_cozinha', foco=COZ)], 'centroY': 1000, 'leg_y': 1330},
+            {'ancora': 'E você vê', 'tipo': 'texto', 'texto': 'Tudo na *palma da mão.*', 'sem_legenda': True},
+            {'ancora': 'Quer ter', 'tipo': 'marca', 'linha': 'A sua loja no seu bolso', 'botao': 'Chamar no WhatsApp', 'rodape': 'Toque no botão aqui embaixo', 'leg_y': 1290},
+        ],
+    },
 }
 
 TAG = re.compile(r'\[[^\]]+\]\s*')

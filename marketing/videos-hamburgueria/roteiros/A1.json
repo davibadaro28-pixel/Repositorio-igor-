@@ -1,0 +1,585 @@
+{
+ "id": "A1",
+ "tema": "pro",
+ "paleta": "tomate",
+ "design": "poster",
+ "musica": "trap",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "texto": "Quanto custa *um pedido errado?*",
+   "foto": "cheese-bacon",
+   "dur": 2.1
+  },
+  {
+   "tipo": "conta",
+   "titulo": "UM PEDIDO ERRADO · EXEMPLO",
+   "linhas": [
+    {
+     "rotulo": "Lanche refeito (custo)",
+     "valor": 16.69,
+     "prefixo": "R$ ",
+     "casas": 2,
+     "em": 1.52
+    },
+    {
+     "rotulo": "Nova corrida do motoboy",
+     "valor": 7,
+     "prefixo": "R$ ",
+     "casas": 2,
+     "em": 4.1
+    },
+    {
+     "rotulo": "Prejuízo no pedido",
+     "valor": 23.69,
+     "prefixo": "R$ ",
+     "casas": 2,
+     "tipo": "tot",
+     "em": 5.6
+    }
+   ],
+   "rodape": "Custo do Cheese Bacon pela ficha técnica e a taxa de um bairro. Fora o cliente que pode não voltar.",
+   "dur": 8.64
+  },
+  {
+   "tipo": "nota",
+   "nota": "smash SEM cebola??\nou COM?? 🤔",
+   "texto": "Pedido *anotado às pressas.*",
+   "atraso": 0.6,
+   "dur": 6.6
+  },
+  {
+   "tipo": "celular",
+   "telas": [
+    {
+     "img": "p02_produto",
+     "zoom": {
+      "x": 0.4,
+      "y": 0.67,
+      "s": 2.0
+     },
+     "dur": 2.76
+    },
+    {
+     "img": "p04_bacon",
+     "toque": {
+      "x": 0.659,
+      "y": 0.9573
+     },
+     "dur": 0.6
+    },
+    {
+     "img": "p03_adicionais",
+     "zoom": {
+      "x": 0.4,
+      "y": 0.86,
+      "s": 1.9
+     },
+     "dur": 0.99
+    }
+   ]
+  },
+  {
+   "tipo": "painel",
+   "telas": [
+    {
+     "img": "k01_cozinha",
+     "foco": [
+      0.19,
+      0.2,
+      0.8,
+      0.62
+     ],
+     "dur": 2.53
+    }
+   ],
+   "centroY": 1000
+  },
+  {
+   "tipo": "marca",
+   "linha": "Pedido certo, do cliente direto pra cozinha",
+   "botao": "Chamar no WhatsApp",
+   "rodape": "Toque no botão aqui embaixo",
+   "dur": 6.365
+  }
+ ],
+ "legendas": [
+  {
+   "t0": 2.18,
+   "t1": 2.62,
+   "palavras": [
+    {
+     "p": "Faz",
+     "ini": 2.22
+    },
+    {
+     "p": "a",
+     "ini": 2.34
+    },
+    {
+     "p": "conta",
+     "ini": 2.5
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 2.62,
+   "t1": 3.42,
+   "palavras": [
+    {
+     "p": "comigo",
+     "ini": 2.66
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 3.58,
+   "t1": 4.14,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 3.62
+    },
+    {
+     "p": "lanche",
+     "ini": 3.68
+    },
+    {
+     "p": "que",
+     "ini": 3.94
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 4.14,
+   "t1": 4.7,
+   "palavras": [
+    {
+     "p": "volta",
+     "ini": 4.18
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 4.7,
+   "t1": 5.46,
+   "palavras": [
+    {
+     "p": "você",
+     "ini": 4.74
+    },
+    {
+     "p": "faz",
+     "ini": 5.02
+    },
+    {
+     "p": "de",
+     "ini": 5.28
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 5.46,
+   "t1": 6.1,
+   "palavras": [
+    {
+     "p": "novo",
+     "ini": 5.5
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 6.16,
+   "t1": 6.96,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 6.2
+    },
+    {
+     "p": "motoboy",
+     "ini": 6.32
+    },
+    {
+     "p": "sai",
+     "ini": 6.78
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 6.96,
+   "t1": 7.66,
+   "palavras": [
+    {
+     "p": "outra",
+     "ini": 7.0
+    },
+    {
+     "p": "vez",
+     "ini": 7.32
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 7.66,
+   "t1": 8.92,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 7.7
+    },
+    {
+     "p": "o",
+     "ini": 8.18
+    },
+    {
+     "p": "cliente",
+     "ini": 8.28
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 8.92,
+   "t1": 9.7,
+   "palavras": [
+    {
+     "p": "chateado",
+     "ini": 8.96
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 9.7,
+   "t1": 10.34,
+   "palavras": [
+    {
+     "p": "pode",
+     "ini": 9.74
+    },
+    {
+     "p": "nem",
+     "ini": 9.9
+    },
+    {
+     "p": "pedir",
+     "ini": 10.18
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 10.34,
+   "t1": 11.16,
+   "palavras": [
+    {
+     "p": "mais",
+     "ini": 10.38
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 17.42,
+   "t1": 18.7,
+   "palavras": [
+    {
+     "p": "No",
+     "ini": 17.46
+    },
+    {
+     "p": "cardápio",
+     "ini": 17.58
+    },
+    {
+     "p": "digital",
+     "ini": 17.98
+    }
+   ]
+  },
+  {
+   "t0": 18.72,
+   "t1": 19.5,
+   "palavras": [
+    {
+     "p": "o",
+     "ini": 18.76
+    },
+    {
+     "p": "próprio",
+     "ini": 18.84
+    },
+    {
+     "p": "cliente",
+     "ini": 19.14
+    }
+   ]
+  },
+  {
+   "t0": 19.5,
+   "t1": 20.0,
+   "palavras": [
+    {
+     "p": "escolhe",
+     "ini": 19.54
+    },
+    {
+     "p": "o",
+     "ini": 19.74
+    },
+    {
+     "p": "ponto",
+     "ini": 19.86
+    }
+   ]
+  },
+  {
+   "t0": 20.0,
+   "t1": 20.76,
+   "palavras": [
+    {
+     "p": "da",
+     "ini": 20.04
+    },
+    {
+     "p": "carne",
+     "ini": 20.28
+    }
+   ]
+  },
+  {
+   "t0": 20.76,
+   "t1": 21.34,
+   "palavras": [
+    {
+     "p": "o",
+     "ini": 20.8
+    },
+    {
+     "p": "adicional",
+     "ini": 20.92
+    }
+   ]
+  },
+  {
+   "t0": 21.34,
+   "t1": 22.16,
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 21.38
+    },
+    {
+     "p": "marca",
+     "ini": 21.82
+    },
+    {
+     "p": "o",
+     "ini": 22.08
+    }
+   ]
+  },
+  {
+   "t0": 22.16,
+   "t1": 22.72,
+   "palavras": [
+    {
+     "p": "que",
+     "ini": 22.2
+    },
+    {
+     "p": "quer",
+     "ini": 22.3
+    },
+    {
+     "p": "tirar",
+     "ini": 22.44
+    }
+   ]
+  },
+  {
+   "t0": 22.72,
+   "t1": 23.62,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 22.76
+    },
+    {
+     "p": "a",
+     "ini": 23.2
+    },
+    {
+     "p": "cozinha",
+     "ini": 23.32
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 23.62,
+   "t1": 25.26,
+   "palavras": [
+    {
+     "p": "vê",
+     "ini": 23.66
+    },
+    {
+     "p": "exatamente",
+     "ini": 23.86
+    },
+    {
+     "p": "isso",
+     "ini": 24.7
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 25.26,
+   "t1": 26.14,
+   "palavras": [
+    {
+     "p": "na",
+     "ini": 25.3
+    },
+    {
+     "p": "tela",
+     "ini": 25.56
+    }
+   ],
+   "y": 1330
+  },
+  {
+   "t0": 26.2,
+   "t1": 26.78,
+   "palavras": [
+    {
+     "p": "Quer",
+     "ini": 26.24
+    },
+    {
+     "p": "parar",
+     "ini": 26.4
+    },
+    {
+     "p": "de",
+     "ini": 26.64
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 26.78,
+   "t1": 27.3,
+   "palavras": [
+    {
+     "p": "pagar",
+     "ini": 26.82
+    },
+    {
+     "p": "o",
+     "ini": 26.98
+    },
+    {
+     "p": "lanche",
+     "ini": 27.12
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 27.3,
+   "t1": 28.34,
+   "palavras": [
+    {
+     "p": "duas",
+     "ini": 27.34
+    },
+    {
+     "p": "vezes?",
+     "ini": 27.64
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 28.54,
+   "t1": 29.28,
+   "palavras": [
+    {
+     "p": "Toca",
+     "ini": 28.58
+    },
+    {
+     "p": "no",
+     "ini": 28.94
+    },
+    {
+     "p": "botão",
+     "ini": 29.04
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 29.28,
+   "t1": 30.0,
+   "palavras": [
+    {
+     "p": "aqui",
+     "ini": 29.32
+    },
+    {
+     "p": "embaixo",
+     "ini": 29.5
+    },
+    {
+     "p": "e",
+     "ini": 29.86
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 30.0,
+   "t1": 30.44,
+   "palavras": [
+    {
+     "p": "me",
+     "ini": 30.04
+    },
+    {
+     "p": "chama",
+     "ini": 30.22
+    },
+    {
+     "p": "no",
+     "ini": 30.36
+    }
+   ],
+   "y": 1290
+  },
+  {
+   "t0": 30.44,
+   "t1": 31.2,
+   "palavras": [
+    {
+     "p": "WhatsApp",
+     "ini": 30.48
+    }
+   ],
+   "y": 1290
+  }
+ ],
+ "extras": []
+}

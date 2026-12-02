@@ -313,3 +313,6 @@ body { font-family: Poppins, sans-serif; -webkit-font-smoothing: antialiased; }
 .d-editorial { --leg-tx: #1a1410; --leg-on: #c2410c; }
 .d-poster { --leg-tx: #1a0a06; --leg-on: #c8231b; }
 .d-dados { --leg-tx: #e8f0ff; --leg-on: #3ee6a8; }
+/* fundo claro do destaque (amarelo no pôster, verde no dados): texto escuro no botão e na linha de total */
+.d-poster .marca-fim .btn, .d-dados .marca-fim .btn, .d-poster .conta .lin.tot, .d-dados .conta .lin.tot { color: var(--on); }
+.d-poster .marca-fim .btn, .d-dados .marca-fim .btn { box-shadow: 0 24px 60px rgba(0, 0, 0, .3); }
