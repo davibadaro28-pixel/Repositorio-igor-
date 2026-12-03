@@ -215,6 +215,23 @@ O que mudou de propósito:
 | final | 50,4 s | E sabe o que o Toninho usava? |
 | marca | 52,3 s | A Sua Hamburgueria. |
 
+## Resultado da v2 (H1b)
+
+- **Arquivos:** `historia-1-v2-o-ze-vendia-o-dobro-9x16.mp4`, `-4x5.mp4` e `-capa.jpg`. São 55 s com a mesma narração
+  do H1 (`'tempos_de': 'H1'`): a v2 muda só a imagem.
+- **Como foi feito:**
+  - motor `motor/historia2.js`, com personagens de `motor/personagem2d.js`;
+  - spec `V['H1b']` em `v30/videos_30s.py`.
+- **Render:** 1649 quadros em 3 navegadores em paralelo (`node render.cjs faixa <saida> H1b 0 54.97 3`), cerca de 13 min.
+- **Conferência:**
+  - volume da mixagem: −14,4 LUFS, pico −3,4 dBFS;
+  - `avaliar.py --mix`: nota 94, aprovada. Ficaram 2 pontos para ouvir, sem nenhum problema apontado;
+  - folha de 19 quadros revisada, com atenção às transições (entrar no furo aos 22,4 s, o pódio aos 27–28 s e o cartão
+    final aos 52,3 s).
+- **Ainda dá para melhorar:**
+  - narração mais rápida, mais perto das 230 palavras por minuto da referência. Exige gerar a voz de novo;
+  - por um instante no golpe para o pódio (~27,8 s), o rótulo "#1 MAIS VENDIDO" entra cortado na borda.
+
 ## Próximas histórias no mesmo formato (ideias)
 
 - **"A hamburgueria cheia que fechou"**: o dono que comprava ingrediente no olho e jogava fora 1 de cada 5 pães. A pista é
