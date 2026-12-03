@@ -59,6 +59,18 @@ rolar=[de, até], som='ding')`: coordenadas em fração da imagem (0 a 1). `toqu
 | `carrossel` | várias imagens passando | `telas: [{img, legenda}]`, `rot` (rótulo) |
 | `burger` | hambúrguer 3D com o custo de cada camada | `camadas`, `total`, `explode`, `texto`, `rotulo` |
 | `appicone` | tela inicial com o ícone da loja → abre o cardápio | `ancora_menu`, `legenda1`, `legenda2`, `rotulo` (use "Ilustração · o cardápio que abre é a tela real") |
+| `historia` | história animada em 3D com bonecos (estilo "Ricks Clips") | `tomadas: [{'nome', 'ancora', 'marcas': {chave: palavra}}]`; o vídeo inteiro numa cena só |
+
+### A cena `historia` (motor/historia.js)
+- Cada tomada começa na palavra `ancora` e dura até a próxima; `marcas` viram segundos desde o início da tomada (`m.chave`)
+  e disparam ações dentro dela (o furo aparece em "furos", a moeda some em "menos").
+- As tomadas já existentes (H1): `abertura`, `vermelho`, `rua`, `vizinho`, `duvida`, `chapa`, `contas`, `furo_app`,
+  `furo_lanche`, `furo_entrega`, `balde`, `toninho`, `tapar`, `final`. Uma história nova precisa de tomadas novas no
+  `switch` de `historia.js`: reaproveite os cenários (rua, escritório, cozinha, mapa, palco, balcão), os bonecos
+  (`boneco({...})` com 9 expressões) e os objetos (moeda, nota, lanche, fatia, moto, balde, celular, tablet, calculadora).
+- Use com `'design': 'historia'` (legenda de 1–2 palavras com contorno: `'leg_palavras': 2, 'leg_letras': 13`) e
+  `'leg_y': 1300`. Termine com uma cena `marca` com rodapé "História ilustrativa · personagens fictícios".
+- Confira as câmeras com `render.cjs quadros` em 10–15 pontos: plano perto demais corta o objeto que a fala cita.
 
 ## Extras por cima das cenas
 - `badge` (número no canto): `{'tipo': 'badge', 'texto': '1', 'cena': índice}`. Em anúncio, evite: o topo fica sob o "Patrocinado".

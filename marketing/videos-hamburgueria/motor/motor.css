@@ -316,3 +316,10 @@ body { font-family: Poppins, sans-serif; -webkit-font-smoothing: antialiased; }
 /* fundo claro do destaque (amarelo no pôster, verde no dados): texto escuro no botão e na linha de total */
 .d-poster .marca-fim .btn, .d-dados .marca-fim .btn, .d-poster .conta .lin.tot, .d-dados .conta .lin.tot { color: var(--on); }
 .d-poster .marca-fim .btn, .d-dados .marca-fim .btn { box-shadow: 0 24px 60px rgba(0, 0, 0, .3); }
+
+/* história animada: legenda de 1–2 palavras no centro, branca com contorno grosso (sem caixa), palavra da vez em amarelo */
+.d-historia { --leg-tx: #ffffff; --leg-on: #ffd84d; }
+.d-historia .leg { background: none; box-shadow: none; border-radius: 0; padding: 0; font: 800 92px/1.05 Poppins, sans-serif; letter-spacing: -.01em;
+  -webkit-text-stroke: 14px #15110d; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0, 0, 0, .35); }
+.d-historia #vinheta { background: radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, .35) 100%); }
+.d-historia #gl { -webkit-mask-image: none; mask-image: none; }

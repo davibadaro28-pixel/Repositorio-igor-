@@ -595,6 +595,37 @@ V = {
             {'ancora': 'Quer ter', 'tipo': 'marca', 'linha': 'A sua loja no seu bolso', 'botao': 'Chamar no WhatsApp', 'rodape': 'Toque no botão aqui embaixo', 'leg_y': 1290},
         ],
     },
+    # ------------------------------------------------------------------ história animada em 3D (estilo "story clip"), tudo gerado no motor
+    'H1': {
+        'titulo': 'O Zé vendia o dobro', 'paleta': 'noite', 'design': 'historia', 'musica': 'lofi', 'leg_palavras': 2, 'leg_letras': 13,
+        'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},
+        'fala': 'O Zé vendia o dobro do vizinho. E todo fim de mês, quem fechava no vermelho era ele. Imagina: sexta à noite, fila na porta, '
+                'motoboy saindo sem parar. Do outro lado da rua, o Toninho com metade do movimento. Como é que pode? O lanche do Zé era ótimo, e '
+                'ele trabalhava mais que todo mundo. Até que um dia ele fez as contas, pedido por pedido, e achou três furos. Quase todo pedido '
+                'vinha pelo aplicativo, e um pedaço de cada lanche ficava de comissão. O lanche que mais vendia era justamente o que menos sobrava. '
+                'E a entrega custava igual pra qualquer bairro, então as mais longe saíam do bolso dele. É um balde furado: quanto mais você enche, '
+                'mais vaza. O Toninho vendia menos, mas o pedido vinha pelo link dele, sem comissão, com o custo de cada lanche e a taxa de cada '
+                'bairro na tela. O Zé não precisava vender mais. Precisava tapar os furos. E sabe o que o Toninho usava? A Sua Hamburgueria.',
+        'cenas': [
+            {'ancora': 'O Zé vendia', 'tipo': 'historia', 'leg_y': 1300, 'tomadas': [
+                {'ancora': 'O Zé vendia', 'cena': 'abertura'},
+                {'ancora': 'E todo fim', 'cena': 'vermelho', 'marcas': {'verm': 'no vermelho'}},
+                {'ancora': 'Imagina', 'cena': 'rua'},
+                {'ancora': 'Do outro lado', 'cena': 'vizinho'},
+                {'ancora': 'Como é que', 'cena': 'duvida'},
+                {'ancora': 'O lanche do Zé', 'cena': 'chapa', 'marcas': {'trab': 'ele trabalhava'}},
+                {'ancora': 'Até que um dia', 'cena': 'contas', 'marcas': {'pedido': 'pedido por pedido', 'furos': 'três furos'}},
+                {'ancora': 'Quase todo pedido', 'cena': 'furo_app', 'marcas': {'pedaco': 'um pedaço'}},
+                {'ancora': 'O lanche que mais', 'cena': 'furo_lanche', 'marcas': {'menos': 'o que menos'}},
+                {'ancora': 'E a entrega', 'cena': 'furo_entrega', 'marcas': {'longe': 'as mais longe'}},
+                {'ancora': 'É um balde', 'cena': 'balde', 'marcas': {'vaza': 'mais vaza'}},
+                {'ancora': 'O Toninho vendia', 'cena': 'toninho', 'marcas': {'link': 'pelo link', 'custo': 'o custo de', 'taxa': 'a taxa de'}},
+                {'ancora': 'O Zé não precisava', 'cena': 'tapar', 'marcas': {'tapar': 'Precisava tapar'}},
+                {'ancora': 'E sabe o que', 'cena': 'final', 'marcas': {'usava': 'o Toninho usava'}}]},
+            {'ancora': 'A Sua Hamburgueria', 'tipo': 'marca', 'linha': 'Cardápio digital e sistema para hamburguerias', 'botao': 'Fale com a gente',
+             'rodape': 'História ilustrativa · personagens fictícios', 'sem_legenda': True},
+        ],
+    },
 }
 
 TAG = re.compile(r'\[[^\]]+\]\s*')
@@ -664,7 +695,7 @@ class Ancoras:
         return self.pals[self.acha(texto, desde)]['ini']
 
 
-def legendas(pals, cortes, sem, y_cena):
+def legendas(pals, cortes, sem, y_cena, max_pal=3, max_let=17):
     """Blocos de até 3 palavras (ou 20 letras), quebrando na pontuação e nas pausas."""
     def cena_de(t):
         k = 0
@@ -681,7 +712,7 @@ def legendas(pals, cortes, sem, y_cena):
         cur.append(p)
         txt = ' '.join(re.sub(r'^R\$', 'R$ ', q['p']) for q in cur)
         prox = pals[i + 1] if i + 1 < len(pals) else None
-        quebra = (len(cur) >= 3 or len(txt) >= 17 or re.search(r'[.!?:;,]', p['pont'] or '')
+        quebra = (len(cur) >= max_pal or len(txt) >= max_let or re.search(r'[.!?:;,]', p['pont'] or '')
                   or (prox and prox['ini'] - p['fim'] > 0.35) or (prox and cena_de(prox['ini']) != cena_de(p['ini'])))
         if quebra:
             blocos.append(cur)
@@ -738,6 +769,15 @@ def montar(vid, audio):
             s['telas'] = telas
         elif c['tipo'] == 'carrossel':
             s['passo'] = round((D - 0.8) / len(c['telas']), 3)
+        elif c['tipo'] == 'historia':        # história 3D: cada tomada começa quando a fala chega na sua âncora
+            tom = [dict(x) for x in c['tomadas']]
+            ini_t = [t0] + [max(t0 + 0.8, A.t(x['ancora']) - 0.1) for x in tom[1:]]
+            for j, x in enumerate(tom):
+                x['dur'] = round((ini_t[j + 1] if j + 1 < len(tom) else t1) - ini_t[j], 3)
+                x.pop('ancora', None)
+                x['m'] = {k: round(max(0.0, A.t(w) - ini_t[j]), 3) for k, w in x.pop('marcas', {}).items()}
+            s['tomadas'] = tom
+            s['dur'] = D
         elif c['tipo'] == 'appicone':        # tela inicial até a fala chegar no cardápio, depois o cardápio
             s['durHome'] = round(max(1.0, A.t(c['ancora_menu']) - 0.1 - (t0 + 0.6)), 3)
             s['durMenu'] = round(max(0.8, (t1 - 0.35) - (t0 + 0.6) - s['durHome']), 3)
@@ -762,7 +802,7 @@ def montar(vid, audio):
             extras.append({'tipo': 'crono', 'ini': round(cortes[e['de_cena']], 3), 'fim': round(cortes[e['ate_cena'] + 1], 3)})
     sem = {k for k, c in enumerate(cenas) if c.get('sem_legenda')}
     y_cena = [c.get('leg_y', 1440 if c['tipo'] == 'painel' else None) for c in cenas]   # no painel a legenda fica abaixo do pedido
-    legs = legendas(pals, cortes, sem, y_cena)
+    legs = legendas(pals, cortes, sem, y_cena, v.get('leg_palavras', 3), v.get('leg_letras', 17))
     spec = {'id': vid, 'tema': 'pro', 'paleta': v['paleta'], 'design': v.get('design'), 'musica': v['musica'], 'cenas': saida, 'legendas': legs, 'extras': extras}
     (AQUI.parent / 'roteiros' / f'{vid}.json').write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding='utf-8')
     (AQUI / 'tempos').mkdir(exist_ok=True)

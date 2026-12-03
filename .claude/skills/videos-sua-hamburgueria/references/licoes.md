@@ -20,6 +20,13 @@
 - **Botão ilegível:** texto branco sobre amarelo ou verde-menta. Texto escuro (`var(--on)`) no pôster e nos dados.
 - **Cenas paradas:** um título de 5 s ou um cartão de 7 s cansam. Divida com mais uma âncora (cortes a cada 2–5 s).
 - **Cena 3D curta demais** (< 1,5 s): não dá tempo de entrar e ser lida. Junte com a vizinha.
+- **História 3D (H1):**
+  - Faixa escura no topo: o `#gl` tem máscara para as cenas de tela; o design `historia` a desliga.
+  - Giro de câmera de 180° que atravessa o chão: deixe o alvo fixo no fim e faça o giro só no começo.
+  - Texto 3D cortado: o `textoTex` reduz o texto para caber na textura, e o tamanho no quadro (`larg`) precisa caber na
+    largura vista a essa distância.
+  - Objeto entre a câmera e o personagem (moto passando): posicione tudo o que se move em cada tomada, porque o render pode
+    pular quadros e a posição anterior fica.
 
 ## Processo
 - Confira os quadros (`render.cjs quadros`) **antes** de renderizar tudo: cada render leva 6–10 min por vídeo.

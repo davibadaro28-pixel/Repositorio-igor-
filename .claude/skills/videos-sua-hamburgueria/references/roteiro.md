@@ -46,3 +46,17 @@ ninguém baixa app, entrega no prejuízo, loja no bolso.
   demonstração…"). A conta de comissão usa "números redondos" e avisa que a comissão varia.
 - Não pode: depoimento, número de clientes, "aumente suas vendas em X%", nome de marca de aplicativo, funções que o sistema
   não tem. Generalizações sobre "as grandes redes" sem citar nenhuma.
+
+## História (estilo "Ricks Clips")
+Análise completa em `marketing/videos-hamburgueria/v30/HISTORIA-ANALISE.md`. Em resumo:
+
+1. paradoxo no primeiro segundo;
+2. "Imagina…";
+3. a cena;
+4. "Como é que pode?" (entre 35% e 60% do vídeo);
+5. a pista;
+6. uma analogia do dia a dia;
+7. a explicação com as telas reais;
+8. o fim que responde o começo e revela o sistema.
+
+Uma imagem literal para cada frase. Personagens e lojas fictícios, aplicativo de entrega genérico.
