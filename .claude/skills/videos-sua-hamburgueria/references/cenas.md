@@ -86,9 +86,14 @@ Feita depois da análise quadro a quadro das referências (v30/HISTORIA-ANALISE.
   devagar (`push`), e chega na próxima com um golpe de `g` segundos (0,2–0,45 s) que termina na palavra. Use
   `w(s, 'palavra')` para o tempo da palavra na tomada. Giro de 180° funciona (a direção é interpolada em ângulo).
   `fn: (u) => pose` segue um objeto (moto). `treme(P, tt, amp)` para impacto.
+- **Padrão atual: câmera calma** (`calmo(chaves, u)`).
+  - **Por quê:** o usuário reprovou a v2 por ter planos muito fechados e muito movimento.
+  - **Como:** planos abertos com o cenário inteiro, avanço lento (`push` 0,012) e no máximo uma mudança suave de ~1 s por
+    tomada, com a chave em `palavra + 0,5`.
+  - **Golpe, tremida e inclinação** só se o usuário pedir algo mais agitado.
 - **Pós-processamento próprio** (o motor chama `render` da cena): 3D a 720x1280 → borrão de movimento por subquadros
   quando a câmera anda rápido (ou `borrao(u)` para objetos rápidos) → desfoque pela profundidade (foco no alvo da câmera,
-  `abert` por tomada) → dissolve de 7 quadros entre tomadas → brilho (UnrealBloom, limiar 1,0) → gradação por tomada
+  `abert` por tomada) → dissolve de 10 quadros entre tomadas (`DISS`) → brilho (UnrealBloom, limiar 1,0) → gradação por tomada
   (`grade`: exposição, saturação, tinta, vinheta, grão) e `tinta` dos personagens (noite azulada, alarme vermelho).
 - Objetos dentro de um cenário usam coordenadas **locais** do grupo do cenário; a câmera usa coordenadas do mundo
   (`em(BASE, x, y, z)`). Um personagem com posição do mundo dentro de um grupo deslocado some (vai parar em outro cenário).

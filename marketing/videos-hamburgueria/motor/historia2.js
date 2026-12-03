@@ -12,7 +12,7 @@ export function instalaHistoria2(K, historia) {
   const kit = historia.kit;
   const { clamp, lerp, eo, prog, pulo, rnd, V, mat, M, RB, rotulo3d } = kit;
   const RW = 720, RH = 1280;          // resolução interna do 3D (a gradação final amplia para 1080x1920)
-  const DISS = 7 / 30;                // dissolve entre tomadas
+  const DISS = 10 / 30;               // dissolve entre tomadas (v3: um pouco mais longo e calmo)
   const OBT = 0.6;                    // obturador do borrão de movimento, em quadros
   const q4 = (x) => (x < 0.5 ? 8 * x ** 4 : 1 - 8 * (1 - x) ** 4);
   const sem = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -121,6 +121,9 @@ export function instalaHistoria2(K, historia) {
     if (i > 0 && u < k.t) return interpola(segura(ch[i - 1], k.t - g), pose(k, u), (k.ease ?? q4)(clamp((u - (k.t - g)) / g)));
     return segura(k, u);
   }
+  // câmera calma (v3): planos abertos que mostram o cenário, avanço lento e mudanças suaves de ~1 s, sem golpe nem inclinação
+  const sv = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
+  const calmo = (ch, u) => trilho(ch.map((k, i) => ({ push: 0.012, ...(i ? { g: 1.0, ease: sv } : {}), ...k })), u);
   const treme = (P, tt, amp) => { if (amp <= 0) return P; const d = V(ruido(tt, 31), ruido(tt + 3, 27), 0).multiplyScalar(amp); P.p.add(d); P.a.add(d.multiplyScalar(0.4)); return P; };
   function poeCam(P) { cam.position.copy(P.p); cam.up.set(0, 1, 0); cam.lookAt(P.a); if (P.r) cam.rotateZ(P.r); cam.fov = P.f; cam.updateProjectionMatrix(); }
   function movimento(P0, P1) {     // quantos px a imagem anda por quadro (no plano de foco)
@@ -271,34 +274,27 @@ export function instalaHistoria2(K, historia) {
     // cada tomada: set, cam(u, s, tt) -> pose, anima(u, tt, s), grade(u, s), dof {abert}, borrao(u, s) -> n mínimo de subquadros
     const TOM = {
       abertura: {
-        set: 'rua', tinta: 0xe9ecff, luz: { ang: 0.5, comp: 0.45 }, grade: () => GRADE.noite, abert: 11,
-        cam: (u, s) => { const fd = w(s, 'dobro', 0, 1.18);
-          return trilho([{ t: 0, p: [1.0, 1.45, -4.3], a: [2.2, 1.75, -8.6], f: 34, r: 0.035, push: 0.07 },
-            { t: fd, g: 0.42, p: [13.6, 3.3, -1.9], a: [2.8, 1.6, -8.5], f: 40, r: 0, push: 0.025, dv: [-0.3, 0, 0] }], u); },
+        set: 'rua', tinta: 0xe9ecff, luz: { ang: 0.5, comp: 0.45 }, grade: () => GRADE.noite, abert: 5,
+        cam: (u) => calmo([{ t: 0, p: [2.7, 2.6, -0.6], a: [2.6, 2.35, -8.6], f: 46, dv: [-0.1, 0, 0] }], u),
         anima: (u, tt, s) => {
           const fd = w(s, 'dobro', 0, 1.18);
           ze.g.position.set(2.2, 0.2, -8.65);
           const kj = eo(prog(u, 0.3, 0.35));
           ze.pose({ t: tt, expr: 'orgulhoso', bE: [16, 0.15], bD: [lerp(14, 148, kj), lerp(0, 0.45, kj)], joinha: kj > 0.6, incl: -3 * kj, cabInc: 4 });
           poseFila(tt);
-          escondeMotos(); const mp = motoEm(0, u, fd - 0.35, 2.6, -4.8, -3.6); if (mp.x < 30) poeMoto(0, mp.x, mp.z, tt, 1 + mp.tau);
+          escondeMotos();   // v3: sem moto passando na frente da câmera na abertura
         },
-        borrao: (u, s) => { const fd = w(s, 'dobro', 0, 1.18); return u > fd && u < fd + 0.9 ? 5 : 1; },
+        borrao: () => 1,
         sons: (s) => [[s.a + w(s, 'dobro', 0, 1.18) - 0.35, 'whoosh']],
       },
       vermelho: {
-        set: 'esc', luz: { ang: -0.8, comp: 0.5 }, abert: 9,
+        set: 'esc', luz: { ang: -0.8, comp: 0.5 }, abert: 4,
         tinta: (u, s) => (u > (s.m.verm ?? 1.98) ? 0xffb6ad : 0xfff3e2),
         grade: (u, s) => { const fv = s.m.verm ?? 1.98; if (u < fv) return GRADE.escritorio; const pul = 0.5 + 0.5 * Math.sin((u - fv) * 14);
           return { ...GRADE.alarme, expo: 1.05 + 0.12 * pul }; },
-        cam: (u, s, tt) => { const ff = w(s, 'fim', 0, 0.66), fq = w(s, 'quem', 0, 1.5), fv = s.m.verm ?? 1.98, fe = w(s, 'era', 0, 2.5);
-          const P = trilho([
-            { t: 0, p: em(BE, 1.3, 3.4, 4.8), a: em(BE, 0, 2.3, -1.2), f: 36, push: 0.04 },
-            { t: ff + 0.08, g: 0.3, p: em(BE, -0.9, 3.0, 0.2), a: em(BE, -2.0, 3.15, -3.43), f: 34, push: 0.05, r: -0.03 },
-            { t: fq, g: 0.32, p: em(BE, 0.7, 2.9, 2.3), a: em(BE, 0.05, 2.25, -1.2), f: 34, push: 0.05 },
-            { t: fv, g: 0.16, p: em(BE, 0.15, 3.05, 1.6), a: em(BE, 0.15, 1.75, -0.07), f: 40, push: 0.04 },
-            { t: fe, g: 0.2, p: em(BE, 0.0, 2.6, 1.05), a: em(BE, 0.0, 2.5, -1.25), f: 34, push: 0.06, r: 0.04 }], u);
-          return treme(P, tt, u > fv ? 0.035 * Math.max(0.25, 1 - (u - fv) * 1.2) : 0); },
+        cam: (u, s) => { const fv = s.m.verm ?? 1.98;
+          return calmo([{ t: 0, p: em(BE, 0.7, 3.0, 5.8), a: em(BE, -0.7, 2.3, -1.6), f: 42 },
+            { t: fv + 0.7, g: 1.0, p: em(BE, 0.4, 3.1, 4.8), a: em(BE, -0.3, 2.4, -1.3), f: 40 }], u); },
         anima: (u, tt, s) => {
           const fv = s.m.verm ?? 1.98, ff = w(s, 'fim', 0, 0.66), fe = w(s, 'era', 0, 2.5);
           zeE.g.position.set(0, 0.72, -1.25);
@@ -318,19 +314,13 @@ export function instalaHistoria2(K, historia) {
             f.rotation.set(-k * 1.2, k * (i % 2 ? 2.2 : -2.4), k * (i % 2 ? 1.4 : -1.1)); });
           calBase.material.map = calTex[dia];
         },
-        borrao: (u, s) => (Math.abs(u - (s.m.verm ?? 1.98)) < 0.2 ? 3 : 1),
+        borrao: () => 1,
         sons: (s) => [[s.a + w(s, 'fim', 0, 0.66) - 0.15, 'whoosh'], ...[0, 1, 2].map((i) => [s.a + w(s, 'fim', 0, 0.66) + 0.18 + i * 0.26, 'flip']),
           [s.a + (s.m.verm ?? 1.98), 'impact']],
       },
       rua: {
-        set: 'rua', tinta: 0xe9ecff, luz: { ang: 0.5, comp: 0.45 }, grade: () => GRADE.noite, abert: 9,
-        cam: (u, s) => { const ffi = w(s, 'fila', 0, 1.68), fm = w(s, 'motoboy', 0, 2.74), fs = w(s, 'sem', 0, 3.4);
-          const segue = (uu) => { const mp = motoEm(0, uu, fm - 0.25, 2.6, -4.7, -3.6); return { p: V(6.8, 1.9, 2.4), a: V(mp.x + 0.6, 1.0, mp.z), f: 38, r: 0 }; };
-          return trilho([
-            { t: 0, p: [9.5, 10.5, 9.5], a: [3.5, 1.4, -8], f: 44, push: 0, dv: [-0.35, -0.75, -0.7], alvoFixo: true },
-            { t: ffi, g: 0.45, p: [9.8, 1.55, -4.3], a: [4.4, 1.5, -7.4], f: 36, push: 0.02, dv: [-0.55, 0, 0] },
-            { t: fm + 0.05, g: 0.3, fn: segue },
-            { t: fs + 0.05, g: 0.28, p: [9.0, 1.7, 1.2], a: [2.6, 1.1, -5.2], f: 36, push: 0.03 }], u); },
+        set: 'rua', tinta: 0xe9ecff, luz: { ang: 0.5, comp: 0.45 }, grade: () => GRADE.noite, abert: 4,
+        cam: (u) => calmo([{ t: 0, p: [10.5, 6.2, 5.0], a: [3.6, 1.5, -7.6], f: 44, push: 0, dv: [-0.22, -0.5, -0.3], alvoFixo: true }], u),
         anima: (u, tt, s) => {
           const fm = w(s, 'motoboy', 0, 2.74), fs = w(s, 'sem', 0, 3.4);
           ze.g.position.set(2.2, 0.2, -8.65);
@@ -341,17 +331,12 @@ export function instalaHistoria2(K, historia) {
           const m1 = motoEm(1, u, fs - 0.2, 1.2, -4.8, -2.2); if (m1.x < 40) poeMoto(1, m1.x, m1.z, tt, 1 + m1.tau);
           const m2 = motoEm(2, u, fs + 0.25, 0.2, -4.6, -3.0); if (m2.x < 40) poeMoto(2, m2.x, m2.z, tt, 1 + m2.tau);
         },
-        borrao: (u, s) => { const fs = w(s, 'sem', 0, 3.4); return u > fs && u < fs + 1.0 ? 5 : 1; },
+        borrao: () => 1,
         sons: (s) => [[s.a + w(s, 'fila', 0, 1.68) - 0.3, 'whoosh'], [s.a + w(s, 'motoboy', 0, 2.74) - 0.1, 'whoosh'], [s.a + w(s, 'sem', 0, 3.4), 'whoosh'], [s.a + w(s, 'sem', 0, 3.4) + 0.45, 'whoosh']],
       },
       vizinho: {
-        set: 'rua', tinta: 0xe6efff, luz: { ang: 2.6, comp: 0.45 }, grade: () => ({ ...GRADE.noite, sat: 0.95, tint: [0.92, 0.98, 1.08] }), abert: 10,
-        cam: (u, s) => { const ft = w(s, 'Toninho', 0, 1.36), fme = w(s, 'metade', 0, 1.78);
-          return trilho([
-            { t: 0, p: [2.0, 1.75, -1.2], a: [2.4, 1.7, -6.5], f: 38, push: 0 },
-            { t: 0.36, g: 0.34, p: [0.9, 1.85, 2.2], a: [-0.3, 1.8, 8.7], f: 38, push: 0.03 },
-            { t: ft, g: 0.32, p: [-0.2, 2.15, 5.5], a: [-0.3, 2.0, 8.7], f: 32, push: 0.05 },
-            { t: fme + 0.1, g: 0.4, p: [3.8, 3.3, 0.6], a: [-0.8, 1.2, 8.2], f: 40, push: 0.02, dv: [-0.2, 0, 0] }], u); },
+        set: 'rua', tinta: 0xe6efff, luz: { ang: 2.6, comp: 0.45 }, grade: () => ({ ...GRADE.noite, sat: 0.95, tint: [0.92, 0.98, 1.08] }), abert: 4,
+        cam: (u) => calmo([{ t: 0, p: [-0.6, 2.1, 0.6], a: [-1.4, 1.6, 8.6], f: 44 }], u),
         anima: (u, tt, s) => {
           const fme = w(s, 'metade', 0, 1.78);
           to.g.position.set(-0.3, 0.2, 8.75);
@@ -365,10 +350,8 @@ export function instalaHistoria2(K, historia) {
         sons: (s) => [[s.a + 0.02, 'whoosh'], [s.a + w(s, 'Toninho', 0, 1.36) - 0.25, 'whoosh']],
       },
       duvida: {
-        set: 'rua', tinta: 0xeef0ff, luz: { ang: 0.5, comp: 0.45 }, grade: () => ({ ...GRADE.noite, sat: 1.05 }), abert: 12,
-        cam: (u, s) => { const fp = w(s, 'pode', 0, 0.6);
-          return trilho([{ t: 0, p: [2.95, 2.0, -5.0], a: [2.2, 2.25, -8.65], f: 34, push: 0.05 },
-            { t: fp, g: 0.22, p: [2.6, 2.3, -6.05], a: [2.2, 2.35, -8.65], f: 34, r: -0.05, push: 0.05 }], u); },
+        set: 'rua', tinta: 0xeef0ff, luz: { ang: 0.5, comp: 0.45 }, grade: () => ({ ...GRADE.noite, sat: 1.05 }), abert: 5,
+        cam: (u) => calmo([{ t: 0, p: [3.1, 2.05, -3.0], a: [2.3, 1.85, -8.65], f: 40, push: 0.02 }], u),
         anima: (u, tt, s) => {
           ze.g.position.set(2.2, 0.2, -8.65);
           ze.pose({ t: tt, expr: 'pensativo', olhar: [0.5, 0.9], bE: [16, 0.15], bD: [163 + Math.sin(tt * 20) * 5, 0.95], interroga: eo(prog(u, 0.08, 0.5)), cabInc: -6 });
@@ -391,16 +374,12 @@ export function instalaHistoria2(K, historia) {
       const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
     Object.assign(TOM, {
       chapa: {
-        set: 'coz', luz: { ang: 0.9, comp: 0.5 }, abert: 9,
+        set: 'coz', luz: { ang: 0.9, comp: 0.5 }, abert: 4,
         tinta: (u, s) => (u > w(s, 'trabalhava', 0, 1.92) - 0.1 ? 0xffe2c0 : 0xfff4e6),
         grade: (u, s) => (u > w(s, 'trabalhava', 0, 1.92) - 0.1 ? { ...GRADE.quente, sat: 1.22, tint: [1.12, 0.98, 0.84], expo: 1.08 } : GRADE.quente),
-        cam: (u, s, tt) => { const fo = w(s, 'otimo', 0, 0.96), ft = w(s, 'trabalhava', 0, 1.92), fd = w(s, 'todo', 0, 2.82);
-          const P = trilho([
-            { t: 0, p: em(BC, 2.4, 2.7, 4.6), a: em(BC, 1.2, 2.1, 0.2), f: 36, push: 0.04, dv: [-0.25, 0, 0] },
-            { t: fo, g: 0.3, p: em(BC, 0.9, 2.5, 3.6), a: em(BC, 0.2, 2.35, -0.75), f: 34, push: 0.05 },
-            { t: ft, g: 0.32, p: em(BC, -0.5, 1.55, 3.0), a: em(BC, 0.0, 2.45, -0.75), f: 38, push: 0.04, dr: 0.02, r: -0.04 },
-            { t: fd, g: 0.22, p: em(BC, 0.05, 2.6, 2.3), a: em(BC, 0.0, 2.45, -0.75), f: 36, push: 0.06 }], u);
-          return treme(P, tt, u > ft ? 0.012 : 0); },
+        cam: (u, s) => { const ft = w(s, 'trabalhava', 0, 1.92);
+          return calmo([{ t: 0, p: em(BC, 0.9, 3.6, 6.6), a: em(BC, 0.1, 2.1, -0.6), f: 42 },
+            { t: ft + 0.7, g: 1.0, p: em(BC, 0.6, 3.5, 5.4), a: em(BC, 0.0, 2.2, -0.7), f: 40 }], u); },
         anima: (u, tt, s) => {
           const fo = w(s, 'otimo', 0, 0.96), ft = w(s, 'trabalhava', 0, 1.92);
           zeC.g.position.set(0, 0.45, -0.75);
@@ -412,19 +391,14 @@ export function instalaHistoria2(K, historia) {
           coz.vapor.forEach((v, i) => { const k = ((tt * 0.6 + rnd(i)) % 1); v.position.set(-1.4 + rnd(i + 4) * 2.8, 1.7 + k * 1.8, 0.4 + rnd(i + 9) * 0.6); v.scale.setScalar(0.6 + k * 1.4); v.material.opacity = 0.35 * (1 - k); });
           coz.comandas.forEach((cm, i) => (cm.rotation.z = Math.sin(tt * (poder ? 9 : 3) + i) * (poder ? 0.18 : 0.06)));
         },
-        borrao: (u, s) => (u > w(s, 'trabalhava', 0, 1.92) ? 3 : 1),
+        borrao: () => 1,
         sons: (s) => [[s.a + 0.02, 'whoosh'], [s.a + w(s, 'otimo', 0, 0.96) - 0.2, 'whoosh'], [s.a + w(s, 'trabalhava', 0, 1.92) - 0.1, 'impact'], [s.a + w(s, 'todo', 0, 2.82) - 0.15, 'whoosh']],
       },
       contas: {
-        set: 'esc', luz: { ang: -0.8, comp: 0.5 }, abert: 9, tinta: 0xfff1de, grade: () => GRADE.escritorio,
-        cam: (u, s) => { const fp = s.m.pedido ?? 1.92, fa = w(s, 'achou', 0, 3.1), ff = w(s, 'furos', 0, 3.78);
-          const furo = V(200 - 1.1 + 0.205, 1.66, 0.32);
-          return trilho([
-            { t: 0, p: em(BE, 1.6, 3.5, 4.4), a: em(BE, 0, 2.3, -1.0), f: 38, push: 0.03, dv: [-0.15, 0, 0] },
-            { t: fp, g: 0.3, p: em(BE, 2.2, 2.65, 1.9), a: em(BE, 1.4, 1.8, 0.1), f: 36, push: 0.04 },
-            { t: fa, g: 0.28, p: em(BE, 0.25, 2.85, 1.2), a: em(BE, 0.0, 2.5, -1.25), f: 34, push: 0.05 },
-            { t: ff - 0.05, g: 0.24, p: [furo.x, 3.25, furo.z + 0.75], a: [furo.x, furo.y, furo.z], f: 38, push: 0.02 },
-            { t: s.dur, g: 0.5, p: [furo.x, furo.y + 0.11, furo.z + 0.02], a: [furo.x, furo.y - 0.2, furo.z], f: 26, push: 0.3, ease: (x) => x * x * x }], u); },
+        set: 'esc', luz: { ang: -0.8, comp: 0.5 }, abert: 4, tinta: 0xfff1de, grade: () => GRADE.escritorio,
+        cam: (u, s) => { const ff = w(s, 'furos', 0, 3.78), furo = V(200 - 1.1 + 0.205, 1.66, 0.32);
+          return calmo([{ t: 0, p: em(BE, 0.6, 3.2, 5.8), a: em(BE, -0.7, 2.0, -1.0), f: 42 },
+            { t: Math.min(s.dur - 0.1, ff + 0.5), g: 1.1, p: [furo.x + 0.6, 4.3, furo.z + 3.4], a: [furo.x + 0.4, furo.y + 0.2, furo.z - 0.7], f: 42 }], u); },
         anima: (u, tt, s) => {
           const fp = s.m.pedido ?? 1.92, ff = s.m.furos ?? 3.38, fa = w(s, 'achou', 0, 3.1);
           zeE.g.position.set(0, 0.72, -1.25);
@@ -439,13 +413,8 @@ export function instalaHistoria2(K, historia) {
           [s.a + w(s, 'achou', 0, 3.1) - 0.2, 'whoosh'], ...[0, 1, 2].map((i) => [s.a + w(s, 'furos', 0, 3.78) - 0.3 + i * 0.16, 'stamp']), [s.b - 0.35, 'whoosh']],
       },
       furo_app: {
-        set: 'palco', luz: { ang: 0.4, comp: 0.6 }, abert: 8, tinta: 0xfff0e0, grade: () => ({ ...GRADE.quente, vin: 0.7 }),
-        cam: (u, s) => { const fa = w(s, 'aplicativo', 0, 1.56), fp = s.m.pedaco ?? 2.6, fc = w(s, 'comissao', 0, 4.46);
-          return trilho([
-            { t: 0, p: em(BP, 0.2, 2.9, 8.4), a: em(BP, 0.0, 2.1, 0), f: 40, push: 0.03 },
-            { t: fa, g: 0.3, p: em(BP, -0.5, 2.8, 4.9), a: em(BP, -0.45, 2.7, -1.2), f: 36, push: 0.05 },
-            { t: fp - 0.1, g: 0.3, p: em(BP, 1.3, 1.9, 4.4), a: em(BP, 0.7, 1.0, 0.8), f: 38, push: 0.04 },
-            { t: fc, g: 0.3, p: em(BP, 0.4, 3.4, 8.2), a: em(BP, 0.0, 2.6, -0.4), f: 40, push: 0.025 }], u); },
+        set: 'palco', luz: { ang: 0.4, comp: 0.6 }, abert: 4, tinta: 0xfff0e0, grade: () => ({ ...GRADE.quente, vin: 0.7 }),
+        cam: (u) => calmo([{ t: 0, p: em(BP, 0.8, 2.7, 9.8), a: em(BP, 0.6, 2.2, -0.3), f: 44 }], u),
         anima: (u, tt, s) => {
           const fp = s.m.pedaco ?? 2.6, fc = w(s, 'comissao', 0, 4.46); soPalco([cel, lan, pedaco, rotComissao]);
           cel.position.set(-0.45, 2.7, -1.2); cel.rotation.set(0, 0.25 + Math.sin(tt) * 0.04, 0);
@@ -458,16 +427,12 @@ export function instalaHistoria2(K, historia) {
           zeP.pose({ t: tt, expr: pegou ? 'desespero' : u > w(s, 'aplicativo', 0, 1.56) ? 'neutro' : 'feliz', olhar: pegou ? [-0.9, 0.2] : [-0.6, -0.4],
             bE: pegou ? [lerp(20, 110, eo(prog(u, fp + 0.15, 0.25))), 0.1] : [16, 0.2], bD: pegou ? [150, 0.7] : [16, 0.2], suor: pegou ? 3 : 0, incl: pegou ? -6 : 0 });
         },
-        borrao: (u, s) => (Math.abs(u - (s.m.pedaco ?? 2.6) - 0.3) < 0.3 ? 3 : 1),
+        borrao: () => 1,
         sons: (s) => [[s.a + w(s, 'aplicativo', 0, 1.56) - 0.2, 'whoosh'], [s.a + w(s, 'aplicativo', 0, 1.56) + 0.1, 'ding'], [s.a + (s.m.pedaco ?? 2.6), 'slap'], [s.a + w(s, 'comissao', 0, 4.46) - 0.1, 'pop']],
       },
       furo_lanche: {
-        set: 'palco', luz: { ang: 0.4, comp: 0.6 }, abert: 9, tinta: 0xfff0e0, grade: (u, s) => (u > (s.m.menos ?? 2.44) ? { ...GRADE.quente, sat: 0.9, tint: [0.98, 0.98, 1.04] } : GRADE.quente),
-        cam: (u, s) => { const fv = w(s, 'vendia', 0, 1.14), fm = s.m.menos ?? 2.44;
-          return trilho([
-            { t: 0, p: em(BP, 0.2, 3.1, 6.6), a: em(BP, -0.4, 1.7, -0.4), f: 40, push: 0.03 },
-            { t: fv, g: 0.3, p: em(BP, -1.1, 2.6, 4.3), a: em(BP, -1.3, 2.05, -0.4), f: 36, push: 0.04 },
-            { t: fm, g: 0.26, p: em(BP, -0.2, 2.7, 3.2), a: em(BP, -1.3, 1.35, -1.3), f: 38, push: 0.04 }], u); },
+        set: 'palco', luz: { ang: 0.4, comp: 0.6 }, abert: 4, tinta: 0xfff0e0, grade: (u, s) => (u > (s.m.menos ?? 2.44) ? { ...GRADE.quente, sat: 0.9, tint: [0.98, 0.98, 1.04] } : GRADE.quente),
+        cam: (u) => calmo([{ t: 0, p: em(BP, -0.1, 2.6, 9.2), a: em(BP, -0.4, 1.5, 0), f: 42, push: 0.015 }], u),
         anima: (u, tt, s) => {
           const fm = s.m.menos ?? 2.44; soPalco([podio]); podio.position.set(0, 0, 0);
           pods.forEach((p, i) => { p.l.rotation.y = tt * 0.5 + i; const resta = i === 0 ? Math.round(lerp(14, 3, eo(prog(u, fm, 0.8)))) : [14, 11][i - 1] ?? 10; p.ms.forEach((mm, k) => (mm.visible = k < resta)); });
@@ -480,17 +445,14 @@ export function instalaHistoria2(K, historia) {
         sons: (s) => [[s.a + 0.02, 'whoosh'], [s.a + w(s, 'vendia', 0, 1.14) - 0.2, 'whoosh'], [s.a + (s.m.menos ?? 2.44), 'flip'], [s.a + (s.m.menos ?? 2.44) + 0.15, 'cash']],
       },
       furo_entrega: {
-        set: 'mapa', luz: { ang: 1.0, comp: 0.7 }, abert: 7, tinta: 0xfff2e2, grade: () => ({ ...GRADE.quente, tint: [1.08, 1.0, 0.92] }),
-        cam: (u, s) => { const fb = w(s, 'bolso', 0, 4.16), fl = s.m.longe ?? 2.88;
-          const segue = (uu) => { const k = clamp(uu / s.dur), p = mapa.curva.getPoint(0.05 + k * 0.9), tg = mapa.curva.getTangent(0.05 + k * 0.9);
-            const alto = 6.5 + Math.max(0, uu - fl) * 2.2; return { p: V(BM.x + p.x - tg.x * 7 + 2, alto, p.z - tg.z * 7 + 2), a: V(BM.x + p.x + tg.x * 2, 0.6, p.z + tg.z * 2), f: 44, r: 0 }; };
-          return trilho([{ t: 0, fn: segue }, { t: fb, g: 0.32, p: em(BM, 2.6, 2.1, 11.6), a: em(BM, 1.6, 1.6, 7.4), f: 36, push: 0.05 }], u); },
+        set: 'mapa', luz: { ang: 1.0, comp: 0.7 }, abert: 3, tinta: 0xfff2e2, grade: () => ({ ...GRADE.quente, tint: [1.08, 1.0, 0.92] }),
+        cam: (u) => calmo([{ t: 0, p: em(BM, 3.2, 4.4, 17.5), a: em(BM, 0.6, 0.4, -14), f: 44 }], u),
         anima: (u, tt, s) => {
           const fb = w(s, 'bolso', 0, 4.16), k = clamp(u / s.dur);
           const p = mapa.curva.getPoint(0.05 + k * 0.9), tg = mapa.curva.getTangent(0.05 + k * 0.9);
           motoM.position.set(p.x, 0.05, p.z); motoM.rotation.y = Math.atan2(-tg.z, tg.x); motoM.userData.rodas.forEach((r) => (r.rotation.z = -tt * 16));
           mbM.g.position.set(p.x, 0.4, p.z); mbM.pose({ t: tt, expr: 'determinado', sentado: true, bE: [78, 0.15], bD: [78, -0.15] });
-          mapa.etiquetas.forEach((e) => { const ch = ((e.userData.u - 0.17) / 0.9) * s.dur; const kk = pulo(prog(u, ch, 0.3)); e.scale.set(3.2 * kk, (3.2 * kk * 160) / 512, 1); });
+          mapa.etiquetas.forEach((e) => { const ch = ((e.userData.u - 0.17) / 0.9) * s.dur; const kk = pulo(prog(u, ch, 0.3)); e.scale.set(4.6 * kk, (4.6 * kk * 160) / 512, 1); });
           zeM.g.position.set(1.6, 0, 7.4);
           zeM.pose({ t: tt, expr: u > fb ? 'desespero' : 'pensativo', olhar: u > fb ? [0, -0.6] : [-0.5, 0.3], bE: u > fb ? [40, 0.6] : [16, 0.2], bD: u > fb ? [40, -0.6] : [16, 0.2], suor: u > fb ? 3 : 0 });
         },
@@ -503,13 +465,8 @@ export function instalaHistoria2(K, historia) {
         sons: (s) => [[s.a + 0.02, 'whoosh'], ...mapa.etiquetas.map((e) => [s.a + ((e.userData.u - 0.17) / 0.9) * s.dur, 'pop']), [s.a + w(s, 'bolso', 0, 4.16) - 0.25, 'whoosh'], [s.a + w(s, 'bolso', 0, 4.16), 'cash']],
       },
       balde: {
-        set: 'palco', luz: { ang: 0.4, comp: 0.6 }, abert: 9, tinta: 0xfff0e0, grade: () => ({ ...GRADE.quente, vin: 0.65 }),
-        cam: (u, s) => { const ff = w(s, 'furado', 0, 0.86), fe = w(s, 'enche', 0, 2.42), fv = s.m.vaza ?? 2.92;
-          return trilho([
-            { t: 0, p: em(BP, 2.8, 3.1, 7.6), a: em(BP, -0.5, 1.4, 0), f: 38, push: 0.03 },
-            { t: ff, g: 0.3, p: em(BP, 1.3, 1.5, 4.8), a: em(BP, 0.1, 0.8, 0.4), f: 38, push: 0.05 },
-            { t: fe, g: 0.3, p: em(BP, -0.2, 3.3, 4.6), a: em(BP, -1.2, 2.3, 0.2), f: 36, push: 0.04 },
-            { t: fv + 0.1, g: 0.26, p: em(BP, 1.9, 2.0, 6.4), a: em(BP, -0.4, 1.2, 0), f: 40, push: 0.03 }], u); },
+        set: 'palco', luz: { ang: 0.4, comp: 0.6 }, abert: 4, tinta: 0xfff0e0, grade: () => ({ ...GRADE.quente, vin: 0.65 }),
+        cam: (u) => calmo([{ t: 0, p: em(BP, -0.1, 2.5, 8.6), a: em(BP, -0.8, 1.2, 0), f: 42, push: 0.015 }], u),
         anima: (u, tt, s) => {
           const fv = s.m.vaza ?? 2.92; soPalco([balde, ...moedasP]);
           balde.position.set(0, 0, 0); balde.userData.furos.forEach((f) => (f.userData.fita.visible = false)); nivel(0.35);
@@ -529,14 +486,10 @@ export function instalaHistoria2(K, historia) {
         sons: (s) => [[s.a + 0.02, 'whoosh'], [s.a + 0.35, 'cash'], [s.a + w(s, 'furado', 0, 0.86) - 0.2, 'whoosh'], [s.a + w(s, 'enche', 0, 2.42) - 0.2, 'whoosh'], [s.a + (s.m.vaza ?? 2.92), 'cash']],
       },
       toninho: {
-        set: 'bal', luz: { ang: 0.7, comp: 0.5 }, abert: 8, tinta: 0xfff6ea, grade: () => ({ ...GRADE.neutro, sat: 1.1, tint: [1.02, 1.02, 0.97] }),
-        cam: (u, s) => { const fpe = w(s, 'pedido', 0, 1.8), fs = w(s, 'sem', 0, 3.44), fc = s.m.custo ?? 4.52, fx = s.m.taxa ?? 5.9;
-          return trilho([
-            { t: 0, p: em(BB, -1.6, 2.9, 5.6), a: em(BB, -0.5, 2.3, -0.4), f: 38, push: 0.04 },
-            { t: fpe, g: 0.3, p: em(BB, 2.25, 2.6, 2.9), a: em(BB, 2.6, 1.45, 1.2), f: 34, push: 0.05 },
-            { t: fs, g: 0.3, p: em(BB, -0.45, 2.75, 3.2), a: em(BB, -0.6, 2.55, -0.6), f: 34, push: 0.05 },
-            { t: fc, g: 0.32, ...tela(0, 6.2), f: 40, push: 0.03 },
-            { t: fx, g: 0.28, ...tela(0.42, 3.7), f: 40, push: 0.03 }], u); },
+        set: 'bal', luz: { ang: 0.7, comp: 0.5 }, abert: 4, tinta: 0xfff6ea, grade: () => ({ ...GRADE.neutro, sat: 1.1, tint: [1.02, 1.02, 0.97] }),
+        cam: (u, s) => { const fc = s.m.custo ?? 4.52;
+          return calmo([{ t: 0, p: em(BB, 0.2, 2.7, 7.6), a: em(BB, -0.1, 2.0, -0.3), f: 42, push: 0.01 },
+            { t: fc + 0.4, g: 1.1, ...tela(0, 5.6), f: 40, push: 0.01 }], u); },
         anima: (u, tt, s) => {
           const fl = s.m.link ?? 2.34, fc = s.m.custo ?? 4.52, fx = s.m.taxa ?? 5.9, fs = w(s, 'sem', 0, 3.44);
           toB.g.position.set(-0.6, 0.4, -0.6);
@@ -550,13 +503,9 @@ export function instalaHistoria2(K, historia) {
           [s.a + w(s, 'sem', 0, 3.44) - 0.2, 'whoosh'], [s.a + (s.m.custo ?? 4.52) - 0.2, 'whoosh'], [s.a + (s.m.custo ?? 4.52), 'tick'], [s.a + (s.m.taxa ?? 5.9), 'tick']],
       },
       tapar: {
-        set: 'palco', luz: { ang: 0.4, comp: 0.6 }, abert: 9, tinta: 0xfff2e4,
+        set: 'palco', luz: { ang: 0.4, comp: 0.6 }, abert: 4, tinta: 0xfff2e4,
         grade: (u, s) => (u > (s.m.tapar ?? 2.08) + 0.9 ? { ...GRADE.quente, sat: 1.2, expo: 1.1 } : GRADE.quente),
-        cam: (u, s) => { const ft = s.m.tapar ?? 2.08;
-          return trilho([
-            { t: 0, p: em(BP, 1.2, 2.9, 7.6), a: em(BP, -0.6, 1.5, 0), f: 38, push: 0.03 },
-            { t: ft, g: 0.28, p: em(BP, 1.0, 1.5, 4.5), a: em(BP, 0.0, 0.85, 0.4), f: 38, push: 0.04 },
-            { t: ft + 1.0, g: 0.32, p: em(BP, 0.6, 3.7, 7.2), a: em(BP, -0.4, 1.5, 0), f: 40, push: 0.03 }], u); },
+        cam: (u) => calmo([{ t: 0, p: em(BP, 0.3, 2.6, 8.2), a: em(BP, -0.5, 1.3, 0), f: 42, push: 0.015 }], u),
         anima: (u, tt, s) => {
           const ft = s.m.tapar ?? 2.08; soPalco([balde, ...moedasP]); balde.position.set(0, 0, 0);
           balde.userData.furos.forEach((f, i) => { const k = prog(u, ft + i * 0.3, 0.12); f.userData.fita.visible = k > 0; f.userData.fita.scale.setScalar(Math.max(0.001, pulo(k))); });
@@ -572,11 +521,10 @@ export function instalaHistoria2(K, historia) {
         sons: (s) => { const f = s.m.tapar ?? 2.08; return [[s.a + 0.02, 'whoosh'], [s.a + f - 0.2, 'whoosh'], ...[0, 0.3, 0.6].map((x) => [s.a + f + x, 'slap']), [s.a + f + 1.0, 'success'], [s.a + f + 1.1, 'cash']]; },
       },
       final: {
-        set: 'bal', luz: { ang: 0.7, comp: 0.5 }, abert: 8, tinta: 0xfff6ea, grade: () => ({ ...GRADE.neutro, sat: 1.1 }),
+        set: 'bal', luz: { ang: 0.7, comp: 0.5 }, abert: 4, tinta: 0xfff6ea, grade: () => ({ ...GRADE.neutro, sat: 1.1 }),
         cam: (u, s) => { const fu = s.m.usava ?? 0.74;
-          return trilho([
-            { t: 0, p: em(BB, -0.2, 2.8, 3.6), a: em(BB, -0.55, 2.6, -0.6), f: 34, push: 0.05 },
-            { t: fu + 0.15, g: 0.3, ...tela(0, 4.3), f: 40, push: 0.05 }], u); },
+          return calmo([{ t: 0, p: em(BB, 0.4, 2.6, 5.6), a: em(BB, 0.2, 2.2, -0.4), f: 42 },
+            { t: fu + 0.9, g: 0.9, ...tela(0, 4.3), f: 40 }], u); },
         anima: (u, tt, s) => {
           const fu = s.m.usava ?? 0.74;
           toB.g.position.set(-0.6, 0.4, -0.6);
@@ -597,7 +545,8 @@ export function instalaHistoria2(K, historia) {
       anima: () => {}, borrao: () => 1, sons: () => [],
     };
 
-    for (const s of T) for (const [t, tipo] of TOM[s.cena].sons?.(s) ?? []) cue(t, tipo);
+    // v3: a câmera não dá mais golpes, então só ficam os sons das ações (e o whoosh das motos saindo na rua)
+    for (const s of T) for (const [t, tipo] of TOM[s.cena].sons?.(s) ?? []) if (tipo !== 'whoosh' || s.cena === 'rua') cue(t, tipo);
 
     // ------------------------------------------------ desenho de um quadro
     function prepara(s, u, tt) {

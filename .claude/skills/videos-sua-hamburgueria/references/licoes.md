@@ -35,6 +35,16 @@
     borrão; cortes secos → dissolves de 7 quadros; legenda amarela grossa → branca fina.
   - Brilho estourando papel e metal (o furo some no branco): baixe a cor do material ou o reflexo, não o limiar.
   - Plano de paisagem (tablet) em vídeo vertical: câmera de frente para a tela, a uma distância em que a largura cabe.
+- **História v3 — "as cenas estão muito cortadas os cenários e estão muito dinâmicas":** o usuário prefere ver o
+  cenário inteiro e uma câmera calma, mesmo que a referência corte mais.
+  - **Planos abertos.** Personagem de corpo inteiro, com o cenário em volta. No vertical, a câmera fica a 7–10 m com
+    fov 42–46.
+  - **Movimento suave.** No máximo uma mudança de câmera por tomada, de ~1 s com curva suave (`calmo()` em
+    `historia2.js`).
+  - **Sem golpes rápidos, tremida, inclinação ou mergulho no objeto.**
+  - **Imagem mais limpa.** Desfoque de fundo baixo (`abert` 3–5) e dissolve de 10 quadros.
+  - **Sons só das ações.** Sem whoosh de câmera.
+  - **Sem objeto passando colado na câmera.** Nada deve tapar o personagem (a moto da abertura, por exemplo).
 
 ## Processo
 - Confira os quadros (`render.cjs quadros`) **antes** de renderizar tudo: cada render leva 6–10 min por vídeo.
