@@ -479,7 +479,7 @@ export function instalaHistoria(K) {
   const tremor = (t, amp) => { cam.position.x += Math.sin(t * 37) * amp; cam.position.y += Math.sin(t * 29 + 1) * amp; };
 
   // ---------------------------------------------------------------- a cena
-  return async function historia(c, t0, L) {
+  const historia = async function historia(c, t0, L) {
     await document.fonts.load('800 80px Poppins');
     const raiz = new THREE.Group();
     const rua = montaRua(); raiz.add(rua.g);
@@ -698,4 +698,9 @@ export function instalaHistoria(K) {
     ESC3D.push({ t0, t1, raiz, update, cam, fundo: 0x0b1030 });
     return t1 - t0;
   };
+  // peças reaproveitadas pela versão com personagens 2D (historia2.js)
+  historia.kit = { clamp, lerp, io, eo, prog, pulo, rnd, V, mat, luzMat, M, RB, textoTex, rotulo3d, sombra, boneco, moeda, nota, lanche, fatia, moto, balde,
+    celularApp, tablet, calculadora, visorVermelho, visorNeutro, ceu, listras, loja, poste, CORES, PELES, montaRua, montaEscritorio, montaPalco, montaMapa,
+    montaCozinha, montaBalcao };
+  return historia;
 }

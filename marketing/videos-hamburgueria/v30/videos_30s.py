@@ -628,6 +628,11 @@ V = {
     },
 }
 
+# H1 v2: a mesma história e a mesma narração, refeita no estilo dos story clips analisados quadro a quadro
+# (personagens 2D recortados no cenário 3D, câmera que segura e golpeia, dissolves, desfoque e grão — motor/historia2.js)
+V['H1b'] = {**V['H1'], 'design': 'historia2', 'leg_palavras': 2, 'leg_letras': 12, 'tempos_de': 'H1',
+            'cenas': [{**V['H1']['cenas'][0], 'tipo': 'historia2', 'leg_y': 1312}, {**V['H1']['cenas'][1], 'corte': False}]}
+
 TAG = re.compile(r'\[[^\]]+\]\s*')
 for _v in V.values():
     if 'dialogo' in _v:
@@ -733,7 +738,14 @@ def legendas(pals, cortes, sem, y_cena, max_pal=3, max_let=17):
 
 def montar(vid, audio):
     v = V[vid]
-    pals, difs, fim_fala, dur_audio = tempos_palavras(audio, v['fala'])
+    if v.get('tempos_de') and (AQUI / 'tempos' / f"{v['tempos_de']}.json").exists():   # mesma narração: reaproveita o alinhamento
+        import wave
+        tp = json.loads((AQUI / 'tempos' / f"{v['tempos_de']}.json").read_text(encoding='utf-8'))
+        pals, difs, fim_fala = tp['palavras'], tp['divergencias'], tp['fim_fala']
+        with wave.open(str(audio)) as wv:
+            dur_audio = wv.getnframes() / wv.getframerate()
+    else:
+        pals, difs, fim_fala, dur_audio = tempos_palavras(audio, v['fala'])
     A = Ancoras(pals)
     cenas = v['cenas']
     ini = []
@@ -769,7 +781,7 @@ def montar(vid, audio):
             s['telas'] = telas
         elif c['tipo'] == 'carrossel':
             s['passo'] = round((D - 0.8) / len(c['telas']), 3)
-        elif c['tipo'] == 'historia':        # história 3D: cada tomada começa quando a fala chega na sua âncora
+        elif c['tipo'] in ('historia', 'historia2'):   # história 3D: cada tomada começa quando a fala chega na sua âncora
             tom = [dict(x) for x in c['tomadas']]
             ini_t = [t0] + [max(t0 + 0.8, A.t(x['ancora']) - 0.1) for x in tom[1:]]
             for j, x in enumerate(tom):
@@ -778,6 +790,8 @@ def montar(vid, audio):
                 x['m'] = {k: round(max(0.0, A.t(w) - ini_t[j]), 3) for k, w in x.pop('marcas', {}).items()}
             s['tomadas'] = tom
             s['dur'] = D
+            if c['tipo'] == 'historia2':     # palavras no tempo da cena (a câmera golpeia nas palavras)
+                s['palavras'] = [[p['p'], round(p['ini'] - t0, 3)] for p in pals if t0 - 0.5 <= p['ini'] <= t1 + 0.5]
         elif c['tipo'] == 'appicone':        # tela inicial até a fala chegar no cardápio, depois o cardápio
             s['durHome'] = round(max(1.0, A.t(c['ancora_menu']) - 0.1 - (t0 + 0.6)), 3)
             s['durMenu'] = round(max(0.8, (t1 - 0.35) - (t0 + 0.6) - s['durHome']), 3)

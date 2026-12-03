@@ -28,6 +28,14 @@
   - Objeto entre a câmera e o personagem (moto passando): posicione tudo o que se move em cada tomada, porque o render pode
     pular quadros e a posição anterior fica.
 
+- **História v2 (H1b) — o que o usuário reprovou na v1 e como foi corrigido:**
+  - "Não está no mesmo estilo de animação nem edição / os personagens são 2D": analisar 1 quadro por segundo não mostra
+    o estilo. Analise todos os quadros nas transições e meça o movimento de câmera (v30/HISTORIA-ANALISE.md).
+  - Bonecos 3D → personagens 2D recortados com contorno; câmera parada → pausas curtas com avanço e golpes rápidos com
+    borrão; cortes secos → dissolves de 7 quadros; legenda amarela grossa → branca fina.
+  - Brilho estourando papel e metal (o furo some no branco): baixe a cor do material ou o reflexo, não o limiar.
+  - Plano de paisagem (tablet) em vídeo vertical: câmera de frente para a tela, a uma distância em que a largura cabe.
+
 ## Processo
 - Confira os quadros (`render.cjs quadros`) **antes** de renderizar tudo: cada render leva 6–10 min por vídeo.
 - Rode o render em segundo plano e acompanhe o log; mixe e entregue cada vídeo assim que ele terminar.

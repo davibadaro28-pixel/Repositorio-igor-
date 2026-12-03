@@ -482,7 +482,7 @@ def processa(vid, pasta, final, narracao=None):
     D = cues['duracao']
     cta = [c for c in cues['cenas'] if c['tipo'] == 'cta']
     t_cta = cta[-1]['t0'] if cta else D - 3
-    seed = int(vid[1:]) * 7919
+    seed = int(''.join(ch for ch in vid[1:] if ch.isdigit()) or 0) * 7919
     musica = trilha(rot['musica'], D, seed, t_cta)
     rng = np.random.default_rng(seed + 1)
     fx = np.zeros(len(musica))

@@ -53,35 +53,108 @@ Os quadros foram tirados a cada 1 s (folhas de contato) e a cada 0,1 s nos trech
 | 41–42 s | "nenhum rei ousaria ser o primeiro" | o rei suando, com o ninho na cabeça | volta da piada do ninho |
 | 43–45 s | "e foi assim que ele acabou com a guerra" | o placar vira "DIAS DE PAZ 001" | **o fim responde o começo** |
 
-## O que faz esse estilo funcionar
+## Análise quadro a quadro (segunda passada)
 
-1. **O paradoxo vem no primeiro segundo.** "O mais rápido nunca saca primeiro", "uma lança que fura tudo e um escudo que
-   nada fura". Não há título nem apresentação: a primeira frase já é a dúvida.
-2. **A estrutura é sempre a mesma:**
-   1. paradoxo;
-   2. "Imagine…" (põe o espectador dentro da cena);
-   3. a cena de ação;
-   4. "Como isso é possível?" (entre 35% e 60% do vídeo);
-   5. a pista;
-   6. uma analogia do dia a dia;
-   7. a explicação;
-   8. o fim que volta ao começo.
-3. **A narração não para.** São 230 palavras por minuto, do segundo zero ao último, quase sem respiro: a maior pausa tem
-   menos de meio segundo. O ritmo é de quem conta um caso, não de locutor.
-4. **A câmera quase nunca corta.** Em 56 s houve um único corte seco. As trocas de cena acontecem por:
-   - seguir um objeto (a bala, o mensageiro);
-   - passar por um vidro;
-   - dar zoom no olho até a íris virar uma janela redonda;
-   - subir até uma vista aérea.
-5. **Cada frase tem uma imagem literal.** "Carregando duas cervejas" mostra as cervejas, e "uma semana se passou" mostra o
-   ninho na coroa. O olho confirma o que o ouvido escuta.
-6. **Legenda de 1 a 2 palavras**, branca com contorno escuro, a cerca de 70% da altura da tela, trocando a cada palavra.
-7. **Personagens simples e expressivos:** cabeça redonda, olhos grandes, poucas feições. O rosto sozinho mostra susto,
-   suor e alívio.
-8. **Cenários ricos, luz de cinema:** pôr do sol, vela, noite azul. A cor da luz muda quando a história muda de fase.
-9. **Música baixa e constante**, cerca de 4 dB abaixo da voz, sem silêncio. Os efeitos (tiro, rasgo, carimbo) marcam a
-   ação.
-10. **Sem chamada para ação.** O fim responde o começo e o vídeo recomeça sozinho; quem assiste costuma ver duas vezes.
+A primeira versão desta análise olhou um quadro por segundo e perdeu o principal: o desenho dos personagens e a edição. Esta
+passada usou três coisas:
+
+- **Folhas a 6 quadros por segundo dos dois vídeos inteiros.** São 607 quadros, com o número e o tempo de cada um.
+- **Todos os quadros, um por um, em quatro transições do pistoleiro:**
+  - o tiro que vira a bala (0,6–1,8 s);
+  - a troca de personagem (13,5–14,7 s);
+  - o chicote de câmera na mesa (36,9–38,1 s);
+  - o zoom que entra no olho (43,7–44,9 s).
+- **Medição automática do movimento da câmera em cada um dos 3.035 quadros:** fluxo óptico com um modelo de translação,
+  zoom e giro, sem a faixa da legenda.
+
+### O desenho
+
+| Elemento | Como é | Detalhe que importa |
+| --- | --- | --- |
+| Personagens | **2D, desenhados com contorno preto grosso** (cerca de 5 px num vídeo de 576 de largura) e cor chapada | não são bonecos 3D: são "recortes" planos colocados dentro de um cenário 3D, sempre virados para a câmera |
+| Cabeça | círculo grande, cor clara, com uma sombra suave de um lado e uma textura leve de papel | a cabeça é mais larga que o corpo |
+| Rosto | olhos de ponto ou de anel, sobrancelha grossa, boca pequena, bigode | a expressão **troca de desenho** (não se deforma): olhos arregalados, meio fechados, X, brilhando |
+| Corpo | feijão (cápsula) com a roupa desenhada por cima | braços de "macarrão" (curvas grossas) e pernas finas e compridas |
+| Efeitos | gotas de suor, aura de fogo amarela, estrelas de brilho, linhas de velocidade, poeira, pedrinhas flutuando | desenhados à mão, no mesmo traço dos personagens |
+| Sombra | os personagens fazem sombra no chão; no pôr do sol a sombra é comprida | é o que "cola" o recorte 2D no cenário |
+| Cenário | 3D com textura pintada (tábuas, placas, tijolo), luz de cinema, **fundo desfocado** (profundidade de campo) | brilho nas luzes, vinheta, grão de filme |
+| Luz e cor | dia quente, pôr do sol laranja, noite azul, vela | a cor muda quando a história muda de fase (no ferreiro, a semana passa em 2 s: dia → pôr do sol → noite → dia) |
+
+### A câmera (medida em cada quadro)
+
+| Medida | Pistoleiro | Ferreiro |
+| --- | --- | --- |
+| Trechos com a câmera quase parada | 33, mediana de 0,67 s | 16, mediana de 1,60 s |
+| Movimentos rápidos ("golpes") | 38, mediana de 0,45 s | 11, mediana de 1,07 s |
+| Tempo com movimento forte | 38% | 24% |
+| Pico de giro lateral | 48 px por quadro (chicote) | 28 px por quadro |
+| Pico de zoom | 15% por quadro (entrando no olho) | 11% por quadro |
+
+O padrão é **parar e golpear**:
+
+1. A câmera fica quase parada de 0,5 a 2 s, sempre com um leve avanço (cerca de 0,05% de zoom por quadro), nunca
+   congelada.
+2. Então dá um golpe rápido de 0,3 a 0,5 s: avança, recua, sobe, gira em volta do personagem ou chicoteia para o lado.
+3. Nos golpes rápidos aparece desfoque de movimento de verdade, com rastro.
+
+### Cortes e transições (contados quadro a quadro)
+
+- **Quase não há corte seco.** O pistoleiro tem um só (aos 54,3 s, atravessando uma janela).
+- **A troca de cena é um "dissolve" curto de 6 a 8 quadros** (0,2 a 0,27 s), feito durante um movimento de câmera: a
+  cena nova já entra se mexendo. Exemplos:
+  - 13,6 s: o Eddie se dissolve no pistoleiro de vermelho, que já está sacando;
+  - 21,0 s: o rosto no chão se dissolve no Eddie andando.
+- **Seguir o objeto:**
+  1. 0,67 s: o tiro, com um clarão laranja no quadro inteiro e fumaça.
+  2. 3 quadros de dissolve para um close do cano.
+  3. A bala sai com fogo e a câmera a acompanha em chicote com rastro (1,1 a 1,25 s).
+  4. A bala fica flutuando em câmera lenta enquanto a câmera avança pela rua até o coldre do Eddie.
+- **Entrar no olho:**
+  1. De 43,7 a 44,5 s, a câmera acelera para dentro do olho do personagem até a pupila preta encher a tela.
+  2. 3 quadros de dissolve trocam o círculo preto pela moldura redonda de uma janela.
+  3. A câmera recua e mostra o lugar novo.
+- **Chicote:** 8 quadros de giro rápido com desfoque, de um personagem para o outro na mesa, acompanhando o celular que
+  escorrega.
+- **Passar o tempo:** a luz muda (dia → pôr do sol → noite) e um passarinho faz ninho na coroa do rei.
+
+### A animação dos personagens
+
+- **Pose segurada e troca de expressão.** O personagem fica parado e a expressão muda a cada 0,3–1 s, sempre no ritmo da
+  frase.
+- **Ação com exagero:**
+  - **o saque:** aura de fogo, olhos brilhando, pedrinhas subindo do chão;
+  - **a queda:** o chapéu voa, o corpo gira e bate no chão com poeira;
+  - **a fila de pistoleiros:** cai um atrás do outro, como dominó.
+- **Câmera girando em volta de um personagem parado** (14,0–14,3 s). O fundo se mexe muito (paralaxe) e o recorte
+  continua de frente.
+- **Andar:** as pernas são dois traços que alternam e o corpo sobe e desce.
+- **Piada visual em quase toda frase.** O cara que carrega duas cervejas passa o Eddie, e a placa "ANOS DE GUERRA 099 →
+  100" vira "DIAS DE PAZ 001".
+
+### Legenda e som
+
+- **Legenda:**
+  - uma ou duas palavras por vez, trocando a cada palavra falada;
+  - branca com contorno escuro fino e uma sombra leve, **sem cor de destaque**;
+  - letra arredondada e grossa, com as maiúsculas a cerca de 2,8% da altura da tela (54 px num vídeo de 1920);
+  - o centro fica a 70% da altura.
+- **Narração:**
+  - 231–235 palavras por minuto, do quadro 0 ao último;
+  - a maior pausa tem 0,44 s e a pausa média entre palavras, 0,02–0,04 s.
+- **Música:** baixa e contínua, e os efeitos sonoros marcam as ações (tiro, chicote, queda).
+
+### O que a primeira versão do H1 errou
+
+| Na referência | No H1 v1 | Na v2 |
+| --- | --- | --- |
+| personagens 2D com contorno | bonecos 3D lisos | recortes 2D desenhados no canvas, com contorno, troca de expressão e efeitos |
+| sombra do recorte no chão | sombra redonda | sombra projetada do desenho |
+| fundo desfocado, brilho, grão | tudo nítido, sem tratamento de cor | profundidade de campo, brilho, vinheta e grão |
+| câmera que para e golpeia | câmera sempre deslizando | pausas com leve avanço e golpes de 0,3–0,5 s com desfoque de movimento |
+| dissolve de 6–8 quadros | corte com desfoque | dissolve de 7 quadros entre as tomadas, com a câmera já em movimento |
+| entrar no olho, seguir o objeto | abertura em círculo | entrar no furo do papel e chicote seguindo a moto e o pedaço do lanche |
+| legenda branca, 1–2 palavras, a 70% | branca com destaque amarelo, a 68% | branca sem destaque, a 70% |
+| piada visual a cada frase | ilustração literal | aura de fogo na chapa, moedas saindo do bolso, o Zé tentando tapar os furos com o dedo |
 
 ## Como isso virou o H1 ("O Zé vendia o dobro")
 

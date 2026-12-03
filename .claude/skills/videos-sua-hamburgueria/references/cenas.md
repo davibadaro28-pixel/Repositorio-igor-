@@ -59,7 +59,8 @@ rolar=[de, até], som='ding')`: coordenadas em fração da imagem (0 a 1). `toqu
 | `carrossel` | várias imagens passando | `telas: [{img, legenda}]`, `rot` (rótulo) |
 | `burger` | hambúrguer 3D com o custo de cada camada | `camadas`, `total`, `explode`, `texto`, `rotulo` |
 | `appicone` | tela inicial com o ícone da loja → abre o cardápio | `ancora_menu`, `legenda1`, `legenda2`, `rotulo` (use "Ilustração · o cardápio que abre é a tela real") |
-| `historia` | história animada em 3D com bonecos (estilo "Ricks Clips") | `tomadas: [{'nome', 'ancora', 'marcas': {chave: palavra}}]`; o vídeo inteiro numa cena só |
+| `historia` | história animada em 3D com bonecos 3D (primeira versão, superada pela `historia2`) | `tomadas: [{'nome', 'ancora', 'marcas': {chave: palavra}}]`; o vídeo inteiro numa cena só |
+| `historia2` | história no estilo dos story clips: personagens 2D recortados dentro dos cenários 3D | as mesmas `tomadas`; o `montar` também passa as `palavras` da cena (a câmera golpeia nas palavras) |
 
 ### A cena `historia` (motor/historia.js)
 - Cada tomada começa na palavra `ancora` e dura até a próxima; `marcas` viram segundos desde o início da tomada (`m.chave`)
@@ -71,6 +72,31 @@ rolar=[de, até], som='ding')`: coordenadas em fração da imagem (0 a 1). `toqu
 - Use com `'design': 'historia'` (legenda de 1–2 palavras com contorno: `'leg_palavras': 2, 'leg_letras': 13`) e
   `'leg_y': 1300`. Termine com uma cena `marca` com rodapé "História ilustrativa · personagens fictícios".
 - Confira as câmeras com `render.cjs quadros` em 10–15 pontos: plano perto demais corta o objeto que a fala cita.
+
+### A cena `historia2` (motor/historia2.js + motor/personagem2d.js) — use esta para histórias
+Feita depois da análise quadro a quadro das referências (v30/HISTORIA-ANALISE.md). O que a faz parecer com elas:
+- **Personagens 2D** (`personagem2d.js`): desenhados a cada quadro num canvas (contorno grosso `#1d1611`, cor chapada
+  com sombra suave e grão de papel), num plano em pé no cenário, sempre virado para a câmera, com a sombra do próprio
+  desenho no chão. A expressão troca o desenho (`EXPR`: neutro, feliz, orgulhoso, chocado, desespero, pensativo,
+  determinado, poder, cansado, triste, piscando, calmo, bobo, nervoso, zonzo). A pose é um objeto:
+  `p.pose({t, expr, bE: [ângulo, dobra], bD, seguraD: 'lanche'|'espatula'|'jarra'|'fita'|'nota'|'calculadora', joinha,
+  pulo, passo, sentado, bonePulo, suor, aura, interroga, olhar: [x, y], incl, cabInc})`. Boné com letra (`letraBone`),
+  nunca com o logo da Sua Hamburgueria em quem não usa o sistema.
+- **Câmera que segura e golpeia** (`trilho`): chaves `{t, p, a, f, r, g, push, dv}`; entre chaves a câmera avança
+  devagar (`push`), e chega na próxima com um golpe de `g` segundos (0,2–0,45 s) que termina na palavra. Use
+  `w(s, 'palavra')` para o tempo da palavra na tomada. Giro de 180° funciona (a direção é interpolada em ângulo).
+  `fn: (u) => pose` segue um objeto (moto). `treme(P, tt, amp)` para impacto.
+- **Pós-processamento próprio** (o motor chama `render` da cena): 3D a 720x1280 → borrão de movimento por subquadros
+  quando a câmera anda rápido (ou `borrao(u)` para objetos rápidos) → desfoque pela profundidade (foco no alvo da câmera,
+  `abert` por tomada) → dissolve de 7 quadros entre tomadas → brilho (UnrealBloom, limiar 1,0) → gradação por tomada
+  (`grade`: exposição, saturação, tinta, vinheta, grão) e `tinta` dos personagens (noite azulada, alarme vermelho).
+- Objetos dentro de um cenário usam coordenadas **locais** do grupo do cenário; a câmera usa coordenadas do mundo
+  (`em(BASE, x, y, z)`). Um personagem com posição do mundo dentro de um grupo deslocado some (vai parar em outro cenário).
+- `depois(u, tt, s)` roda depois que os planos viraram para a câmera: use `maoMundo(p, lado, ângulo)` e
+  `bolsoMundo(p)` para tirar moedas da mão ou do bolso do desenho.
+- Design `historia2`: legenda branca de 1–2 palavras (78 px, contorno fino, sem cor de destaque) em `leg_y` 1312.
+- Render: ~1,5 s por quadro por processo; `node render.cjs faixa <saída> H1b 0 54.97 3` divide em 3 partes paralelas
+  e emenda. `node render.cjs cues <saída> H1b` grava só as marcas de som (para mixar um trecho).
 
 ## Extras por cima das cenas
 - `badge` (número no canto): `{'tipo': 'badge', 'texto': '1', 'cena': índice}`. Em anúncio, evite: o topo fica sob o "Patrocinado".

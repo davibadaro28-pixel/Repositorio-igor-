@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { instalaHistoria } from './historia.js';
+import { instalaHistoria2 } from './historia2.js';
 
 const gsap = window.gsap;
 const BASE = '/marketing/videos-hamburgueria/';
@@ -887,7 +888,8 @@ async function appicone(c, t0, L) {
 
 const logoTex = await loader.loadAsync('/lojas/sua-hamburgueria/public/img/icon-512.png'); logoTex.colorSpace = THREE.SRGBColorSpace;
 const historia = instalaHistoria({ THREE, RoundedBoxGeometry, ENV, canvasTex, tex, cue, W, H, ESC3D, glCanvas: canvas, BASE, logoTex });
-const CENA3D = { celular, painel, carrossel, burger, appicone, historia };
+const historia2 = instalaHistoria2({ THREE, ENV, cue, ESC3D, logoTex }, historia);
+const CENA3D = { celular, painel, carrossel, burger, appicone, historia, historia2 };
 
 // ---------------------------------------------------------------- montagem
 const cenaInfo = [];
@@ -988,7 +990,11 @@ function renderAt(tt) {
   fagulhas(tt);
   let ativa = null;
   for (const s of ESC3D) { const on = tt >= s.t0 && tt < s.t1; if (on) ativa = s; }
-  if (ativa) {
+  if (ativa?.render) {   // cena com pipeline próprio (historia2: borrão, desfoque, brilho e gradação)
+    canvas.style.filter = 'none'; canvas.style.clipPath = 'none';
+    ativa.render(renderer, tt);
+    canvas.style.visibility = 'visible';
+  } else if (ativa) {
     renderer.setClearColor(0x000000, 0);
     const cena = new THREE.Scene(); cena.environment = ENV; cena.add(ativa.raiz);
     if (ativa.fundo != null) cena.background = new THREE.Color(ativa.fundo);
