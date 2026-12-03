@@ -232,6 +232,19 @@ O que mudou de propósito:
   - narração mais rápida, mais perto das 230 palavras por minuto da referência. Exige gerar a voz de novo;
   - por um instante no golpe para o pódio (~27,8 s), o rótulo "#1 MAIS VENDIDO" entra cortado na borda.
 
+## v3: câmera calma e planos abertos
+
+O usuário reprovou a v2 porque os cenários apareciam cortados e a câmera era agitada demais.
+
+- **O que mudou na v3** (`historia-1-v3-o-ze-vendia-o-dobro-*`):
+  - planos abertos, com o personagem de corpo inteiro e o cenário em volta;
+  - no máximo uma mudança de câmera por tomada, suave, de ~1 s;
+  - nada de golpe, tremida, inclinação ou mergulho no furo;
+  - fundo pouco desfocado e dissolve de 10 quadros;
+  - sons só nas ações.
+- **Conferência:** −14,4 LUFS, pico −2,7 dBFS, `avaliar.py --mix` com nota 94.
+- **Render:** 7,7 min em 3 navegadores. Com menos borrão de movimento, o render ficou mais rápido.
+
 ## Próximas histórias no mesmo formato (ideias)
 
 - **"A hamburgueria cheia que fechou"**: o dono que comprava ingrediente no olho e jogava fora 1 de cada 5 pães. A pista é
