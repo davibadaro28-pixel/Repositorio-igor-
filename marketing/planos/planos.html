@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Planos da Sua Hamburgueria</title>
+<link rel="stylesheet" href="../site/dist/fontes/fontes.css">
+<style>
+  :root {
+    --grafite: #121417; --aco: #1b1e23; --aco-2: #23272d; --nevoa: #f3f3f0; --tinta: #111316;
+    --cinza: #5c616a; --cinza-c: #a1a6ae; --linha: #e1e1dc; --brasa: #f2661c; --brasa-e: #d9530d; --verde: #2f9e6b;
+    --f: 'Schibsted Grotesk', system-ui, sans-serif;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: var(--f); color: var(--tinta); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #777; }
+  .pagina { width: 210mm; height: 297mm; overflow: hidden; position: relative; background: #fff; page-break-after: always; break-after: page; padding: 16mm 15mm 14mm; display: flex; flex-direction: column; }
+  .pagina:last-child { page-break-after: auto; break-after: auto; }
+  h1, h2, h3 { letter-spacing: -.03em; line-height: 1.05; font-weight: 700; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .rotulo { font-size: 10.5pt; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--brasa); }
+  h2 { font-size: 30pt; margin: 3mm 0 3mm; }
+  .intro { font-size: 12pt; line-height: 1.5; color: var(--cinza); max-width: 150mm; }
+  .rodape { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 9pt; color: var(--cinza-c); padding-top: 5mm; }
+  .rodape .m { display: flex; align-items: center; gap: 2.5mm; color: var(--cinza); font-weight: 600; }
+  .rodape img { width: 6mm; height: 6mm; border-radius: 50%; }
+  .escura .rodape, .escura .rodape .m { color: #8b9098; }
+
+  /* ------------------------------------------------ capa */
+  .escura { background: var(--grafite); color: #fff; }
+  .capa { padding: 0; }
+  .capa-topo { padding: 16mm 15mm 0; display: flex; align-items: center; gap: 3.5mm; font-weight: 700; font-size: 14pt; letter-spacing: -.02em; }
+  .capa-topo img { width: 11mm; height: 11mm; border-radius: 50%; }
+  .capa-texto { padding: 18mm 15mm 0; position: relative; z-index: 2; }
+  .capa h1 { font-size: 42pt; max-width: 165mm; }
+  .capa h1 em { font-style: normal; color: var(--brasa); }
+  .capa .sub { margin-top: 7mm; font-size: 14pt; line-height: 1.5; color: #c9cdd3; max-width: 150mm; }
+  .garantias { list-style: none; display: flex; flex-wrap: wrap; gap: 2.5mm; margin-top: 8mm; }
+  .garantias li { font-size: 9.5pt; font-weight: 600; padding: 1.8mm 3.4mm; border: 1px solid rgba(255,255,255,.18); border-radius: 99px; color: #e8eaed; }
+  .garantias li::before { content: ''; display: inline-block; width: 2mm; height: 2mm; border-radius: 50%; background: var(--brasa); margin-right: 2.2mm; vertical-align: .2mm; }
+  .vitrine { position: absolute; left: 15mm; right: -18mm; bottom: 22mm; height: 117mm; }
+  .vitrine::before { content: ''; position: absolute; inset: -30mm -10mm -40mm 10mm; background: radial-gradient(closest-side, rgba(242,102,28,.32), rgba(242,102,28,0)); }
+  .navegador { position: absolute; border-radius: 3mm; overflow: hidden; background: #fff; box-shadow: 0 6mm 18mm rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.12); }
+  .nav-barra { height: 6mm; background: #e9e9e6; display: flex; align-items: center; gap: 1.4mm; padding: 0 2.5mm; }
+  .nav-barra i { width: 1.8mm; height: 1.8mm; border-radius: 50%; background: #c6c6c1; }
+  .nav-barra span { margin-left: 3mm; font-size: 7pt; color: #75797f; }
+  .navegador img { width: 100%; display: block; }
+  .vitrine .navegador { left: 22mm; top: 4mm; width: 168mm; }
+  .celular { position: absolute; border-radius: 6mm; overflow: hidden; border: 2mm solid #0b0c0e; background: #0b0c0e; box-shadow: 0 6mm 16mm rgba(0,0,0,.55); }
+  .celular img { width: 100%; display: block; border-radius: 4mm; }
+  .vitrine .celular { left: 0; top: 8mm; width: 48mm; }
+  .capa .rodape { position: absolute; left: 15mm; right: 15mm; bottom: 10mm; }
+
+  /* ------------------------------------------------ planos do sistema */
+  .cartoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 8mm; }
+  .cartao { border: 1px solid var(--linha); border-radius: 4mm; padding: 6mm 5mm 5mm; display: flex; flex-direction: column; background: #fff; position: relative; }
+  .cartao h3 { font-size: 14pt; line-height: 1.15; min-height: 11mm; }
+  .cartao .desc { font-size: 9.5pt; color: var(--cinza); margin-top: 1.5mm; min-height: 9mm; line-height: 1.35; }
+  .preco { margin: 4mm 0 4mm; font-weight: 700; letter-spacing: -.03em; font-size: 24pt; line-height: 1; white-space: nowrap; }
+  .preco span { font-size: 11pt; vertical-align: 7pt; margin-right: 1mm; letter-spacing: 0; }
+  .preco small { font-size: 10pt; font-weight: 600; color: var(--cinza); letter-spacing: 0; margin-left: .5mm; }
+  .itens { list-style: none; border-top: 1px solid var(--linha); padding-top: 3.5mm; display: grid; gap: 2.2mm; }
+  .itens li { font-size: 9.3pt; line-height: 1.35; padding-left: 5mm; position: relative; }
+  .itens li::before { content: ''; position: absolute; left: 0; top: 1.2mm; width: 2.6mm; height: 1.4mm; border-left: 1.6px solid var(--verde); border-bottom: 1.6px solid var(--verde); transform: rotate(-45deg); }
+  .itens li.mais { font-weight: 650; color: var(--cinza); padding-left: 0; }
+  .itens li.mais::before { display: none; }
+  .destaque { border: 2px solid var(--brasa); box-shadow: 0 3mm 10mm rgba(242,102,28,.14); }
+  .selo { position: absolute; top: -3.2mm; left: 5mm; background: var(--brasa); color: #fff; font-size: 8.5pt; font-weight: 700; padding: 1.2mm 3mm; border-radius: 99px; letter-spacing: .02em; }
+  .faixa { margin-top: 6mm; background: var(--nevoa); border-radius: 4mm; padding: 5mm 6mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .faixa div { font-size: 9.5pt; line-height: 1.4; color: var(--cinza); }
+  .faixa b { display: block; color: var(--tinta); font-size: 10.5pt; margin-bottom: .8mm; }
+  .telas { margin-top: 7mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+  .telas figure { border-radius: 3mm; overflow: hidden; border: 1px solid var(--linha); background: var(--nevoa); }
+  .telas img { width: 100%; height: 30mm; object-fit: cover; object-position: top left; display: block; }
+  .telas figcaption { font-size: 8.8pt; padding: 2.2mm 3mm; color: var(--cinza); line-height: 1.35; }
+  .telas figcaption b { color: var(--tinta); display: block; font-size: 9.5pt; }
+
+  /* ------------------------------------------------ marketing */
+  .mkt { display: grid; grid-template-columns: 1fr 1.18fr; gap: 5mm; margin-top: 8mm; align-items: stretch; }
+  .mkt .cartao { padding: 7mm 6mm 6mm; }
+  .mkt .cartao h3 { min-height: 0; font-size: 16pt; }
+  .mkt .cartao .desc { min-height: 0; font-size: 10pt; }
+  .mkt .preco { font-size: 27pt; }
+  .mkt .escuro { background: var(--grafite); color: #fff; border-color: var(--grafite); }
+  .mkt .escuro .desc, .mkt .escuro .preco small { color: #b7bcc3; }
+  .mkt .escuro .itens { border-top-color: rgba(255,255,255,.14); }
+  .mkt .escuro .itens li.mais { color: #b7bcc3; }
+  .mkt .escuro .itens li::before { border-color: var(--brasa); }
+  .anuncios { display: flex; gap: 3mm; margin-top: 6mm; }
+  .anuncios img { width: 100%; border-radius: 2.5mm; display: block; }
+  .anuncios figure { flex: 1; }
+  .anuncios figcaption { font-size: 8pt; color: var(--cinza); margin-top: 1.2mm; text-align: center; }
+  .etapas { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 6mm; }
+  .etapas li { font-size: 9.3pt; line-height: 1.4; color: var(--cinza); }
+  .etapas b { display: flex; align-items: center; gap: 2mm; color: var(--tinta); font-size: 10.5pt; margin-bottom: 1mm; }
+  .etapas b i { font-style: normal; width: 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--nevoa); border: 1px solid var(--linha); display: inline-grid; place-items: center; font-size: 8.5pt; color: var(--brasa); }
+  .verba { margin-top: 5mm; font-size: 9.5pt; color: var(--cinza); line-height: 1.45; border-left: 3px solid var(--brasa); padding: 1mm 0 1mm 4mm; }
+
+  /* ------------------------------------------------ investimento e como começar */
+  table.total { width: 100%; border-collapse: collapse; margin-top: 7mm; font-size: 10.5pt; }
+  table.total th, table.total td { padding: 3.2mm 3mm; text-align: right; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+  table.total th:first-child, table.total td:first-child { text-align: left; white-space: normal; }
+  table.total thead th { font-size: 8.8pt; color: var(--cinza); font-weight: 650; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1.5px solid var(--tinta); vertical-align: bottom; }
+  table.total td:first-child b { display: block; font-size: 11pt; }
+  table.total td:first-child small { color: var(--cinza); font-size: 9pt; }
+  table.total .col-pacote { background: rgba(242,102,28,.07); font-weight: 700; }
+  table.total thead .col-pacote { color: var(--brasa-e); }
+  .nota { font-size: 9pt; color: var(--cinza); margin-top: 3mm; line-height: 1.45; }
+  .conta { margin-top: 8mm; display: grid; grid-template-columns: 1.1fr 1fr; gap: 6mm; background: var(--nevoa); border-radius: 4mm; padding: 6mm; align-items: center; }
+  .conta h3 { font-size: 15pt; }
+  .conta p { font-size: 10pt; color: var(--cinza); line-height: 1.45; margin-top: 2mm; }
+  .conta dl { display: grid; gap: 2mm; }
+  .conta dl div { display: flex; justify-content: space-between; gap: 4mm; font-size: 10pt; border-bottom: 1px solid var(--linha); padding-bottom: 1.8mm; }
+  .conta dt { color: var(--cinza); }
+  .conta dd { font-weight: 700; white-space: nowrap; }
+  .conta .grande dd { color: var(--brasa-e); font-size: 13pt; }
+  .passos { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 6mm; }
+  .passos li { font-size: 9.6pt; line-height: 1.45; color: var(--cinza); }
+  .passos b { display: block; color: var(--tinta); font-size: 11pt; margin: 2mm 0 1mm; }
+  .passos span { display: inline-grid; place-items: center; width: 8mm; height: 8mm; border-radius: 50%; background: var(--brasa); color: #fff; font-weight: 700; font-size: 11pt; }
+  h3.sec { font-size: 15pt; margin-top: 9mm; }
+  .chamada { margin-top: 8mm; background: var(--grafite); color: #fff; border-radius: 4mm; padding: 7mm; display: flex; align-items: center; gap: 6mm; }
+  .chamada img { width: 18mm; height: 18mm; border-radius: 50%; flex: none; }
+  .chamada h3 { font-size: 17pt; }
+  .chamada p { font-size: 10.5pt; color: #c9cdd3; margin-top: 1.5mm; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<!-- ======================================================= 1. capa -->
+<section class="pagina escura capa">
+  <div class="capa-topo"><img src="../site/dist/img/logo.webp" alt=""><span>Sua Hamburgueria</span></div>
+  <div class="capa-texto">
+    <p class="rotulo">Planos e valores</p>
+    <h1 style="margin-top:4mm">Sistema, cardápio e marketing para a sua <em>hamburgueria</em>.</h1>
+    <p class="sub">Cardápio digital sem comissão, sistema de gestão, tráfego pago e social media. Mensalidade fixa, com a implantação feita pela nossa equipe.</p>
+    <ul class="garantias"><li>Sem comissão por pedido</li><li>Montagem do cardápio incluída</li><li>Suporte pelo WhatsApp</li></ul>
+  </div>
+  <div class="vitrine">
+    <figure class="navegador"><div class="nav-barra"><i></i><i></i><i></i><span>painel.suahamburgueria.com.br</span></div><img src="../site/dist/telas/d_inicio.webp" alt=""></figure>
+    <figure class="celular"><img src="../site/dist/telas/p01_menu.webp" alt=""></figure>
+  </div>
+  <div class="rodape"><span>Telas reais do sistema, com dados de demonstração.</span><span>Sua Hamburgueria · Planos</span></div>
+</section>
+
+<!-- ======================================================= 2. planos do sistema -->
+<section class="pagina">
+  <p class="rotulo">1 · Sistema e cardápio</p>
+  <h2>Escolha o plano da sua operação</h2>
+  <p class="intro">Mensalidade fixa e nenhuma comissão por pedido: o valor é o mesmo com 50 ou 3.000 pedidos no mês. A montagem do cardápio está incluída em todos os planos.</p>
+
+  <div class="cartoes">
+    <article class="cartao">
+      <h3>Cardápio digital</h3>
+      <p class="desc">Para começar a vender pelo seu link.</p>
+      <p class="preco"><span>R$</span>199,90<small>/mês</small></p>
+      <ul class="itens">
+        <li>Cardápio com a sua marca, link e QR Code</li>
+        <li>Pedidos em tempo real no painel</li>
+        <li>Ponto da carne, adicionais e observações</li>
+        <li>Taxa por bairro, cupons e Pix</li>
+        <li>Pix, cartão ou dinheiro com troco</li>
+      </ul>
+    </article>
+    <article class="cartao destaque">
+      <p class="selo">Recomendado</p>
+      <h3>Sistema + cardápio em site</h3>
+      <p class="desc">A operação inteira organizada.</p>
+      <p class="preco"><span>R$</span>299,90<small>/mês</small></p>
+      <ul class="itens">
+        <li class="mais">Tudo do Cardápio digital, mais:</li>
+        <li>Balcão (PDV), caixa e tela da cozinha</li>
+        <li>Estoque, ficha técnica e custo de cada lanche</li>
+        <li>Financeiro, clientes, fidelidade e relatórios</li>
+        <li>Entregas e app do entregador</li>
+        <li>Logins por função</li>
+      </ul>
+    </article>
+    <article class="cartao">
+      <h3>Sistema + cardápio em app</h3>
+      <p class="desc">Sua marca na tela do celular do cliente.</p>
+      <p class="preco"><span>R$</span>599,90<small>/mês</small></p>
+      <ul class="itens">
+        <li class="mais">Tudo do Sistema + site, mais:</li>
+        <li>Cardápio instalado no celular do cliente, com o ícone e o nome da sua loja</li>
+        <li>Sem precisar de Play Store ou App Store: o cliente instala direto pelo navegador</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="faixa">
+    <div><b>Sem comissão</b>O pedido que chega pelo seu link não paga nada por fora.</div>
+    <div><b>Cardápio montado</b>Você manda o que já tem e a nossa equipe cadastra tudo.</div>
+    <div><b>Em qualquer tela</b>Celular, tablet ou computador, direto no navegador.</div>
+    <div><b>Comanda</b>Impressora térmica de 80 mm ou a tela do tablet na cozinha.</div>
+  </div>
+
+  <div class="telas">
+    <figure><img src="../site/dist/telas/d_pedidos_depois.webp" alt=""><figcaption><b>Quadro de pedidos</b>Do pedido novo à entrega, com o tempo de espera.</figcaption></figure>
+    <figure><img src="../site/dist/telas/k01_cozinha.webp" alt=""><figcaption><b>Cozinha</b>Total a produzir, ponto da carne e observações.</figcaption></figure>
+    <figure><img src="../site/dist/telas/d_cmv.webp" alt=""><figcaption><b>Custo de cada lanche</b>Ficha técnica, CMV e margem.</figcaption></figure>
+  </div>
+
+  <div class="rodape"><span class="m"><img src="../site/dist/img/logo.webp" alt="">Sua Hamburgueria</span><span>Planos · página 2</span></div>
+</section>
+
+<!-- ======================================================= 3. marketing -->
+<section class="pagina">
+  <p class="rotulo">2 · Marketing</p>
+  <h2>Tráfego pago e social media</h2>
+  <p class="intro">Soma a qualquer plano do sistema. Os anúncios trazem cliente novo da sua região e o Instagram em dia mostra os seus lanches para quem já te segue.</p>
+
+  <div class="mkt">
+    <article class="cartao">
+      <h3>Tráfego pago</h3>
+      <p class="desc">Anúncios no Instagram e no Facebook.</p>
+      <p class="preco"><span>+ R$</span>999,99<small>/mês</small></p>
+      <ul class="itens">
+        <li>Criação dos anúncios: vídeos e textos feitos para hamburgueria</li>
+        <li>Gestão das campanhas na sua região, levando para o cardápio ou para o WhatsApp</li>
+        <li>Relatório mensal com o custo de cada conversa</li>
+        <li>Ajuste todo mês: o que funciona fica, o resto é trocado</li>
+      </ul>
+    </article>
+    <article class="cartao escuro destaque">
+      <p class="selo">Pacote completo</p>
+      <h3>Tráfego pago + Social media</h3>
+      <p class="desc">Anúncios e o Instagram da sua loja cuidados pela mesma equipe.</p>
+      <p class="preco"><span>+ R$</span>1.499,90<small>/mês</small></p>
+      <ul class="itens">
+        <li class="mais">Tudo do Tráfego pago, mais:</li>
+        <li><b>16 posts por mês</b> no feed do Instagram, 4 por semana: fotos, carrosséis e Reels</li>
+        <li>Stories nos dias de maior movimento</li>
+        <li>Anúncios e posts com a mesma identidade, falando a mesma coisa</li>
+      </ul>
+    </article>
+  </div>
+
+  <ol class="etapas">
+    <li><b><i>1</i>Diagnóstico</b>Seus lanches, ticket médio, bairros atendidos e o que mais vende.</li>
+    <li><b><i>2</i>Criação</b>Vídeos, posts e textos com ângulos diferentes para cada tipo de cliente.</li>
+    <li><b><i>3</i>Publicação</b>Campanhas na sua região e o feed atualizado durante o mês.</li>
+    <li><b><i>4</i>Relatório</b>Custo de cada conversa e o que mudar no mês seguinte.</li>
+  </ol>
+
+  <div class="anuncios">
+    <figure><img src="../site/dist/videos/V07.jpg" alt=""><figcaption>Custo de cada lanche</figcaption></figure>
+    <figure><img src="../site/dist/videos/V02.jpg" alt=""><figcaption>Pedido pelo direct</figcaption></figure>
+    <figure><img src="../site/dist/videos/V03.jpg" alt=""><figcaption>Ponto da carne</figcaption></figure>
+    <figure><img src="../site/dist/videos/V22.jpg" alt=""><figcaption>Link da bio</figcaption></figure>
+    <figure><img src="../site/dist/videos/V47.jpg" alt=""><figcaption>O caminho do pedido</figcaption></figure>
+  </div>
+
+  <p class="verba">A verba dos anúncios não está incluída: ela é paga direto ao Meta, no seu cartão, e definida junto com você.</p>
+
+  <div class="rodape"><span class="m"><img src="../site/dist/img/logo.webp" alt="">Sua Hamburgueria</span><span>Planos · página 3</span></div>
+</section>
+
+<!-- ======================================================= 4. investimento e como começar -->
+<section class="pagina">
+  <p class="rotulo">3 · Investimento</p>
+  <h2>Quanto fica por mês</h2>
+  <p class="intro">O sistema sozinho ou junto com o marketing. Os valores são mensais e não têm comissão por pedido.</p>
+
+  <table class="total">
+    <thead><tr><th>Plano do sistema</th><th>Só o sistema</th><th>+ Tráfego pago</th><th class="col-pacote">+ Tráfego e social media</th></tr></thead>
+    <tbody>
+      <tr><td><b>Cardápio digital</b><small>Vender pelo seu link</small></td><td>R$ 199,90</td><td>R$ 1.199,89</td><td class="col-pacote">R$ 1.699,80</td></tr>
+      <tr><td><b>Sistema + cardápio em site</b><small>A operação inteira organizada</small></td><td>R$ 299,90</td><td>R$ 1.299,89</td><td class="col-pacote">R$ 1.799,80</td></tr>
+      <tr><td><b>Sistema + cardápio em app</b><small>Sua marca no celular do cliente</small></td><td>R$ 599,90</td><td>R$ 1.599,89</td><td class="col-pacote">R$ 2.099,80</td></tr>
+    </tbody>
+  </table>
+  <p class="nota">Verba dos anúncios à parte, paga direto ao Meta. Site institucional e outros projetos: orçamento pelo WhatsApp.</p>
+
+  <div class="conta">
+    <div>
+      <h3>E quanto a comissão custa hoje?</h3>
+      <p>Um exemplo com números redondos. Troque pelos seus e confira a taxa no seu contrato com o aplicativo.</p>
+    </div>
+    <dl>
+      <div><dt>Pedidos por mês no aplicativo</dt><dd>600</dd></div>
+      <div><dt>Ticket médio</dt><dd>R$ 55</dd></div>
+      <div><dt>Comissão</dt><dd>20%</dd></div>
+      <div class="grande"><dt>Comissão por mês</dt><dd>R$ 6.600</dd></div>
+    </dl>
+  </div>
+
+  <h3 class="sec">Como começar</h3>
+  <ol class="passos">
+    <li><span>1</span><b>Você escolhe o plano</b>Respondendo a mensagem em que recebeu este PDF. Se quiser, mostramos o sistema com os seus lanches antes.</li>
+    <li><span>2</span><b>Você manda o cardápio</b>Do jeito que ele já existe: PDF, foto do cardápio impresso ou uma lista no WhatsApp, e as fotos dos lanches.</li>
+    <li><span>3</span><b>Nós montamos tudo</b>Cadastramos lanches, adicionais e taxas de entrega e entregamos o link e o QR Code prontos para divulgar.</li>
+  </ol>
+
+  <div class="chamada">
+    <img src="../site/dist/img/logo.webp" alt="">
+    <div>
+      <h3>Vamos organizar a sua hamburgueria?</h3>
+      <p>Responda esta mensagem com o plano que fez mais sentido, ou com as suas dúvidas, e a nossa equipe te atende por aqui mesmo.</p>
+    </div>
+  </div>
+
+  <div class="rodape"><span class="m"><img src="../site/dist/img/logo.webp" alt="">Sua Hamburgueria</span><span>Planos · página 4</span></div>
+</section>
+
+</body>
+</html>
