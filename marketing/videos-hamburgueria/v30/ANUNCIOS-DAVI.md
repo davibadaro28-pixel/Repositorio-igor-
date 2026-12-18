@@ -74,6 +74,8 @@ Botão em todos: **Enviar mensagem** (WhatsApp). Os primeiros 125 caracteres do 
 | 4 | Mesma taxa de entrega pra todo bairro? Tem entrega que você paga pra fazer. 👇<br>No sistema da Sua Hamburgueria, cada bairro tem a sua taxa e ela entra sozinha no pedido. O motoboy recebe a rota e o valor, e o acerto do fim da noite sai pronto. Sistema + cardápio a partir de R$ 299,90/mês. | A taxa certa em cada entrega | Taxas por bairro e acerto |
 | 5 | Quando foi a última vez que você tirou uma folga da hamburgueria? 👇<br>Com a Sua Hamburgueria, você acompanha pelo celular os pedidos, as vendas do dia, o ticket médio e o que mais vendeu, enquanto a equipe trabalha pela tela no balcão e na cozinha. Toque em "Enviar mensagem" e veja como funciona. | A sua loja no seu bolso | Painel no celular |
 
+Legendas novas (B e C) para testar contra estas: [ANUNCIOS-DAVI-LEGENDAS.md](ANUNCIOS-DAVI-LEGENDAS.md).
+
 ### Ganchos alternativos para testar
 1. "Errou o pedido? Você acabou de pagar esse lanche duas vezes." · "Sem cebola ou com cebola? Esse erro custa mais do que parece."
 2. "Quantas vezes por noite você responde 'qual o preço?'" · "Seu WhatsApp não precisa ser o seu cardápio."
