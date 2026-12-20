@@ -46,6 +46,16 @@
   - **Sons só das ações.** Sem whoosh de câmera.
   - **Sem objeto passando colado na câmera.** Nada deve tapar o personagem (a moto da abertura, por exemplo).
 
+- **Vídeo para mandar no WhatsApp (T2):**
+  - **O que o usuário pediu:** o objetivo era o cliente entender o serviço, não postar no Instagram, e ele aceitou um formato
+    maior. Fiz em 16:9, com cerca de 2 minutos, telas grandes, explicação ao lado e fechamento "é só responder essa
+    mensagem".
+  - **O que dizer:** os dois produtos, o caminho do pedido, o controle, como começar e o marketing como opção. Os preços
+    ficam no PDF de planos.
+  - **Voz pelo plugin do ElevenLabs:** o conector do claude.ai estava num workspace sem créditos. O plugin (`claude plugin
+    install elevenlabs@elevenlabs` e depois `claude mcp login`) entrou no workspace certo. Nesta sessão na nuvem, o login
+    pede para colar a URL de retorno "localhost": rode num terminal simulado (`script`) e escreva a URL na entrada dele.
+
 ## Processo
 - Confira os quadros (`render.cjs quadros`) **antes** de renderizar tudo: cada render leva 6–10 min por vídeo.
 - Rode o render em segundo plano e acompanhe o log; mixe e entregue cada vídeo assim que ele terminar.

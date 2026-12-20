@@ -28,11 +28,14 @@ function servidor() {
 const ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--force-color-profile=srgb', '--font-render-hinting=none'];
 
 async function abre(browser, porta, id) {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  // vídeo horizontal (formato 16x9 no roteiro): outra página do motor, em 1920x1080
+  const spec = JSON.parse(fs.readFileSync(path.join(__dirname, 'roteiros', `${id}.json`), 'utf8'));
+  const largo = spec.formato === '16x9';
+  const page = await browser.newPage({ viewport: largo ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   const erros = [];
   page.on('pageerror', (e) => erros.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
-  await page.goto(`http://127.0.0.1:${porta}/marketing/videos-hamburgueria/motor/index.html?v=${id}`);
+  await page.goto(`http://127.0.0.1:${porta}/marketing/videos-hamburgueria/motor/${largo ? 'tour169' : 'index'}.html?v=${id}`);
   try { await page.waitForFunction(() => window.READY === true, null, { timeout: 120000 }); }
   catch (e) { throw new Error(`${id}: não carregou: ${erros.join(' | ') || e.message}`); }
   if (erros.length) console.error(`${id}: erros na página: ${erros.join(' | ')}`);

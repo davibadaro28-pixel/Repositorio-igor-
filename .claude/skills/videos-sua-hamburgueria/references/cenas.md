@@ -110,3 +110,25 @@ Feita depois da análise quadro a quadro das referências (v30/HISTORIA-ANALISE.
 ## Duração das cenas
 O `montar` começa cada cena 0,12 s antes da âncora (mínimo 0,8 s depois da anterior) e termina o vídeo 1,6 s depois da
 última palavra. Cenas 3D gastam 0,6 s entrando e 0,35 s saindo: uma tela 3D precisa de pelo menos ~2 s para ser lida.
+
+## Vídeo horizontal 16:9 para o WhatsApp (`'formato': '16x9'`, motor/tour169.*)
+- **Para que serve:** vídeo de vendas que o dono recebe no WhatsApp para entender o serviço (T2). As telas do painel ficam
+  grandes e legíveis.
+- **Como ativar:** com `'formato': '16x9'` no `V`, o `montar` grava o formato no roteiro.
+  - O `render.cjs` abre `motor/tour169.html` em 1920x1080.
+  - O `som.py` entrega só `<id>-16x9.mp4`, sem o corte 4:5.
+- **Mesmo formato de cena do vertical** (âncoras, `T(...)`, `foco`, `destaque`, `rolar`, `toque`), com chaves a mais:
+  - `secao`: o selo no canto de cima;
+  - `titulo` e `itens` (com `ancoras_itens`): a coluna de explicação ao lado da tela, com os tópicos entrando quando a fala
+    chega neles.
+- **Tipos que existem no horizontal:**
+  - `texto`, com foto;
+  - `duas`: dois cartões, com `forma: 'cel'` ou `'pc'` e uma tela em miniatura;
+  - `celular`: aparelho à esquerda e explicação à direita. O zoom fica desligado, porque o aparelho já é grande e o zoom
+    cortava as bordas;
+  - `painel`: tela à esquerda, com zoom no `foco`, e explicação à direita;
+  - `passos`: três cartões numerados;
+  - `carrossel`: anúncios lado a lado;
+  - `marca`: logo e botão verde "Responda esta mensagem".
+- **Legenda** de até 7 palavras embaixo (`leg_palavras: 7, leg_letras: 46`), com a palavra da vez em laranja.
+- **Primeiro quadro:** a primeira cena aparece completa no quadro 0, porque é a capa que o WhatsApp mostra.

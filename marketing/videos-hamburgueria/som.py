@@ -520,11 +520,13 @@ def processa(vid, pasta, final, narracao=None):
     norm = final / f'{vid}.wav'
     j = loudnorm(bruto, norm)
     bruto.unlink()
-    out = final / f'{vid}-9x16.mp4'
+    largo = rot.get('formato') == '16x9'          # vídeo horizontal (WhatsApp): uma saída só, em 16:9
+    out = final / f'{vid}-{"16x9" if largo else "9x16"}.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(pasta / f'{vid}.mudo.mp4'), '-i', str(norm), '-map', '0:v', '-map', '1:a',
                     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-aac_ms', '0', '-aac_is', '0', '-aac_pns', '0', '-shortest', '-movflags', '+faststart', str(out)], check=True)
     out45 = final / f'{vid}-4x5.mp4'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-vf', 'crop=1080:1350:0:220', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium',
+    if not largo:
+      subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-vf', 'crop=1080:1350:0:220', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium',
                     '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', str(out45)], check=True)
     norm.unlink()
     return {'id': vid, 'lufs_entrada': j['input_i'], 'duracao': D}

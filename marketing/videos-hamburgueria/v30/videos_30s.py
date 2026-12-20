@@ -722,6 +722,89 @@ V['T1'] = {
     ],
 }
 
+# ------------------------------------------------------------------ T2: o serviço em 2 min, horizontal 16:9, para mandar no WhatsApp a quem quer conhecer
+V['T2'] = {
+    'titulo': 'Como funciona (WhatsApp)', 'formato': '16x9', 'paleta': None, 'musica': 'lofi', 'leg_palavras': 7, 'leg_letras': 46,
+    'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},
+    'fala': '[relaxed] Oi! Que bom que você quer conhecer a Sua Hamburgueria. Gravei esse vídeo pra te mostrar, em uns dois minutinhos, como '
+            'funciona na prática. '
+            'A gente junta duas coisas pra sua loja. A primeira é o cardápio digital: um link só seu, onde o cliente faz o pedido e você não '
+            'paga comissão. A segunda é o sistema, que organiza a hamburgueria inteira, do pedido até o caixa. '
+            'Olha como fica do lado do cliente. Ele abre o seu link e vê os lanches com foto e preço. Escolhe o ponto da carne e os adicionais. '
+            'Coloca o endereço, e a taxa do bairro entra sozinha. Aí é só pagar: no Pix, no cartão ou em dinheiro. E ele acompanha o pedido pelo '
+            'celular, do preparo até a entrega. '
+            'E o pedido apita aqui, no seu painel, já completinho. Ninguém precisa anotar nem digitar nada. A cozinha vê o pedido na tela dela, '
+            'com o ponto da carne e as observações. E o motoboy recebe a rota no celular, com o valor a cobrar. '
+            'O pedido de balcão entra no mesmo lugar, pelo PDV. Então tudo o que a loja vende fica num sistema só. '
+            'E aí vem o controle. Na ficha técnica, você vê quanto custa cada lanche e quanto sobra em cada um. Assim você sabe se o preço tá certo. O estoque dá baixa sozinho a '
+            'cada venda. No caixa, você fecha a noite conferindo cada forma de pagamento. E nos relatórios, você vê o que mais vende, os '
+            'horários de pico e os bairros que mais pedem. '
+            'Todo cliente fica cadastrado, então dá pra chamar de volta quem sumiu, com um cupom, direto no WhatsApp. E você acompanha tudo '
+            'pelo celular, de onde estiver. '
+            'Pra começar é simples: você me manda o cardápio que já tem, e a gente monta tudo, com as suas fotos e os seus preços. A '
+            'mensalidade é fixa, sem comissão por pedido, e o suporte é aqui pelo WhatsApp mesmo. E se você quiser vender mais, a gente '
+            'também cuida dos seus anúncios e do seu Instagram. '
+            'Ficou alguma dúvida? É só responder essa mensagem, que eu te mostro o sistema com os lanches da sua loja.',
+    'cenas': [
+        {'ancora': 'Oi! Que bom', 'tipo': 'texto', 'texto': 'Como funciona a *Sua Hamburgueria*', 'etiqueta': 'Em 2 minutos', 'foto': 'smash-duplo', 'sem_legenda': True},
+        {'ancora': 'A gente junta', 'tipo': 'duas', 'texto': 'Duas coisas *para a sua loja*', 'sem_legenda': True,
+         'itens': [{'titulo': 'Cardápio digital', 'texto': 'O cliente pede pelo seu link, sem comissão', 'img': 'p01_menu', 'forma': 'cel'},
+                   {'titulo': 'Sistema de gestão', 'texto': 'A hamburgueria inteira, do pedido até o caixa', 'img': 'd_inicio', 'forma': 'pc'}],
+         'ancoras_itens': ['A primeira', 'A segunda']},
+        {'ancora': 'Olha como fica', 'tipo': 'celular', 'secao': 'Do lado do cliente', 'titulo': 'O cliente pede pelo seu link',
+         'itens': ['Lanches com foto e preço', 'Ponto da carne e adicionais', 'Taxa do bairro automática', 'Pix, cartão ou dinheiro', 'Acompanha até a entrega'],
+         'ancoras_itens': ['Ele abre', 'Escolhe o ponto', 'Coloca o endereço', 'Aí é só pagar', 'E ele acompanha'],
+         'telas': [T('Olha como fica', 'p01_menu', toque=True), T('Escolhe o ponto', 'p02_produto', zoom={'x': 0.5, 'y': 0.67, 's': 1.45}),
+                   T('e os adicionais', 'p04_bacon', toque=True), T('Coloca o endereço', 'p10_endereco', zoom={'x': 0.5, 'y': 0.22, 's': 1.4}),
+                   T('Aí é só pagar', 'p11_pagamento', zoom={'x': 0.5, 'y': 0.74, 's': 1.4}),
+                   T('E ele acompanha', 'p15_saiu', zoom={'x': 0.5, 'y': 0.5, 's': 1.3})]},
+        {'ancora': 'E o pedido apita', 'tipo': 'painel', 'secao': 'O pedido chega', 'titulo': 'Direto no seu painel',
+         'itens': ['Aviso sonoro de pedido novo', 'Pedido completo, sem digitar'], 'ancoras_itens': ['E o pedido apita', 'Ninguém precisa'],
+         'telas': [T('E o pedido apita', 'd_pedidos_depois', foco=pad(NOVO, 0.06, 0.08), destaque={'caixa': NOVO, 'rotulo': 'Pedido novo'}, som='ding'),
+                   T('Ninguém precisa', 'd_pedidos_depois')]},
+        {'ancora': 'A cozinha vê', 'tipo': 'painel', 'secao': 'Cozinha', 'titulo': 'A cozinha vê na tela',
+         'itens': ['Tela só da cozinha', 'Ponto da carne e observações em destaque'], 'ancoras_itens': ['A cozinha vê', 'com o ponto'],
+         'telas': [T('A cozinha vê', 'k01_cozinha', foco=COZ)]},
+        {'ancora': 'E o motoboy', 'tipo': 'celular', 'secao': 'Entrega', 'titulo': 'App do entregador',
+         'itens': ['Rota no celular', 'Valor a cobrar e troco'], 'ancoras_itens': ['E o motoboy', 'com o valor'],
+         'telas': [T('E o motoboy', 'e01_entregador', zoom={'x': 0.5, 'y': 0.27, 's': 1.3})]},
+        {'ancora': 'O pedido de balcão', 'tipo': 'painel', 'secao': 'Balcão', 'titulo': 'Balcão no mesmo quadro',
+         'itens': ['Venda no balcão pelo PDV', 'Tudo num sistema só'], 'ancoras_itens': ['O pedido de balcão', 'Então tudo'],
+         'telas': [T('O pedido de balcão', 'v01_pdv', foco=[0.17, 0.05, 0.56, 0.6]),
+                   T('Então tudo', 'h01_recebendo', foco=pad([0.521, 0.418, 0.136, 0.176], 0.12, 0.16), destaque={'caixa': [0.521, 0.418, 0.136, 0.176], 'rotulo': 'Balcão'})]},
+        {'ancora': 'E aí vem o controle', 'tipo': 'painel', 'secao': 'Controle', 'titulo': 'O custo de cada lanche',
+         'itens': ['Ficha técnica', 'Custo e margem de cada lanche'], 'ancoras_itens': ['Na ficha técnica', 'e quanto sobra'],
+         'telas': [T('E aí vem o controle', 'd_ficha', foco=[0.28, 0.12, 0.44, 0.66]),
+                   T('e quanto sobra', 'g01_produtos', foco=[0.38, 0.15, 0.6, 0.4], destaque={'caixa': [0.385, 0.225, 0.6, 0.085], 'rotulo': 'Margem'})]},
+        {'ancora': 'O estoque dá baixa', 'tipo': 'painel', 'secao': 'Controle', 'titulo': 'Estoque e caixa',
+         'itens': ['Baixa automática a cada venda', 'Caixa fechado e conferido'], 'ancoras_itens': ['O estoque dá baixa', 'No caixa'],
+         'telas': [T('O estoque dá baixa', 'd_estoque', foco=[0.19, 0.14, 0.62, 0.5]), T('No caixa', 'd_caixa', foco=pad(CX['caixa_formas'], 0.04, 0.06))]},
+        {'ancora': 'E nos relatórios', 'tipo': 'painel', 'secao': 'Controle', 'titulo': 'Relatórios',
+         'itens': ['O que mais vende', 'Horários de pico', 'Bairros que mais pedem'], 'ancoras_itens': ['o que mais vende', 'os horários de pico', 'e os bairros'],
+         'telas': [T('E nos relatórios', 'd_relatorios_longo', rolar=[0, 0]),
+                   T('o que mais vende', 'd_inicio', foco=pad(CX['inicio_maisvendidos'], 0.04, 0.05), destaque={'caixa': [0.7278, 0.37, 0.2556, 0.05], 'rotulo': 'Mais vendido'}),
+                   T('os horários de pico', 'd_relatorios_longo', rolar=[REL_H, REL_H], foco=[0.19, 0.36, 0.39, 0.3]),
+                   T('e os bairros', 'd_relatorios_longo', rolar=[REL_B, REL_B], foco=[0.71, 0.2, 0.28, 0.6])]},
+        {'ancora': 'Todo cliente fica', 'tipo': 'painel', 'secao': 'Clientes', 'titulo': 'Clientes cadastrados',
+         'itens': ['Histórico de cada cliente', 'Quem sumiu', 'Cupom pelo WhatsApp'], 'ancoras_itens': ['Todo cliente fica', 'chamar de volta', 'com um cupom'],
+         'telas': [T('Todo cliente fica', 'd_clientes', foco=pad(CX['clientes_abas'], 0.02, 0.06)),
+                   T('chamar de volta', 'd_clientes', foco=pad(CX['clientes_abas'], 0.02, 0.06), destaque={'caixa': CX['clientes_sumidos'], 'rotulo': 'Sumidos'}),
+                   T('com um cupom', 'd_cupons', foco=pad(CX['cupons_tabela'], 0.02, 0.04))]},
+        {'ancora': 'E você acompanha', 'tipo': 'celular', 'secao': 'No seu celular', 'titulo': 'A loja no seu bolso',
+         'itens': ['Vendas e pedidos de onde estiver'], 'ancoras_itens': ['E você acompanha'],
+         'telas': [T('E você acompanha', 'm_inicio_longo', rolar=[0, 0.22], zoom={'x': 0.5, 'y': 0.3, 's': 1.35})]},
+        {'ancora': 'Pra começar', 'tipo': 'passos', 'texto': 'Pra começar *é simples*', 'sem_legenda': True,
+         'itens': [{'titulo': 'Você manda o cardápio', 'texto': 'Do jeito que ele já está: PDF, foto ou lista'},
+                   {'titulo': 'A gente monta tudo', 'texto': 'Com as suas fotos e os seus preços'},
+                   {'titulo': 'Sem comissão', 'texto': 'Mensalidade fixa e suporte pelo WhatsApp'}],
+         'ancoras_itens': ['você me manda', 'e a gente monta', 'A mensalidade é fixa']},
+        {'ancora': 'E se você quiser', 'tipo': 'carrossel', 'texto': 'Anúncios e Instagram, *se você quiser*', 'rot': 'Exemplos de anúncios', 'telas': [
+            {'img': 'ad_V07'}, {'img': 'ad_V22'}, {'img': 'ad_V29'}, {'img': 'ad_V02'}]},
+        {'ancora': 'Ficou alguma dúvida', 'tipo': 'marca', 'linha': 'Cardápio digital e sistema para hamburguerias', 'botao': 'Responda esta mensagem',
+         'rodape': 'Telas reais do sistema · dados de demonstração'},
+    ],
+}
+
 TAG = re.compile(r'\[[^\]]+\]\s*')
 for _v in V.values():
     if 'dialogo' in _v:
@@ -906,7 +989,7 @@ def montar(vid, audio):
     sem = {k for k, c in enumerate(cenas) if c.get('sem_legenda')}
     y_cena = [c.get('leg_y', 1440 if c['tipo'] == 'painel' else None) for c in cenas]   # no painel a legenda fica abaixo do pedido
     legs = legendas(pals, cortes, sem, y_cena, v.get('leg_palavras', 3), v.get('leg_letras', 17))
-    spec = {'id': vid, 'tema': 'pro', 'paleta': v['paleta'], 'design': v.get('design'), 'musica': v['musica'], 'cenas': saida, 'legendas': legs, 'extras': extras}
+    spec = {'id': vid, 'tema': 'pro', 'paleta': v['paleta'], 'design': v.get('design'), 'formato': v.get('formato'), 'musica': v['musica'], 'cenas': saida, 'legendas': legs, 'extras': extras}
     (AQUI.parent / 'roteiros' / f'{vid}.json').write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding='utf-8')
     (AQUI / 'tempos').mkdir(exist_ok=True)
     (AQUI / 'tempos' / f'{vid}.json').write_text(json.dumps({'audio': str(audio), 'fim_fala': fim_fala, 'fim_video': fim_video, 'cortes': cortes,
