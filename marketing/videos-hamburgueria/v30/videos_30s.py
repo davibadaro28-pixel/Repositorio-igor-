@@ -633,6 +633,95 @@ V = {
 V['H1b'] = {**V['H1'], 'design': 'historia2', 'leg_palavras': 2, 'leg_letras': 12, 'tempos_de': 'H1',
             'cenas': [{**V['H1']['cenas'][0], 'tipo': 'historia2', 'leg_y': 1312}, {**V['H1']['cenas'][1], 'corte': False}]}
 
+# ------------------------------------------------------------------ tour pelo sistema (2 min+): o painel e o sistema por dentro, tela por tela
+RT_REAL = 'Tela real do sistema · dados de demonstração'
+V['T1'] = {
+    'titulo': 'Tour pelo sistema', 'paleta': None, 'musica': 'lofi',
+    'voz': {'elevenlabs': ('2CECaLAGTS5NRGxgbcxr', 'Davi Andrei'), 'kokoro': 'pm_alex'},
+    'fala': '[relaxed] Oi! Neste vídeo eu vou te mostrar o sistema da Sua Hamburgueria por dentro, tela por tela. São só alguns minutinhos, '
+            'e no final você vai saber direitinho como ele funciona no dia a dia de uma hamburgueria. '
+            'Começa pelo painel. Assim que você entra, já vê como está o dia: quanto a loja vendeu, quantos pedidos entraram, o ticket médio, '
+            'o faturamento dos últimos trinta dias e os lanches que mais saíram. '
+            'Agora, o lado do cliente. Ele abre o seu link e vê o cardápio, com foto e preço de cada lanche. Escolhe o hambúrguer e o ponto da '
+            'carne, coloca um bacon e ainda pode tirar o que não quer, como a cebola. Na hora de finalizar, escolhe o bairro, e a taxa de entrega '
+            'entra sozinha. Depois é só pagar: no Pix, no cartão ou em dinheiro, com troco. '
+            'E o pedido cai aqui, no quadro de pedidos, com aviso sonoro. Cada pedido mostra há quanto tempo está esperando e vai passando pelas '
+            'colunas: novo, confirmado, em preparo, pronto e em entrega. '
+            'A cozinha recebe tudo numa tela só dela, com o ponto da carne e as observações em destaque. Quando o lanche fica pronto, é um toque. '
+            'Pedido de balcão também entra no sistema, pelo PDV, e vai pro mesmo quadro. Se acabar um ingrediente, você marca o lanche como '
+            'esgotado. E se a cozinha apertar, dá pra pausar os pedidos com um botão. '
+            'Na entrega, cada bairro tem a sua taxa. O motoboy recebe a rota no app do entregador, com o valor a cobrar e o troco. E no fim da '
+            'noite, o acerto com cada entregador já sai pronto. '
+            'Agora, a parte que mais mexe no seu bolso: o custo de cada lanche. Na ficha técnica, você cadastra o que vai em cada hambúrguer. '
+            'Nesse exemplo, o Cheese Bacon custa R$ 16,69 pra fazer e sai por R$ 38,90. E o sistema mostra o custo e a margem de todo o cardápio. '
+            'Com a ficha técnica, o estoque dá baixa sozinho a cada venda, e o sistema te avisa quando um insumo está acabando. '
+            'No caixa, você abre com o fundo de troco, registra a sangria e fecha conferindo cada forma de pagamento. E as contas a pagar ficam '
+            'no financeiro, junto com o fluxo de caixa. '
+            'Todo cliente que pede fica cadastrado, com o histórico, os pontos de fidelidade e até quem sumiu. Dá pra chamar no WhatsApp com um '
+            'toque e oferecer um cupom pra ele voltar. '
+            'Nos relatórios, você vê o faturamento por dia e por horário, os bairros que mais pedem e por onde veio cada pedido. '
+            'Cada pessoa da equipe tem o seu login e vê só o que precisa. E você acompanha tudo pelo celular, de onde estiver. '
+            'E o melhor: não tem comissão por pedido, e o seu cardápio a gente monta pra você. Quer ver o sistema funcionando com os seus '
+            'lanches? Me chama no WhatsApp.',
+    'cenas': [
+        {'ancora': 'Oi! Neste vídeo', 'tipo': 'texto', 'texto': 'O sistema da Sua Hamburgueria, *tela por tela.*', 'etiqueta': 'Tour pelo sistema', 'sem_legenda': True},
+        {'ancora': 'São só alguns', 'tipo': 'carrossel', 'rot': RT_REAL, 'telas': [
+            {'img': 'p01_menu', 'legenda': 'O *cardápio*'}, {'img': 'k01_cozinha', 'legenda': 'A *cozinha*'}, {'img': 'd_inicio', 'legenda': 'O *painel*'}]},
+        {'ancora': 'Começa pelo painel', 'tipo': 'painel', 'telas': [
+            T('Começa pelo painel', 'd_inicio'),
+            T('quanto a loja vendeu', 'd_inicio', foco=[0.19, 0.12, 0.8, 0.22], destaque={'caixa': CX['inicio_vendas'], 'rotulo': 'Vendas do dia'}),
+            T('o faturamento dos', 'd_inicio', foco=pad(CX['inicio_grafico'], 0.02, 0.03)),
+            T('e os lanches que', 'd_inicio', foco=pad(CX['inicio_maisvendidos'], 0.02, 0.03), destaque={'caixa': [0.7278, 0.37, 0.2556, 0.05], 'rotulo': 'Mais vendido'})]},
+        {'ancora': 'Agora, o lado', 'tipo': 'celular', 'telas': [
+            T('Agora, o lado', 'p01_menu', toque=True), T('Escolhe o hambúrguer', 'p02_produto', zoom={'x': 0.4, 'y': 0.67, 's': 2.0}),
+            T('coloca um bacon', 'p04_bacon', toque=True), T('e ainda pode tirar', 'p03_adicionais', zoom={'x': 0.4, 'y': 0.86, 's': 1.9})]},
+        {'ancora': 'Na hora de finalizar', 'tipo': 'celular', 'telas': [
+            T('Na hora de finalizar', 'p10_endereco', zoom={'x': 0.35, 'y': 0.2, 's': 2.2}),
+            T('Depois é só pagar', 'p11_pagamento', zoom={'x': 0.4, 'y': 0.74, 's': 1.8})]},
+        {'ancora': 'E o pedido cai', 'tipo': 'painel', 'telas': [
+            T('E o pedido cai', 'd_pedidos_depois', foco=pad(NOVO, 0.03, 0.04), destaque={'caixa': NOVO, 'rotulo': 'Pedido novo'}, som='ding'),
+            T('Cada pedido mostra', 'd_pedidos_depois')]},
+        {'ancora': 'A cozinha recebe', 'tipo': 'painel', 'telas': [
+            T('A cozinha recebe', 'k01_cozinha', foco=COZ), T('Quando o lanche', 'k02_cozinha_pronto', foco=COZ, toque=True, som='success')]},
+        {'ancora': 'Pedido de balcão', 'tipo': 'painel', 'telas': [
+            T('Pedido de balcão', 'v01_pdv', foco=[0.17, 0.05, 0.56, 0.6]),
+            T('e vai pro mesmo', 'h01_recebendo', foco=pad([0.521, 0.418, 0.136, 0.176], 0.05, 0.06), destaque={'caixa': [0.521, 0.418, 0.136, 0.176], 'rotulo': 'Balcão'})]},
+        {'ancora': 'Se acabar um', 'tipo': 'painel', 'telas': [
+            T('Se acabar um', 'g02_esgotado', foco=pad(CX['produtos_triplo'], 0.02, 0.08), destaque={'caixa': CX['produtos_triplo'], 'rotulo': 'Esgotado'}),
+            T('E se a cozinha', 'h02_pausado', foco=[0.1, 0.0, 0.5, 0.25], destaque={'caixa': CX['pedidos_toggle'], 'rotulo': 'Pedidos pausados'})]},
+        {'ancora': 'Na entrega', 'tipo': 'painel', 'telas': [
+            T('Na entrega', 'd_bairros', foco=[0.19, 0.15, 0.8, 0.5], destaque={'caixa': [0.625, 0.27, 0.105, 0.66], 'rotulo': 'Taxa por bairro'})]},
+        {'ancora': 'O motoboy recebe', 'tipo': 'celular', 'telas': [T('O motoboy recebe', 'e01_entregador', zoom={'x': 0.4, 'y': 0.27, 's': 1.6})]},
+        {'ancora': 'E no fim da', 'tipo': 'painel', 'telas': [T('E no fim da', 'd_acerto', foco=pad(CX['acerto_tabela'], 0.02, 0.06))]},
+        {'ancora': 'Agora, a parte', 'tipo': 'texto', 'texto': 'O custo de *cada lanche.*', 'foto': 'cheese-bacon', 'sem_legenda': True},
+        {'ancora': 'Na ficha técnica', 'tipo': 'painel', 'telas': [
+            T('Na ficha técnica', 'd_ficha', foco=[0.28, 0.12, 0.44, 0.66]),
+            T('E o sistema mostra', 'd_cmv', foco=[0.19, 0.2, 0.62, 0.55], destaque={'caixa': [0.655, 0.255, 0.082, 0.5], 'rotulo': 'CMV de cada lanche'})]},
+        {'ancora': 'Com a ficha técnica', 'tipo': 'painel', 'telas': [T('Com a ficha técnica', 'd_estoque', foco=[0.19, 0.14, 0.62, 0.5])]},
+        {'ancora': 'No caixa', 'tipo': 'painel', 'telas': [
+            T('No caixa', 'd_caixa', foco=pad(CX['caixa_gaveta'], 0.03, 0.04)),
+            T('fecha conferindo', 'd_caixa', foco=pad(CX['caixa_formas'], 0.03, 0.04)),
+            T('E as contas', 'd_contas', foco=[0.19, 0.14, 0.62, 0.5]),
+            T('junto com o fluxo', 'd_fluxo', foco=pad(CX['fluxo_grafico'], 0.02, 0.04))]},
+        {'ancora': 'Todo cliente que', 'tipo': 'painel', 'telas': [
+            T('Todo cliente que', 'd_clientes', foco=pad(CX['clientes_abas'], 0.02, 0.06)),
+            T('e até quem sumiu', 'd_clientes', foco=pad(CX['clientes_abas'], 0.02, 0.06), destaque={'caixa': CX['clientes_sumidos'], 'rotulo': 'Sumidos'}),
+            T('Dá pra chamar', 'd_clientes', foco=[0.6, 0.25, 0.39, 0.45]),
+            T('e oferecer um cupom', 'd_cupons', foco=pad(CX['cupons_tabela'], 0.02, 0.04))]},
+        {'ancora': 'Nos relatórios', 'tipo': 'painel', 'telas': [
+            T('Nos relatórios', 'd_relatorios_longo', rolar=[0, 0]),
+            T('e por horário', 'd_relatorios_longo', rolar=[REL_H, REL_H], foco=[0.19, 0.36, 0.39, 0.3]),
+            T('os bairros que', 'd_relatorios_longo', rolar=[REL_B, REL_B], foco=[0.71, 0.2, 0.28, 0.6]),
+            T('e por onde veio', 'd_relatorios_longo', rolar=[0, 0], foco=[0.19, 0.52, 0.8, 0.3], destaque={'caixa': [0.395, 0.6, 0.6, 0.24], 'rotulo': 'Por canal'})]},
+        {'ancora': 'Cada pessoa da', 'tipo': 'painel', 'telas': [
+            T('Cada pessoa da', 'd_usuarios', foco=pad(CX['usuarios_tabela'], 0.02, 0.05), destaque={'caixa': CX['usuarios_perfis'], 'rotulo': 'Perfis'})]},
+        {'ancora': 'E você acompanha', 'tipo': 'celular', 'telas': [T('E você acompanha', 'm_inicio_longo'), T('de onde estiver', 'm_pedidos')]},
+        {'ancora': 'E o melhor', 'tipo': 'texto', 'texto': 'Sem comissão por pedido. *O cardápio a gente monta.*', 'sem_legenda': True},
+        {'ancora': 'Quer ver o sistema', 'tipo': 'marca', 'linha': 'O sistema completo para hamburguerias', 'botao': 'Me chama no WhatsApp',
+         'rodape': 'Telas reais do sistema · dados de demonstração', 'leg_y': 1290},
+    ],
+}
+
 TAG = re.compile(r'\[[^\]]+\]\s*')
 for _v in V.values():
     if 'dialogo' in _v:
