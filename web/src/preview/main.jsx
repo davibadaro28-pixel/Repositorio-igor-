@@ -132,7 +132,7 @@ function DemoBar() {
   return (
     <div className="relative z-[45] bg-stone-900 text-stone-100">
       <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-3 gap-y-1.5 py-1.5 pl-[max(12px,env(safe-area-inset-left,0px))] pr-[max(12px,env(safe-area-inset-right,0px))] text-xs">
-        <span className="hidden font-semibold uppercase tracking-wider text-brand-200 sm:inline">{GENERICA ? 'Demonstração' : 'Prévia'}</span>
+        <span className="font-semibold uppercase tracking-wider text-brand-200">Demonstração</span>
         <div className="flex rounded-lg bg-stone-800 p-0.5">
           {VIEWS.map((v) => (
             <button
