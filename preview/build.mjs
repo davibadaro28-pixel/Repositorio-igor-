@@ -1,5 +1,5 @@
 // Gera a prévia do sistema que roda inteira no navegador (para publicar como página estática).
-// Uso: node preview/build.mjs [pasta-de-saída] [--loja=vs-burger] [--marca=generica] [--contato=5511999999999]
+// Uso: node preview/build.mjs [pasta-de-saída] [--loja=vs-burger] [--marca=generica] [--contato=5511999999999] [--so-cardapio]
 //   --loja            pasta em lojas/ (padrão: lacos-de-mae)
 //   --marca=generica  demonstração de vendas com o nome "Sua Doceria Aqui" (sem dados da loja original)
 //   --contato         WhatsApp de quem vende o sistema (botão "Quero para minha doceria")
@@ -22,6 +22,8 @@ const lojaDir = join(root, 'lojas', loja);
 const lojaId = marca === 'generica' ? 'doceria' : loja;
 const lojaCfg = JSON.parse(readFileSync(join(lojaDir, 'loja.json'), 'utf8'));
 const contato = opt('contato').replace(/\D/g, '');
+// --so-cardapio: publica só o cardápio do cliente (sem a barra da demonstração, o painel da loja e o app do entregador)
+const soCardapio = args.includes('--so-cardapio');
 const out = resolve(args.find((a) => !a.startsWith('--')) || join(root, 'preview-dist'));
 const tmp = join(out, '.build');
 const shims = join(root, 'preview', 'shims');
@@ -96,7 +98,7 @@ await build({
   logLevel: 'warn',
   root: join(root, 'web'),
   plugins: [react(), tailwindcss(), genericData],
-  define: { __PREVIEW__: 'true', __MARCA__: JSON.stringify(marca), __CONTATO__: JSON.stringify(contato), __LOJA__: JSON.stringify(lojaId), 'process.env.NODE_ENV': JSON.stringify('production') },
+  define: { __PREVIEW__: 'true', __MARCA__: JSON.stringify(marca), __CONTATO__: JSON.stringify(contato), __LOJA__: JSON.stringify(lojaId), __SO_CARDAPIO__: JSON.stringify(soCardapio), 'process.env.NODE_ENV': JSON.stringify('production') },
   build: {
     outDir: join(tmp, 'app'),
     emptyOutDir: true,
@@ -121,8 +123,8 @@ const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const font = fontHref(theme);
 const page = `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${generica ? 'Sistema para Docerias' : esc(`Sistema ${store.name}`)}</title>
-<meta name="description" content="${generica ? 'Demonstração: cardápio digital, pedidos, PDV, delivery, iFood, 99Food e nota fiscal para docerias' : esc(`Prévia do sistema de gestão da ${[store.name, store.tagline].filter(Boolean).join(' – ')}`)}">
+<title>${generica ? 'Sistema para Docerias' : soCardapio ? esc(`Cardápio ${store.name}`) : esc(`Sistema ${store.name}`)}</title>${soCardapio ? '\n<meta name="robots" content="noindex, nofollow">\n<link rel="icon" href="img/favicon.png">\n<link rel="apple-touch-icon" href="img/icon-192.png">' : ''}
+<meta name="description" content="${generica ? 'Demonstração: cardápio digital, pedidos, PDV, delivery, iFood, 99Food e nota fiscal para docerias' : soCardapio ? esc(`Cardápio digital da ${[store.name, store.tagline].filter(Boolean).join(' – ')}`) : esc(`Prévia do sistema de gestão da ${[store.name, store.tagline].filter(Boolean).join(' – ')}`)}">
 <meta name="theme-color" content="${themeColor(theme)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,12 +142,14 @@ body{font-family:var(--font-sans);font-size:16px;line-height:1.5;background:${bg
 @keyframes boot{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
 @media (prefers-reduced-motion: reduce){#boot .bar i{animation:none;width:100%}}
 </style>
-<div id="root"><div id="boot">${generica || !store.logo ? '<div class="mark">🎂</div>' : `<img src="${esc(store.logo.replace(/^\//, ''))}" alt="">`}<p>Preparando a demonstração…</p><div class="bar"><i></i></div></div></div>
+<div id="root"><div id="boot">${generica || !store.logo ? '<div class="mark">🎂</div>' : `<img src="${esc(store.logo.replace(/^\//, ''))}" alt="">`}<p>${soCardapio ? 'Abrindo o cardápio…' : 'Preparando a demonstração…'}</p><div class="bar"><i></i></div></div></div>
 <script src="${SQLJS}"></script>
 <script>${safe(backend, 'script')}</script>
 <script>${safe(app, 'script')}</script>
 `;
 writeFileSync(join(out, 'index.html'), page);
+// publicado como página estática (Vercel): fora das buscas
+if (soCardapio) writeFileSync(join(out, 'vercel.json'), JSON.stringify({ headers: [{ source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] }, null, 2));
 
 // fotos dos produtos, logo e ícones da loja
 mkdirSync(join(out, 'img', 'produtos'), { recursive: true });
