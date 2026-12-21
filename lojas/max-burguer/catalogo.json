@@ -13,7 +13,107 @@
       "price": 32.0
      }
     ],
-    "featured": true
+    "featured": true,
+    "option_groups": [
+     {
+      "name": "Ponto da carne dos lanches",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 7,
+      "options": [
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Combo 2",
@@ -37,7 +137,107 @@
       "price": 38.0
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne dos lanches",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 7,
+      "options": [
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Combo 4",
@@ -49,7 +249,107 @@
       "price": 45.0
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne dos lanches",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 7,
+      "options": [
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Combo 5",
@@ -61,7 +361,107 @@
       "price": 50.0
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne dos lanches",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 7,
+      "options": [
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Combo 6",
@@ -73,7 +473,107 @@
       "price": 54.0
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne dos lanches",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 7,
+      "options": [
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Combo 7",
@@ -85,7 +585,107 @@
       "price": 56.0
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne dos lanches",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 7,
+      "options": [
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Combo 8",
@@ -97,7 +697,107 @@
       "price": 70.0
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne dos lanches",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 7,
+      "options": [
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Combo 9",
@@ -109,7 +809,107 @@
       "price": 35.0
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne dos lanches",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 7,
+      "options": [
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Combo 10",
@@ -121,7 +921,107 @@
       "price": 54.0
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne dos lanches",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 7,
+      "options": [
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Combo 11",
@@ -133,7 +1033,107 @@
       "price": 84.0
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne dos lanches",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 7,
+      "options": [
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Combo 12",
@@ -147,6 +1147,25 @@
     ],
     "featured": false,
     "option_groups": [
+     {
+      "name": "Ponto da carne dos lanches",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
      {
       "name": "Sabor do 1º pastel",
       "min": 1,
@@ -184,6 +1203,85 @@
         "price": 0
        }
       ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 7,
+      "options": [
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
      }
     ]
    }
@@ -203,7 +1301,99 @@
       "price": 15.99
      }
     ],
-    "featured": true
+    "featured": true,
+    "option_groups": [
+     {
+      "name": "Ponto da carne",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 5,
+      "options": [
+       {
+        "name": "Sem queijo muçarela",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Salada Max",
@@ -215,7 +1405,115 @@
       "price": 19.99
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 9,
+      "options": [
+       {
+        "name": "Sem queijo coalho",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem molho",
+        "price": 0
+       },
+       {
+        "name": "Sem cheddar",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Max Tudão",
@@ -227,7 +1525,115 @@
       "price": 24.99
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 9,
+      "options": [
+       {
+        "name": "Sem queijo muçarela",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem calabresa",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese verde",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Max Tudão Duplo",
@@ -240,7 +1646,115 @@
      }
     ],
     "featured": false,
-    "price_on_request": true
+    "price_on_request": true,
+    "option_groups": [
+     {
+      "name": "Ponto da carne",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 9,
+      "options": [
+       {
+        "name": "Sem queijo muçarela",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem calabresa",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese verde",
+        "price": 0
+       },
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Hambúrguer extra",
+        "price": 5.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -258,7 +1772,115 @@
       "price": 26.99
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 8,
+      "options": [
+       {
+        "name": "Sem calabresa",
+        "price": 0
+       },
+       {
+        "name": "Sem queijo cheddar",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem molho especial",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Blend de carne 120 g extra",
+        "price": 8.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Charque",
+        "price": 5.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Max Bacon",
@@ -270,7 +1892,115 @@
       "price": 27.99
      }
     ],
-    "featured": true
+    "featured": true,
+    "option_groups": [
+     {
+      "name": "Ponto da carne",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 8,
+      "options": [
+       {
+        "name": "Sem bacon",
+        "price": 0
+       },
+       {
+        "name": "Sem queijo muçarela",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem molho cheddar",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Blend de carne 120 g extra",
+        "price": 8.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Charque",
+        "price": 5.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Max de Charque",
@@ -282,7 +2012,115 @@
       "price": 27.99
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 8,
+      "options": [
+       {
+        "name": "Sem charque",
+        "price": 0
+       },
+       {
+        "name": "Sem queijo muçarela",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem catchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       },
+       {
+        "name": "Sem molho cheddar",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Blend de carne 120 g extra",
+        "price": 8.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Charque",
+        "price": 5.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Max de Charque Duplo",
@@ -294,7 +2132,99 @@
       "price": 33.99
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 4,
+      "options": [
+       {
+        "name": "Sem queijo muçarela",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Blend de carne 120 g extra",
+        "price": 8.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Charque",
+        "price": 5.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Max de Frango",
@@ -314,7 +2244,99 @@
       "price": 37.99
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 4,
+      "options": [
+       {
+        "name": "Sem queijo muçarela",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       },
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Blend de carne 120 g extra",
+        "price": 8.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Charque",
+        "price": 5.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Max Fitness Completo",
@@ -326,7 +2348,84 @@
       "price": 23.99
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 6,
+      "options": [
+       {
+        "name": "Sem ovo",
+        "price": 0
+       },
+       {
+        "name": "Sem queijo muçarela",
+        "price": 0
+       },
+       {
+        "name": "Sem molho verde",
+        "price": 0
+       },
+       {
+        "name": "Sem tomate",
+        "price": 0
+       },
+       {
+        "name": "Sem cebola",
+        "price": 0
+       },
+       {
+        "name": "Sem alface",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Charque",
+        "price": 5.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -344,7 +2443,95 @@
       "price": 29.99
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Ponto da carne",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Ao ponto",
+        "price": 0
+       },
+       {
+        "name": "Ao ponto para bem passado",
+        "price": 0
+       },
+       {
+        "name": "Bem passado",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 3,
+      "options": [
+       {
+        "name": "Sem queijo coalho",
+        "price": 0
+       },
+       {
+        "name": "Sem bacon",
+        "price": 0
+       },
+       {
+        "name": "Sem doce de leite",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Blend de carne 120 g extra",
+        "price": 8.0
+       },
+       {
+        "name": "Queijo muçarela",
+        "price": 3.0
+       },
+       {
+        "name": "Queijo coalho",
+        "price": 3.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Charque",
+        "price": 5.0
+       },
+       {
+        "name": "Ovo",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Batata Doce",
@@ -431,7 +2618,48 @@
       "price": 14.99
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 2,
+      "options": [
+       {
+        "name": "Sem queijo ralado",
+        "price": 0
+       },
+       {
+        "name": "Sem sal",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Fritas simples com ketchup e maionese",
@@ -447,7 +2675,52 @@
       "price": 15.99
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 3,
+      "options": [
+       {
+        "name": "Sem queijo ralado",
+        "price": 0
+       },
+       {
+        "name": "Sem ketchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Fritas recheada de calabresa",
@@ -463,7 +2736,56 @@
       "price": 23.0
      }
     ],
-    "featured": true
+    "featured": true,
+    "option_groups": [
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 4,
+      "options": [
+       {
+        "name": "Sem cheddar",
+        "price": 0
+       },
+       {
+        "name": "Sem queijo ralado",
+        "price": 0
+       },
+       {
+        "name": "Sem ketchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Fritas recheada de frango",
@@ -479,7 +2801,56 @@
       "price": 23.0
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 4,
+      "options": [
+       {
+        "name": "Sem cheddar",
+        "price": 0
+       },
+       {
+        "name": "Sem queijo ralado",
+        "price": 0
+       },
+       {
+        "name": "Sem ketchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Fritas recheada de bacon",
@@ -495,7 +2866,56 @@
       "price": 23.0
      }
     ],
-    "featured": false
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 4,
+      "options": [
+       {
+        "name": "Sem cheddar",
+        "price": 0
+       },
+       {
+        "name": "Sem queijo ralado",
+        "price": 0
+       },
+       {
+        "name": "Sem ketchup",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Calabresa",
+        "price": 3.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1025,6 +3445,34 @@
         "price": 0
        }
       ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Salsicha extra",
+        "price": 2.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Batata palha extra",
+        "price": 2.0
+       }
+      ]
      }
     ]
    },
@@ -1070,6 +3518,49 @@
         "price": 0
        }
       ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 2,
+      "options": [
+       {
+        "name": "Sem frango",
+        "price": 0
+       },
+       {
+        "name": "Sem calabresa",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Salsicha extra",
+        "price": 2.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Batata palha extra",
+        "price": 2.0
+       }
+      ]
      }
     ]
    },
@@ -1113,6 +3604,57 @@
        {
         "name": "Milho verde",
         "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Tirar algum ingrediente?",
+      "min": 0,
+      "max": 4,
+      "options": [
+       {
+        "name": "Sem frango",
+        "price": 0
+       },
+       {
+        "name": "Sem calabresa",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese verde",
+        "price": 0
+       },
+       {
+        "name": "Sem maionese grill",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 6,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Salsicha extra",
+        "price": 2.0
+       },
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Catupiry",
+        "price": 3.0
+       },
+       {
+        "name": "Bacon",
+        "price": 4.0
+       },
+       {
+        "name": "Batata palha extra",
+        "price": 2.0
        }
       ]
      }
