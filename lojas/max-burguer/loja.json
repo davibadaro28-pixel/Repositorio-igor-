@@ -1,0 +1,865 @@
+{
+  "_fonte": "Cardápio, preços, fotos e logo tirados das artes do cardápio da Max Burguer (Instagram @maxburguer01) em 21/12/2026. As fotos são as das artes, que já trazem \"imagem ilustrativa\"; a foto do suco é da loja de demonstração. Endereço, WhatsApp, horários, bairros e taxas de entrega, insumos e custos são exemplos: confirmar com a loja. Confirmar também: preço do Max Tudão Duplo (cortado na arte, ficou \"preço a consultar\"), Max de Charque Duplo (R$ 33,99, lido na borda da arte) e Fritas recheadas de bacon (R$ 19,00 / R$ 23,00, lidos na borda da arte).",
+  "segment": "hamburgueria",
+  "store": {
+    "name": "Max Burguer",
+    "tagline": "Hambúrguer artesanal",
+    "slogan": "Hambúrguer, pastel, coxinha e batata recheada. Do jeito que você ama.",
+    "whatsapp": "",
+    "phone": "",
+    "instagram": "maxburguer01",
+    "logo": "/img/logo.webp",
+    "address": "",
+    "hours": {
+      "sunday": {
+        "active": true,
+        "open": "18:00",
+        "close": "23:30"
+      },
+      "monday": {
+        "active": true,
+        "open": "18:00",
+        "close": "23:30"
+      },
+      "tuesday": {
+        "active": true,
+        "open": "18:00",
+        "close": "23:30"
+      },
+      "wednesday": {
+        "active": true,
+        "open": "18:00",
+        "close": "23:30"
+      },
+      "thursday": {
+        "active": true,
+        "open": "18:00",
+        "close": "23:30"
+      },
+      "friday": {
+        "active": true,
+        "open": "18:00",
+        "close": "23:30"
+      },
+      "saturday": {
+        "active": true,
+        "open": "18:00",
+        "close": "23:30"
+      }
+    },
+    "scheduling_enabled": false,
+    "prep_time_min": 25,
+    "delivery_time_min": 45,
+    "theme": {
+      "color": "#e4501b",
+      "font": "impacto",
+      "style": "onda",
+      "bg": "#fbf1e4"
+    }
+  },
+  "payment_methods_off": [
+    "va"
+  ],
+  "fiscal": {
+    "razao_social": "Max Burguer",
+    "cnpj": ""
+  },
+  "zones": [
+    [
+      "Centro",
+      500
+    ],
+    [
+      "Vila Nova",
+      500
+    ],
+    [
+      "Jardim das Flores",
+      600
+    ],
+    [
+      "Vila Esperança",
+      600
+    ],
+    [
+      "Parque das Árvores",
+      700
+    ],
+    [
+      "Jardim América",
+      700
+    ],
+    [
+      "Vila Industrial",
+      800
+    ],
+    [
+      "Bela Vista",
+      800
+    ],
+    [
+      "Jardim Primavera",
+      900
+    ],
+    [
+      "Residencial Sol Nascente",
+      1000
+    ]
+  ],
+  "fin_categories": [
+    [
+      "Vendas",
+      "receita"
+    ],
+    [
+      "Eventos e aniversários",
+      "receita"
+    ],
+    [
+      "Outras receitas",
+      "receita"
+    ],
+    [
+      "Insumos e matéria-prima",
+      "despesa"
+    ],
+    [
+      "Embalagens",
+      "despesa"
+    ],
+    [
+      "Aluguel",
+      "despesa"
+    ],
+    [
+      "Energia elétrica",
+      "despesa"
+    ],
+    [
+      "Água",
+      "despesa"
+    ],
+    [
+      "Gás",
+      "despesa"
+    ],
+    [
+      "Internet e telefone",
+      "despesa"
+    ],
+    [
+      "Salários e encargos",
+      "despesa"
+    ],
+    [
+      "Pró-labore",
+      "despesa"
+    ],
+    [
+      "Impostos (DAS)",
+      "despesa"
+    ],
+    [
+      "Taxas de cartão e apps",
+      "despesa"
+    ],
+    [
+      "Marketing",
+      "despesa"
+    ],
+    [
+      "Manutenção e equipamentos",
+      "despesa"
+    ],
+    [
+      "Entregadores",
+      "despesa"
+    ],
+    [
+      "Outras despesas",
+      "despesa"
+    ]
+  ],
+  "ingredients": [
+    [
+      "Pão de hambúrguer",
+      "un",
+      110
+    ],
+    [
+      "Hambúrguer bovino",
+      "un",
+      330
+    ],
+    [
+      "Blend bovino 120 g",
+      "un",
+      640
+    ],
+    [
+      "Blend 130 g",
+      "un",
+      690
+    ],
+    [
+      "Frango desfiado",
+      "g",
+      3.2
+    ],
+    [
+      "Frango empanado",
+      "un",
+      420
+    ],
+    [
+      "Calabresa",
+      "g",
+      3.0
+    ],
+    [
+      "Charque",
+      "g",
+      6.5
+    ],
+    [
+      "Bacon",
+      "g",
+      6.5
+    ],
+    [
+      "Queijo muçarela fatia",
+      "un",
+      65
+    ],
+    [
+      "Queijo coalho",
+      "g",
+      4.2
+    ],
+    [
+      "Queijo cheddar fatia",
+      "un",
+      75
+    ],
+    [
+      "Molho cheddar",
+      "g",
+      3.0
+    ],
+    [
+      "Queijo ralado",
+      "g",
+      5.0
+    ],
+    [
+      "Ovo",
+      "un",
+      70
+    ],
+    [
+      "Alface",
+      "g",
+      1.2
+    ],
+    [
+      "Tomate",
+      "g",
+      0.9
+    ],
+    [
+      "Cebola",
+      "g",
+      0.6
+    ],
+    [
+      "Molho verde",
+      "g",
+      1.6
+    ],
+    [
+      "Maionese",
+      "g",
+      1.5
+    ],
+    [
+      "Catchup",
+      "g",
+      1.4
+    ],
+    [
+      "Doce de leite",
+      "g",
+      3.0
+    ],
+    [
+      "Nutella",
+      "g",
+      7.0
+    ],
+    [
+      "Massa de pastel",
+      "un",
+      90
+    ],
+    [
+      "Coxinha de frango",
+      "un",
+      250
+    ],
+    [
+      "Coxinha de frango com catupiry",
+      "un",
+      280
+    ],
+    [
+      "Coxinha de charque",
+      "un",
+      360
+    ],
+    [
+      "Salsicha",
+      "un",
+      90
+    ],
+    [
+      "Pão de cachorro-quente",
+      "un",
+      60
+    ],
+    [
+      "Batata congelada",
+      "g",
+      1.4
+    ],
+    [
+      "Batata palha",
+      "g",
+      3.0
+    ],
+    [
+      "Polpa de fruta",
+      "un",
+      150
+    ],
+    [
+      "Guaraná Antarctica 200 ml",
+      "un",
+      220
+    ],
+    [
+      "Guaraná Antarctica 1 L",
+      "un",
+      650
+    ],
+    [
+      "Coca-Cola 1 L",
+      "un",
+      700
+    ],
+    [
+      "Refrigerante lata 350 ml",
+      "un",
+      330
+    ],
+    [
+      "Embalagem de lanche",
+      "un",
+      90
+    ],
+    [
+      "Embalagem de batata",
+      "un",
+      45
+    ],
+    [
+      "Embalagem de pastel",
+      "un",
+      40
+    ]
+  ],
+  "recipes": {
+    "Simples Max": [
+      [
+        "Pão de hambúrguer",
+        1
+      ],
+      [
+        "Maionese",
+        15
+      ],
+      [
+        "Catchup",
+        10
+      ],
+      [
+        "Embalagem de lanche",
+        1
+      ],
+      [
+        "Hambúrguer bovino",
+        1
+      ],
+      [
+        "Queijo muçarela fatia",
+        1
+      ],
+      [
+        "Molho verde",
+        15
+      ],
+      [
+        "Ovo",
+        1
+      ]
+    ],
+    "Salada Max": [
+      [
+        "Pão de hambúrguer",
+        1
+      ],
+      [
+        "Maionese",
+        15
+      ],
+      [
+        "Catchup",
+        10
+      ],
+      [
+        "Embalagem de lanche",
+        1
+      ],
+      [
+        "Hambúrguer bovino",
+        1
+      ],
+      [
+        "Queijo coalho",
+        25
+      ],
+      [
+        "Alface",
+        15
+      ],
+      [
+        "Cebola",
+        10
+      ],
+      [
+        "Tomate",
+        20
+      ],
+      [
+        "Molho cheddar",
+        20
+      ],
+      [
+        "Ovo",
+        1
+      ]
+    ],
+    "Max Tudão": [
+      [
+        "Pão de hambúrguer",
+        1
+      ],
+      [
+        "Maionese",
+        15
+      ],
+      [
+        "Catchup",
+        10
+      ],
+      [
+        "Embalagem de lanche",
+        1
+      ],
+      [
+        "Hambúrguer bovino",
+        1
+      ],
+      [
+        "Queijo muçarela fatia",
+        1
+      ],
+      [
+        "Alface",
+        15
+      ],
+      [
+        "Cebola",
+        10
+      ],
+      [
+        "Tomate",
+        20
+      ],
+      [
+        "Calabresa",
+        40
+      ],
+      [
+        "Molho verde",
+        15
+      ],
+      [
+        "Ovo",
+        1
+      ]
+    ],
+    "Calabresa Max": [
+      [
+        "Pão de hambúrguer",
+        1
+      ],
+      [
+        "Maionese",
+        15
+      ],
+      [
+        "Catchup",
+        10
+      ],
+      [
+        "Embalagem de lanche",
+        1
+      ],
+      [
+        "Blend bovino 120 g",
+        1
+      ],
+      [
+        "Calabresa",
+        40
+      ],
+      [
+        "Queijo cheddar fatia",
+        1
+      ],
+      [
+        "Alface",
+        15
+      ],
+      [
+        "Cebola",
+        10
+      ],
+      [
+        "Tomate",
+        20
+      ]
+    ],
+    "Max Bacon": [
+      [
+        "Pão de hambúrguer",
+        1
+      ],
+      [
+        "Maionese",
+        15
+      ],
+      [
+        "Catchup",
+        10
+      ],
+      [
+        "Embalagem de lanche",
+        1
+      ],
+      [
+        "Blend bovino 120 g",
+        1
+      ],
+      [
+        "Bacon",
+        35
+      ],
+      [
+        "Queijo muçarela fatia",
+        1
+      ],
+      [
+        "Alface",
+        15
+      ],
+      [
+        "Cebola",
+        10
+      ],
+      [
+        "Tomate",
+        20
+      ],
+      [
+        "Molho cheddar",
+        20
+      ],
+      [
+        "Molho verde",
+        15
+      ]
+    ],
+    "Max de Charque": [
+      [
+        "Pão de hambúrguer",
+        1
+      ],
+      [
+        "Maionese",
+        15
+      ],
+      [
+        "Catchup",
+        10
+      ],
+      [
+        "Embalagem de lanche",
+        1
+      ],
+      [
+        "Blend bovino 120 g",
+        1
+      ],
+      [
+        "Charque",
+        40
+      ],
+      [
+        "Queijo muçarela fatia",
+        1
+      ],
+      [
+        "Alface",
+        15
+      ],
+      [
+        "Cebola",
+        10
+      ],
+      [
+        "Tomate",
+        20
+      ],
+      [
+        "Molho cheddar",
+        20
+      ]
+    ],
+    "Max Doce de Leite": [
+      [
+        "Pão de hambúrguer",
+        1
+      ],
+      [
+        "Maionese",
+        15
+      ],
+      [
+        "Catchup",
+        10
+      ],
+      [
+        "Embalagem de lanche",
+        1
+      ],
+      [
+        "Blend bovino 120 g",
+        1
+      ],
+      [
+        "Queijo coalho",
+        25
+      ],
+      [
+        "Bacon",
+        30
+      ],
+      [
+        "Doce de leite",
+        30
+      ]
+    ],
+    "Max Fitness Completo": [
+      [
+        "Pão de hambúrguer",
+        1
+      ],
+      [
+        "Maionese",
+        15
+      ],
+      [
+        "Catchup",
+        10
+      ],
+      [
+        "Embalagem de lanche",
+        1
+      ],
+      [
+        "Frango empanado",
+        1
+      ],
+      [
+        "Ovo",
+        1
+      ],
+      [
+        "Queijo muçarela fatia",
+        1
+      ],
+      [
+        "Molho verde",
+        15
+      ],
+      [
+        "Tomate",
+        20
+      ],
+      [
+        "Cebola",
+        10
+      ],
+      [
+        "Alface",
+        15
+      ]
+    ],
+    "Coxinha de frango": [
+      [
+        "Coxinha de frango",
+        1
+      ]
+    ],
+    "Coxinha de frango com catupiry": [
+      [
+        "Coxinha de frango com catupiry",
+        1
+      ]
+    ],
+    "Coxinha de charque": [
+      [
+        "Coxinha de charque",
+        1
+      ]
+    ],
+    "Cachorro-quente": [
+      [
+        "Pão de cachorro-quente",
+        1
+      ],
+      [
+        "Salsicha",
+        1
+      ],
+      [
+        "Batata palha",
+        15
+      ],
+      [
+        "Catchup",
+        10
+      ],
+      [
+        "Maionese",
+        10
+      ]
+    ],
+    "Pastel de 3 sabores": [
+      [
+        "Massa de pastel",
+        1
+      ],
+      [
+        "Frango desfiado",
+        30
+      ],
+      [
+        "Calabresa",
+        30
+      ],
+      [
+        "Hambúrguer bovino",
+        0.3
+      ],
+      [
+        "Embalagem de pastel",
+        1
+      ]
+    ]
+  },
+  "low_stock": [
+    "Pão de hambúrguer",
+    "Massa de pastel",
+    "Batata congelada"
+  ],
+  "ncm": {
+    "byName": [
+      [
+        "água",
+        "22011000",
+        "revenda_st"
+      ],
+      [
+        "coca|fanta|guaraná|pepsi|sprite|refrigerante",
+        "22021000",
+        "revenda_st"
+      ],
+      [
+        "tampico|limoneto",
+        "22029900",
+        "revenda_st"
+      ],
+      [
+        "suco|poncheira",
+        "22029900"
+      ],
+      [
+        "molho",
+        "21039099"
+      ],
+      [
+        "pudim",
+        "21069090"
+      ]
+    ],
+    "byCategory": {
+      "Combos": "21069090",
+      "Hambúrguer tradicional": "21069090",
+      "Hambúrguer artesanal": "21069090",
+      "Agridoce": "21069090",
+      "Batata frita": "20041000",
+      "Pastel frito": "19022000",
+      "Coxinhas": "19022000",
+      "Cachorro-quente": "16010000",
+      "Molhos": "21039099",
+      "Bebidas": "22029900",
+      "Sucos naturais": "22029900"
+    }
+  },
+  "demo": {
+    "razao_social": "Max Burguer",
+    "streets": [
+      "Rua das Palmeiras",
+      "Av. Brasil",
+      "Rua São José",
+      "Rua XV de Novembro",
+      "Av. Central",
+      "Rua dos Ipês",
+      "Rua Sete de Setembro",
+      "Av. das Nações",
+      "Rua Santa Rita",
+      "Rua Bela Vista"
+    ],
+    "notas": [
+      "Sem cebola, por favor",
+      "Capricha no molho",
+      "Carne bem passada",
+      "Sem picles",
+      "Mandar sachê de ketchup",
+      "Tocar o interfone 12"
+    ],
+    "apps": false
+  }
+}

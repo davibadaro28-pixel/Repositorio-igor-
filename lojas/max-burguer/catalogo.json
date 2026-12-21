@@ -1,0 +1,1420 @@
+[
+ {
+  "name": "Combos",
+  "section": "Combos",
+  "products": [
+   {
+    "name": "Combo 1",
+    "description": "Salada Max, 1 coxinha de frango e 2 Guaraná Antarctica 250 ml.",
+    "image": "/img/produtos/combo-1.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 32.0
+     }
+    ],
+    "featured": true
+   },
+   {
+    "name": "Combo 2",
+    "description": "2 pastéis fritos de 3 sabores (frango, carne e calabresa) e 2 Guaraná Antarctica 250 ml.",
+    "image": "/img/produtos/combo-2.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 34.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Combo 3",
+    "description": "1 Simples Max, 1 pastel de 3 sabores (frango, carne e calabresa) e 1 Guaraná Antarctica 1 L.",
+    "image": "/img/produtos/combo-3.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 38.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Combo 4",
+    "description": "1 Triplo Queijo Max, 1 batata frita (M) com ketchup, maionese e queijo ralado e 1 Guaraná Antarctica 1 L.",
+    "image": "/img/produtos/combo-4.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 45.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Combo 5",
+    "description": "3 Simples Max e 1 Guaraná Antarctica 1 L.",
+    "image": "/img/produtos/combo-5.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 50.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Combo 6",
+    "description": "2 Max Tudão e 1 Guaraná Antarctica 1 L.",
+    "image": "/img/produtos/combo-6.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 54.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Combo 7",
+    "description": "2 Triplo Queijo Max e 1 Coca-Cola 1 L.",
+    "image": "/img/produtos/combo-7.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 56.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Combo 8",
+    "description": "1 Simples Max, 1 Salada Max, 1 Max Tudão e 1 Coca-Cola 1 L.",
+    "image": "/img/produtos/combo-8.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 70.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Combo 9",
+    "description": "Triplo Queijo Max, 1 coxinha de frango e 2 Guaraná Antarctica 200 ml.",
+    "image": "/img/produtos/combo-9.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 35.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Combo 10",
+    "description": "Triplo Queijo Max, Max Bacon e 2 Guaraná Antarctica 200 ml.",
+    "image": "/img/produtos/combo-10.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 54.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Combo 11",
+    "description": "Triplo Queijo Max, Max Bacon, Calabresa Max e 1 Guaraná Antarctica 1 L.",
+    "image": "/img/produtos/combo-11.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 84.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Combo 12",
+    "description": "Max Bacon, Max de Charque, 2 pastéis de 1 sabor e 1 Coca-Cola 1 L.",
+    "image": "/img/produtos/combo-12.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 90.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Sabor do 1º pastel",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Carne",
+        "price": 0
+       },
+       {
+        "name": "Frango",
+        "price": 0
+       },
+       {
+        "name": "Calabresa",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Sabor do 2º pastel",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Carne",
+        "price": 0
+       },
+       {
+        "name": "Frango",
+        "price": 0
+       },
+       {
+        "name": "Calabresa",
+        "price": 0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hambúrguer tradicional",
+  "section": "Lanches",
+  "products": [
+   {
+    "name": "Simples Max",
+    "description": "Pão, hambúrguer, queijo muçarela, molho verde, ovo, catchup e maionese.",
+    "image": "/img/produtos/simples-max.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 15.99
+     }
+    ],
+    "featured": true
+   },
+   {
+    "name": "Salada Max",
+    "description": "Pão, hambúrguer, queijo coalho, alface, cebola, tomate, molho, cheddar, ovo, catchup e maionese.",
+    "image": "/img/produtos/salada-max.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 19.99
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Max Tudão",
+    "description": "Pão, hambúrguer, queijo muçarela, alface, cebola, tomate, calabresa, maionese verde, ovo, catchup e maionese.",
+    "image": "/img/produtos/max-tudao.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 24.99
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Max Tudão Duplo",
+    "description": "Pão, 2 hambúrgueres, queijo muçarela, alface, cebola, tomate, calabresa, maionese verde, ovo, catchup e maionese.",
+    "image": "/img/produtos/max-tudao-duplo.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 0
+     }
+    ],
+    "featured": false,
+    "price_on_request": true
+   }
+  ]
+ },
+ {
+  "name": "Hambúrguer artesanal",
+  "section": "Lanches",
+  "products": [
+   {
+    "name": "Calabresa Max",
+    "description": "Pão, blend de carne bovina 120 g, calabresa, queijo cheddar, alface, cebola, tomate, molho especial, catchup e maionese.",
+    "image": "/img/produtos/calabresa-max.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 26.99
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Max Bacon",
+    "description": "Pão, blend de carne bovina 120 g, bacon, queijo muçarela, alface, cebola, tomate, molho cheddar, catchup e maionese verde.",
+    "image": "/img/produtos/max-bacon.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 27.99
+     }
+    ],
+    "featured": true
+   },
+   {
+    "name": "Max de Charque",
+    "description": "Pão, blend de carne bovina 120 g, charque, queijo muçarela, alface, cebola, tomate, catchup, maionese e molho cheddar.",
+    "image": "/img/produtos/max-de-charque.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 27.99
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Max de Charque Duplo",
+    "description": "Pão, 2 blends de carne bovina 120 g, charque, picanha, queijo muçarela, alface, cebola e tomate.",
+    "image": "/img/produtos/max-de-charque-duplo.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 33.99
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Max de Frango",
+    "description": "Pão, blend de carne 130 g, frango, queijo muçarela, alface, cebola e tomate.",
+    "image": "/img/produtos/max-de-frango.webp",
+    "variants": [
+     {
+      "name": "Simples",
+      "price": 26.99
+     },
+     {
+      "name": "Duplo",
+      "price": 31.99
+     },
+     {
+      "name": "Triplo",
+      "price": 37.99
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Max Fitness Completo",
+    "description": "Pão, empanado de frango, ovo, queijo muçarela, molho verde, tomate, cebola e alface.",
+    "image": "/img/produtos/max-fitness-completo.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 23.99
+     }
+    ],
+    "featured": false
+   }
+  ]
+ },
+ {
+  "name": "Agridoce",
+  "section": "Lanches",
+  "products": [
+   {
+    "name": "Max Doce de Leite",
+    "description": "Pão, blend de carne bovina 120 g, queijo coalho, bacon e doce de leite.",
+    "image": "/img/produtos/max-doce-de-leite.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 29.99
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Batata Doce",
+    "description": "Batata frita recheada com Nutella.",
+    "image": "/img/produtos/batata-doce-nutella.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 29.99
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Pastel com borda doce de goiabada",
+    "description": "Pastel frito com borda doce de goiabada com queijo coalho.",
+    "image": "/img/produtos/pastel-borda-doce.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 15.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Pastel com borda doce",
+    "description": "Pastel frito com borda doce de Nutella ou doce de leite.",
+    "image": "/img/produtos/pastel-borda-doce.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 20.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Recheio da borda",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Nutella",
+        "price": 0
+       },
+       {
+        "name": "Doce de leite",
+        "price": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Pudim",
+    "description": "Pudim de leite.",
+    "image": "/img/produtos/pudim.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 9.99
+     }
+    ],
+    "featured": false
+   }
+  ]
+ },
+ {
+  "name": "Batata frita",
+  "section": "Para acompanhar",
+  "products": [
+   {
+    "name": "Fritas simples",
+    "description": "Batata frita com queijo ralado e sal.",
+    "image": "/img/produtos/fritas-simples.webp",
+    "variants": [
+     {
+      "name": "M",
+      "price": 10.99
+     },
+     {
+      "name": "G",
+      "price": 14.99
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Fritas simples com ketchup e maionese",
+    "description": "Batata frita com queijo ralado, sal, ketchup e maionese.",
+    "image": "/img/produtos/fritas-simples.webp",
+    "variants": [
+     {
+      "name": "M",
+      "price": 11.99
+     },
+     {
+      "name": "G",
+      "price": 15.99
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Fritas recheada de calabresa",
+    "description": "Calabresa, cheddar, queijo ralado, ketchup e maionese.",
+    "image": "/img/produtos/fritas-calabresa.webp",
+    "variants": [
+     {
+      "name": "M",
+      "price": 19.0
+     },
+     {
+      "name": "G",
+      "price": 23.0
+     }
+    ],
+    "featured": true
+   },
+   {
+    "name": "Fritas recheada de frango",
+    "description": "Frango, cheddar, queijo ralado, ketchup e maionese.",
+    "image": "/img/produtos/fritas-frango.webp",
+    "variants": [
+     {
+      "name": "M",
+      "price": 19.0
+     },
+     {
+      "name": "G",
+      "price": 23.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Fritas recheada de bacon",
+    "description": "Bacon, cheddar, queijo ralado, ketchup e maionese.",
+    "image": "/img/produtos/fritas-bacon.webp",
+    "variants": [
+     {
+      "name": "M",
+      "price": 19.0
+     },
+     {
+      "name": "G",
+      "price": 23.0
+     }
+    ],
+    "featured": false
+   }
+  ]
+ },
+ {
+  "name": "Pastel frito",
+  "section": "Pastéis e salgados",
+  "products": [
+   {
+    "name": "Pastel de 1 sabor",
+    "description": "Carne, frango ou calabresa.",
+    "image": "/img/produtos/pastel.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 11.99
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Sabor",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Carne",
+        "price": 0
+       },
+       {
+        "name": "Frango",
+        "price": 0
+       },
+       {
+        "name": "Calabresa",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Acompanhamentos (grátis)",
+      "min": 0,
+      "max": 6,
+      "options": [
+       {
+        "name": "Ketchup",
+        "price": 0
+       },
+       {
+        "name": "Maionese",
+        "price": 0
+       },
+       {
+        "name": "Ervilha",
+        "price": 0
+       },
+       {
+        "name": "Cebola",
+        "price": 0
+       },
+       {
+        "name": "Tomate",
+        "price": 0
+       },
+       {
+        "name": "Milho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 2,
+      "options": [
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Pastel de 3 sabores",
+    "description": "Carne, frango e calabresa.",
+    "image": "/img/produtos/pastel.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 15.99
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Acompanhamentos (grátis)",
+      "min": 0,
+      "max": 6,
+      "options": [
+       {
+        "name": "Ketchup",
+        "price": 0
+       },
+       {
+        "name": "Maionese",
+        "price": 0
+       },
+       {
+        "name": "Ervilha",
+        "price": 0
+       },
+       {
+        "name": "Cebola",
+        "price": 0
+       },
+       {
+        "name": "Tomate",
+        "price": 0
+       },
+       {
+        "name": "Milho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 2,
+      "options": [
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Pastel de 5 sabores",
+    "description": "Carne, frango, calabresa, charque e queijo coalho.",
+    "image": "/img/produtos/pastel-5-sabores.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 17.99
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Acompanhamentos (grátis)",
+      "min": 0,
+      "max": 6,
+      "options": [
+       {
+        "name": "Ketchup",
+        "price": 0
+       },
+       {
+        "name": "Maionese",
+        "price": 0
+       },
+       {
+        "name": "Ervilha",
+        "price": 0
+       },
+       {
+        "name": "Cebola",
+        "price": 0
+       },
+       {
+        "name": "Tomate",
+        "price": 0
+       },
+       {
+        "name": "Milho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 2,
+      "options": [
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Pastel de charque",
+    "description": "Só charque.",
+    "image": "/img/produtos/pastel-charque.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 16.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Acompanhamentos (grátis)",
+      "min": 0,
+      "max": 6,
+      "options": [
+       {
+        "name": "Ketchup",
+        "price": 0
+       },
+       {
+        "name": "Maionese",
+        "price": 0
+       },
+       {
+        "name": "Ervilha",
+        "price": 0
+       },
+       {
+        "name": "Cebola",
+        "price": 0
+       },
+       {
+        "name": "Tomate",
+        "price": 0
+       },
+       {
+        "name": "Milho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 2,
+      "options": [
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Pastel de queijo coalho",
+    "description": "Só queijo coalho.",
+    "image": "/img/produtos/pastel-charque.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 15.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Acompanhamentos (grátis)",
+      "min": 0,
+      "max": 6,
+      "options": [
+       {
+        "name": "Ketchup",
+        "price": 0
+       },
+       {
+        "name": "Maionese",
+        "price": 0
+       },
+       {
+        "name": "Ervilha",
+        "price": 0
+       },
+       {
+        "name": "Cebola",
+        "price": 0
+       },
+       {
+        "name": "Tomate",
+        "price": 0
+       },
+       {
+        "name": "Milho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 2,
+      "options": [
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Pastel de charque com queijo coalho",
+    "description": "Charque e queijo coalho.",
+    "image": "/img/produtos/pastel-charque.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 16.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Acompanhamentos (grátis)",
+      "min": 0,
+      "max": 6,
+      "options": [
+       {
+        "name": "Ketchup",
+        "price": 0
+       },
+       {
+        "name": "Maionese",
+        "price": 0
+       },
+       {
+        "name": "Ervilha",
+        "price": 0
+       },
+       {
+        "name": "Cebola",
+        "price": 0
+       },
+       {
+        "name": "Tomate",
+        "price": 0
+       },
+       {
+        "name": "Milho verde",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicionais",
+      "min": 0,
+      "max": 2,
+      "options": [
+       {
+        "name": "Cheddar",
+        "price": 2.0
+       },
+       {
+        "name": "Maionese caseira",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Pastel Gigante",
+    "description": "Carne, frango, calabresa, charque e queijo coalho.",
+    "image": "/img/produtos/pastel-gigante.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 34.0
+     }
+    ],
+    "featured": true,
+    "option_groups": [
+     {
+      "name": "Acompanhamentos (grátis)",
+      "min": 0,
+      "max": 8,
+      "options": [
+       {
+        "name": "Ketchup",
+        "price": 0
+       },
+       {
+        "name": "Maionese",
+        "price": 0
+       },
+       {
+        "name": "Ervilha",
+        "price": 0
+       },
+       {
+        "name": "Cebola",
+        "price": 0
+       },
+       {
+        "name": "Tomate",
+        "price": 0
+       },
+       {
+        "name": "Milho verde",
+        "price": 0
+       },
+       {
+        "name": "Cheddar",
+        "price": 0
+       },
+       {
+        "name": "Catupiry",
+        "price": 0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Coxinhas",
+  "section": "Pastéis e salgados",
+  "products": [
+   {
+    "name": "Coxinha de frango",
+    "description": "Coxinha de frango.",
+    "image": "/img/produtos/coxinha-frango.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 8.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Coxinha de frango com catupiry",
+    "description": "Coxinha de frango com catupiry.",
+    "image": "/img/produtos/coxinha-catupiry.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 8.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Coxinha de charque",
+    "description": "Coxinha de charque.",
+    "image": "/img/produtos/coxinha-charque.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 10.0
+     }
+    ],
+    "featured": false
+   }
+  ]
+ },
+ {
+  "name": "Cachorro-quente",
+  "section": "Pastéis e salgados",
+  "products": [
+   {
+    "name": "Cachorro-quente",
+    "description": "Cachorro-quente tradicional.",
+    "image": "/img/produtos/cachorro-quente.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 8.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Acompanhamentos (grátis)",
+      "min": 0,
+      "max": 6,
+      "options": [
+       {
+        "name": "Ketchup",
+        "price": 0
+       },
+       {
+        "name": "Maionese",
+        "price": 0
+       },
+       {
+        "name": "Ervilha",
+        "price": 0
+       },
+       {
+        "name": "Cebola",
+        "price": 0
+       },
+       {
+        "name": "Tomate",
+        "price": 0
+       },
+       {
+        "name": "Milho verde",
+        "price": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cachorro-quente completo",
+    "description": "Com frango e calabresa.",
+    "image": "/img/produtos/cachorro-quente.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 12.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Acompanhamentos (grátis)",
+      "min": 0,
+      "max": 6,
+      "options": [
+       {
+        "name": "Ketchup",
+        "price": 0
+       },
+       {
+        "name": "Maionese",
+        "price": 0
+       },
+       {
+        "name": "Ervilha",
+        "price": 0
+       },
+       {
+        "name": "Cebola",
+        "price": 0
+       },
+       {
+        "name": "Tomate",
+        "price": 0
+       },
+       {
+        "name": "Milho verde",
+        "price": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cachorro-quente completo de tudo",
+    "description": "Com frango, calabresa, maionese verde e maionese grill.",
+    "image": "/img/produtos/cachorro-quente.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 16.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Acompanhamentos (grátis)",
+      "min": 0,
+      "max": 6,
+      "options": [
+       {
+        "name": "Ketchup",
+        "price": 0
+       },
+       {
+        "name": "Maionese",
+        "price": 0
+       },
+       {
+        "name": "Ervilha",
+        "price": 0
+       },
+       {
+        "name": "Cebola",
+        "price": 0
+       },
+       {
+        "name": "Tomate",
+        "price": 0
+       },
+       {
+        "name": "Milho verde",
+        "price": 0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Molhos",
+  "section": "Para acompanhar",
+  "products": [
+   {
+    "name": "Porção de molho",
+    "description": "Unidade de cada porção.",
+    "image": "/img/produtos/molhos.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 3.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Molho",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Maionese verde",
+        "price": 0
+       },
+       {
+        "name": "Ketchup",
+        "price": 0
+       },
+       {
+        "name": "Barbecue",
+        "price": 0
+       },
+       {
+        "name": "Maionese",
+        "price": 0
+       },
+       {
+        "name": "Catupiry",
+        "price": 0
+       },
+       {
+        "name": "Maionese grill",
+        "price": 0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Bebidas",
+  "section": "Bebidas",
+  "products": [
+   {
+    "name": "Refrigerante lata 350 ml",
+    "description": "Sprite, Fanta Laranja, Guaraná Antarctica ou Coca-Cola.",
+    "image": "/img/produtos/latas.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 7.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Sabor",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Sprite",
+        "price": 0
+       },
+       {
+        "name": "Fanta Laranja",
+        "price": 0
+       },
+       {
+        "name": "Guaraná Antarctica",
+        "price": 0
+       },
+       {
+        "name": "Coca-Cola",
+        "price": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Coca-Cola",
+    "description": "Garrafa.",
+    "image": "/img/produtos/coca-cola.webp",
+    "variants": [
+     {
+      "name": "1 L",
+      "price": 12.0
+     },
+     {
+      "name": "1 L Zero",
+      "price": 12.0
+     },
+     {
+      "name": "1,5 L",
+      "price": 14.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Refrigerante 1 L ou 2 L",
+    "description": "Fanta, Guaraná Antarctica ou Pepsi.",
+    "image": "/img/produtos/refri-1l-2l.webp",
+    "variants": [
+     {
+      "name": "1 L",
+      "price": 12.0
+     },
+     {
+      "name": "2 L",
+      "price": 17.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Sabor",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Fanta",
+        "price": 0
+       },
+       {
+        "name": "Guaraná Antarctica",
+        "price": 0
+       },
+       {
+        "name": "Pepsi",
+        "price": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Água mineral 500 ml",
+    "description": "Sem gás ou com gás.",
+    "image": "/img/produtos/agua.webp",
+    "variants": [
+     {
+      "name": "Sem gás",
+      "price": 3.0
+     },
+     {
+      "name": "Com gás",
+      "price": 4.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "Tampico",
+    "description": "Suco Tampico.",
+    "image": "/img/produtos/tampico.webp",
+    "variants": [
+     {
+      "name": "250 ml",
+      "price": 3.5
+     },
+     {
+      "name": "450 ml",
+      "price": 7.0
+     }
+    ],
+    "featured": false
+   },
+   {
+    "name": "H2OH! Limoneto 350 ml",
+    "description": "Limoneto.",
+    "image": "/img/produtos/limoneto.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 7.0
+     }
+    ],
+    "featured": false
+   }
+  ]
+ },
+ {
+  "name": "Sucos naturais",
+  "section": "Bebidas",
+  "products": [
+   {
+    "name": "Suco natural 350 ml",
+    "description": "Graviola, cajá, acerola ou maracujá.",
+    "image": "/img/produtos/suco.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 7.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Sabor",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Graviola",
+        "price": 0
+       },
+       {
+        "name": "Cajá",
+        "price": 0
+       },
+       {
+        "name": "Acerola",
+        "price": 0
+       },
+       {
+        "name": "Maracujá",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicional",
+      "min": 0,
+      "max": 1,
+      "options": [
+       {
+        "name": "Leite",
+        "price": 2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Poncheira de suco 1 L",
+    "description": "Graviola, cajá, acerola ou maracujá.",
+    "image": "/img/produtos/suco.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 17.0
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Sabor",
+      "min": 1,
+      "max": 1,
+      "options": [
+       {
+        "name": "Graviola",
+        "price": 0
+       },
+       {
+        "name": "Cajá",
+        "price": 0
+       },
+       {
+        "name": "Acerola",
+        "price": 0
+       },
+       {
+        "name": "Maracujá",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Adicional",
+      "min": 0,
+      "max": 1,
+      "options": [
+       {
+        "name": "Leite",
+        "price": 2.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
