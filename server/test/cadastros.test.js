@@ -91,3 +91,23 @@ test('login: muitas senhas erradas para o mesmo login, de vários IPs, bloqueiam
   assert.equal((await api('/auth/login', { method: 'POST', token: null, body: { login: 'admin', password: 'admin123' } })).status, 200);
   assert.equal((await api('/auth/login', { method: 'POST', token: null, body: { login: 'naoexiste', password: 'x' } })).status, 401);
 });
+
+test('cupons: valor, validade e limite de usos coerentes', async () => {
+  const coupon = (b) => api('/coupons', { method: 'POST', body: { type: 'fixed', value: 500, ...b } });
+  assert.equal((await coupon({ code: 'ZERO', value: 0 })).status, 400, 'desconto fixo de R$ 0');
+  assert.equal((await coupon({ code: 'DATAS', starts_at: '2026-12-31', ends_at: '2026-12-01' })).status, 400);
+  assert.equal((await coupon({ code: 'NEG', max_uses: -3 })).status, 400, 'limite negativo deixava o cupom sempre esgotado');
+  const ok = await coupon({ code: 'ok5', max_uses: '' });
+  assert.equal(ok.status, 201, JSON.stringify(ok.data));
+  assert.equal(ok.data.max_uses, null, 'em branco = ilimitado');
+  assert.equal((await api('/coupons/9999', { method: 'PUT', body: { code: 'X', type: 'percent', value: 10 } })).status, 404);
+});
+
+test('alterar cadastro que não existe responde 404', async () => {
+  assert.equal((await api('/products/9999', { method: 'PATCH', body: { available: 0 } })).status, 404);
+  assert.equal((await api('/categories/9999', { method: 'PUT', body: { name: 'X' } })).status, 404);
+  assert.equal((await api('/zones/9999', { method: 'PUT', body: { name: 'X' } })).status, 404);
+  assert.equal((await api('/ingredients/9999', { method: 'PUT', body: { name: 'X' } })).status, 404);
+  assert.equal((await api('/users/9999', { method: 'PUT', body: { name: 'X', login: 'x', role: 'caixa' } })).status, 404);
+  assert.equal((await api('/customers/9999', { method: 'PUT', body: { name: 'X' } })).status, 404);
+});

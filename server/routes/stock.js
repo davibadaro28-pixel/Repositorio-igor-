@@ -28,6 +28,7 @@ r.post('/ingredients', stock, (req, res) => {
 });
 
 r.put('/ingredients/:id', stock, (req, res) => {
+  if (!get('SELECT 1 FROM ingredients WHERE id = ?', int(req.params.id))) fail(404, 'Insumo não encontrado');
   run('UPDATE ingredients SET name = ?, unit = ?, unit_cost = ?, min_qty = ?, supplier = ?, active = ? WHERE id = ?',
     ...fields(req.body), int(req.params.id));
   res.json(get('SELECT * FROM ingredients WHERE id = ?', int(req.params.id)));

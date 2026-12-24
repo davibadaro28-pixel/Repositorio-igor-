@@ -78,6 +78,7 @@ r.post('/customers', (req, res) => {
 
 r.put('/customers/:id', (req, res) => {
   const id = int(req.params.id);
+  if (!get('SELECT 1 FROM customers WHERE id = ?', id)) fail(404, 'Cliente não encontrado');
   const f = fields(req.body);
   if (f[1] && get('SELECT 1 FROM customers WHERE phone = ? AND id != ?', f[1], id)) fail(400, 'Já existe um cliente com este telefone');
   run(

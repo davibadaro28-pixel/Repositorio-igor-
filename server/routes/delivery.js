@@ -20,6 +20,7 @@ r.post('/zones', requireModule('entregas', 'configuracoes'), (req, res) => {
 });
 
 r.put('/zones/:id', requireModule('entregas', 'configuracoes'), (req, res) => {
+  if (!get('SELECT 1 FROM delivery_zones WHERE id = ?', int(req.params.id))) fail(404, 'Bairro não encontrado');
   run('UPDATE delivery_zones SET name = ?, fee_cents = ?, min_order_cents = ?, active = ? WHERE id = ?', ...zoneFields(req.body), int(req.params.id));
   res.json(get('SELECT * FROM delivery_zones WHERE id = ?', int(req.params.id)));
 });

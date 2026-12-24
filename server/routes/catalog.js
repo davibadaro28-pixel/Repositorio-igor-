@@ -22,6 +22,7 @@ r.post('/categories', write, (req, res) => {
 });
 
 r.put('/categories/:id', write, (req, res) => {
+  if (!get('SELECT 1 FROM categories WHERE id = ?', int(req.params.id))) fail(404, 'Categoria não encontrada');
   run('UPDATE categories SET name = ?, section = ?, active = ? WHERE id = ?',
     required(req.body.name, 'o nome'), str(req.body.section, 60), bool(req.body.active ?? 1), int(req.params.id));
   res.json(get('SELECT * FROM categories WHERE id = ?', int(req.params.id)));
@@ -164,6 +165,7 @@ r.put('/products/:id', write, (req, res) => {
 // Ligar/desligar rápido: disponível (esgotado), ativo, online, destaque
 r.patch('/products/:id', requireModule('produtos', 'pdv', 'cozinha'), (req, res) => {
   const id = int(req.params.id);
+  if (!get('SELECT 1 FROM products WHERE id = ?', id)) fail(404, 'Produto não encontrado');
   for (const field of ['available', 'active', 'online', 'featured']) {
     if (field in req.body) {
       if (field !== 'available' && !['admin', 'gerente'].includes(req.user.role)) fail(403, 'Sem permissão');

@@ -186,6 +186,7 @@ r.post('/users', requireModule('usuarios'), (req, res) => {
 
 r.put('/users/:id', requireModule('usuarios'), (req, res) => {
   const id = int(req.params.id);
+  if (!get('SELECT 1 FROM users WHERE id = ?', id)) fail(404, 'Usuário não encontrado');
   const f = userFields(req.body);
   if (get('SELECT 1 FROM users WHERE login = ? AND id != ?', f[1], id)) fail(400, 'Login já usado');
   if (id === req.user.id && (f[2] !== 'admin' || !f[5])) fail(400, 'Você não pode remover seu próprio acesso de administrador');
