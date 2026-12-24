@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { all, get, getSetting } from '../db.js';
 import { fail } from '../auth.js';
-import { createOrder, evaluateCoupon, hydrate, storeStatus } from '../services/orders.js';
+import { createOrder, deliveryAvailable, evaluateCoupon, hydrate, storeStatus } from '../services/orders.js';
 import { int } from '../util.js';
 
 const r = Router();
@@ -30,6 +30,8 @@ export function publicStore() {
   const store = getSetting('store');
   return {
     ...store,
+    // sem bairro cadastrado (e sem aceitar outros endereços) o cardápio oferece só a retirada
+    delivery_enabled: deliveryAvailable(store),
     status: storeStatus(store),
     payment_methods: getSetting('payment_methods', []).filter((m) => m.active && m.online).map(({ id, label }) => ({ id, label })),
     cpf_na_nota: !!getSetting('fiscal', {})?.enabled, // pede "CPF na nota" no checkout

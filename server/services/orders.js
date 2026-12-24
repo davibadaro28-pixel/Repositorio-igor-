@@ -30,16 +30,38 @@ export function variantCost(variantId) {
 
 // ---------- Loja aberta? ----------
 
-const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+export const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+export const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
+const minutes = (hhmm) => (HHMM.test(String(hhmm)) ? Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5)) : null);
+
+/** Expediente de um dia em minutos. Fechar às 00:00 é meia-noite; fechar antes de abrir passa da meia-noite (18:00 às 02:00). */
+function shift(day) {
+  if (!day?.active) return null;
+  const open = minutes(day.open);
+  let close = minutes(day.close);
+  if (open == null || close == null) return null;
+  if (close <= open) close += 24 * 60;
+  return { open, close };
+}
 
 export function storeStatus(store, at = now()) {
   if (!store.accepting_orders) return { open: false, reason: 'Pedidos pausados no momento' };
   const weekday = new Date(at.slice(0, 10) + 'T12:00:00Z').getUTCDay();
   const day = store.hours?.[DAYS[weekday]];
-  const hhmm = at.slice(11, 16);
-  if (!day || !day.active) return { open: false, reason: 'Fechado hoje' };
-  if (hhmm < day.open || hhmm >= day.close) return { open: false, reason: `Abrimos das ${day.open} às ${day.close}` };
-  return { open: true, closes_at: day.close };
+  const m = minutes(at.slice(11, 16));
+  const today = shift(day);
+  if (today && m >= today.open && m < today.close) return { open: true, closes_at: day.close };
+  // madrugada: ainda no expediente de ontem que passa da meia-noite
+  const prevDay = store.hours?.[DAYS[(weekday + 6) % 7]];
+  const prev = shift(prevDay);
+  if (prev && m < prev.close - 24 * 60) return { open: true, closes_at: prevDay.close };
+  if (!today) return { open: false, reason: 'Fechado hoje' };
+  return { open: false, reason: `Abrimos das ${day.open} às ${day.close}` };
+}
+
+/** Entrega pelo cardápio: ligada e com pelo menos um bairro atendido (ou aceitando qualquer endereço) */
+export function deliveryAvailable(store) {
+  return !!store.delivery_enabled && (!!store.allow_out_of_zone || !!get('SELECT 1 FROM delivery_zones WHERE active = 1 LIMIT 1'));
 }
 
 // ---------- Precificação do carrinho (sempre no servidor) ----------
@@ -269,7 +291,7 @@ function insertOrder(input, { user = null, publicMenu = false } = {}) {
   const type = input.type;
   if (!['entrega', 'retirada', 'balcao'].includes(type)) fail(400, 'Tipo de pedido inválido');
   if (publicMenu && type === 'balcao') fail(400, 'Tipo de pedido inválido');
-  if (publicMenu && type === 'entrega' && !store.delivery_enabled) fail(400, 'Delivery indisponível no momento');
+  if (publicMenu && type === 'entrega' && !deliveryAvailable(store)) fail(400, 'Delivery indisponível no momento');
   if (publicMenu && type === 'retirada' && !store.pickup_enabled) fail(400, 'Retirada indisponível no momento');
 
   const customer = input.customer || {};

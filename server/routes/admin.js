@@ -9,6 +9,7 @@ import {
 } from '../auth.js';
 import { subscribe } from '../realtime.js';
 import { fiscalConfig } from '../fiscal/service.js';
+import { DAYS, HHMM } from '../services/orders.js';
 import { rateLimit } from './public.js';
 import { bool, cents, int, required, str } from '../util.js';
 
@@ -62,6 +63,21 @@ function cleanTheme(theme, cur = {}) {
   };
 }
 
+const DAY_LABELS = { sunday: 'no domingo', monday: 'na segunda', tuesday: 'na terça', wednesday: 'na quarta', thursday: 'na quinta', friday: 'na sexta', saturday: 'no sábado' };
+/** Horário de funcionamento: os 7 dias com aberto/fechado e horas HH:MM (fechar 00:00 = meia-noite) */
+function cleanHours(hours, cur = {}) {
+  const src = hours && typeof hours === 'object' ? hours : cur;
+  const out = {};
+  for (const d of DAYS) {
+    const x = (src[d] && typeof src[d] === 'object' ? src[d] : cur[d]) || {};
+    const active = !!x.active;
+    const valid = HHMM.test(String(x.open)) && HHMM.test(String(x.close));
+    if (active && !valid) fail(400, `Horário inválido ${DAY_LABELS[d]}: use horas como 18:00`);
+    out[d] = { active, open: valid ? x.open : '09:00', close: valid ? x.close : '18:00' };
+  }
+  return out;
+}
+
 r.get('/settings', requireAuth, (_req, res) => {
   const out = {};
   for (const k of SETTING_KEYS) out[k] = getSetting(k);
@@ -86,6 +102,11 @@ r.put('/settings/:key', requireModule('configuracoes'), (req, res) => {
       prep_time_min: Math.max(0, int(value.prep_time_min ?? cur.prep_time_min, 30)),
       delivery_time_min: Math.max(0, int(value.delivery_time_min ?? cur.delivery_time_min, 60)),
       accepting_orders: !!(value.accepting_orders ?? cur.accepting_orders),
+      delivery_enabled: !!(value.delivery_enabled ?? cur.delivery_enabled),
+      pickup_enabled: !!(value.pickup_enabled ?? cur.pickup_enabled),
+      scheduling_enabled: !!(value.scheduling_enabled ?? cur.scheduling_enabled),
+      allow_out_of_zone: !!(value.allow_out_of_zone ?? cur.allow_out_of_zone),
+      hours: cleanHours(value.hours, cur.hours),
       // logo enviado pelo painel (ou foto embutida na prévia); vazio = iniciais do nome
       logo: value.logo === '' ? '' : /^(\/uploads\/|\/img\/|img\/|data:image\/)/.test(String(value.logo ?? '')) ? String(value.logo) : cur.logo,
       segment: SEGMENTS.includes(value.segment) ? value.segment : cur.segment || 'doceria',
