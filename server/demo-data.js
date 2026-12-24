@@ -159,13 +159,13 @@ export function generateDemoData() {
     const c = channel === 'pdv' && rand() < 0.5 ? null : pick(customers);
     const method = channel === 'ifood' ? 'ifood' : weighted([['pix', 45], ['credito', 25], ['debito', 15], ['dinheiro', 15]]);
     const n = weighted([[1, 35], [2, 35], [3, 20], [4, 10]]);
+    const wantsChange = method === 'dinheiro' && rand() < 0.5;
     const input = {
       type, channel: channel === 'cardapio' ? 'whatsapp' : channel, status: status === 'novo' ? 'novo' : 'preparo',
       customer: c ? { name: c.name, phone: c.phone, birthday: c.birthday } : {},
       zone_id: type === 'entrega' ? c?.zone.id || zones[0].id : null,
       address: type === 'entrega' ? c?.address || { street: pick(STREETS), number: '100' } : null,
       payment_method: method,
-      change_for_cents: method === 'dinheiro' && rand() < 0.5 ? 10000 : null,
       coupon_code: rand() < 0.05 && type === 'entrega' ? 'FRETEGRATIS' : null,
       items: items(n),
     };
@@ -176,6 +176,8 @@ export function generateDemoData() {
       order = createOrder({ ...input, coupon_code: null }, { user: admin }); // cupom abaixo do mínimo
     }
     if (channel === 'cardapio') run(`UPDATE orders SET channel = 'cardapio' WHERE id = ?`, order.id);
+    // troco para a próxima nota de R$ 50 acima do total
+    if (wantsChange) run('UPDATE orders SET change_for_cents = ? WHERE id = ?', (Math.floor(order.total_cents / 5000) + 1) * 5000, order.id);
     if (type === 'entrega' && status !== 'novo') run('UPDATE orders SET courier_id = ? WHERE id = ?', pick(couriers).id, order.id);
     const flow = ['pronto', ...(type === 'entrega' ? ['entrega'] : []), 'concluido'];
     for (const s of flow) {

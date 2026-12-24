@@ -125,6 +125,19 @@ test('regras de CPF/CNPJ e divisão de valores', async () => {
   assert.deepEqual(allocate(0, [1, 2]), [0, 0]);
 });
 
+test('valor unitário × quantidade bate com o valor do item (item de app com total que não divide exato)', async () => {
+  const { buildNfce } = await import('../fiscal/nfce.js');
+  const order = {
+    id: 1, status: 'concluido', type: 'balcao', total_cents: 1002, discount_cents: 0, delivery_fee_cents: 0, payment_method: 'pix', payments: [],
+    items: [{ name: 'Brownie', qty: 4, unit_price_cents: 251, total_cents: 1002, options: [] }],
+  };
+  const { payload } = buildNfce(order, { provider: 'simulado', payment_codes: { pix: '20' } });
+  const [item] = payload.items;
+  assert.equal(item.valor_bruto, 10.02);
+  assert.ok(Math.abs(item.valor_unitario_comercial * item.quantidade_comercial - item.valor_bruto) < 0.005, String(item.valor_unitario_comercial));
+  assert.equal(item.valor_unitario_tributavel, item.valor_unitario_comercial);
+});
+
 test('tributação sugerida para o cardápio e validação', async () => {
   const list = (await api('/fiscal/products')).data;
   const bolo = list.find((p) => /^Bolo Premium/.test(p.name));

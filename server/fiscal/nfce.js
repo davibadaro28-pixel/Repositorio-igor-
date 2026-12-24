@@ -164,7 +164,9 @@ export function buildNfce(order, cfg, { methods = [], integrations = {}, at = ne
     for (const o of i.options || []) counts.set(o.name, (counts.get(o.name) || 0) + 1);
     const options = [...counts].map(([name, n]) => (n > 1 ? `${n}x ${name}` : name)).join(', ');
     const net = i.total_cents - discounts[k] + others[k];
-    const unit = i.unit_price_cents / 100;
+    // valor unitário × quantidade tem de bater com o valor do item (a SEFAZ rejeita diferença acima de R$ 0,01):
+    // item de app com total que não divide exato pela quantidade vai com mais casas decimais (a NFC-e aceita até 10)
+    const unit = i.qty > 0 ? Number((i.total_cents / i.qty / 100).toFixed(10)) : i.unit_price_cents / 100;
     return {
       numero_item: String(k + 1),
       codigo_produto: i.variant_id ? `V${i.variant_id}` : `P${i.product_id || k + 1}`,

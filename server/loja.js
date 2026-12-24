@@ -13,13 +13,21 @@ export const LOJA_PUBLIC = join(LOJA_DIR, 'public');
 
 let config;
 let catalog;
+// arquivo da loja que falta ou com JSON quebrado: erro dizendo qual arquivo, em vez de um erro genérico ao subir
+function readJson(file) {
+  try {
+    return JSON.parse(readFileSync(join(LOJA_DIR, file), 'utf8'));
+  } catch (e) {
+    throw new Error(`Loja "${LOJA}": não foi possível ler lojas/${LOJA}/${file} (${e.code === 'ENOENT' ? 'arquivo não existe; confira a variável LOJA' : e.message})`);
+  }
+}
 /** loja.json da loja escolhida */
 export function lojaConfig() {
-  config ??= JSON.parse(readFileSync(join(LOJA_DIR, 'loja.json'), 'utf8'));
+  config ??= readJson('loja.json');
   return config;
 }
 /** Cardápio inicial (categorias, produtos, preços, adicionais) */
 export function lojaCatalog() {
-  catalog ??= JSON.parse(readFileSync(join(LOJA_DIR, 'catalogo.json'), 'utf8'));
+  catalog ??= readJson('catalogo.json');
   return catalog;
 }

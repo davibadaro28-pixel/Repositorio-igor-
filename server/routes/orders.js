@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { all, get, run, now, today } from '../db.js';
+import { all, get, run, tx, now, today } from '../db.js';
 import { fail, requireModule } from '../auth.js';
-import { addPayments, createOrder, getOrder, hydrate, setStatus, STATUSES } from '../services/orders.js';
+import { addPayments, createOrder, getOrder, hydrate, paymentMethods, scheduledAt, setStatus, STATUSES } from '../services/orders.js';
 import { broadcast } from '../realtime.js';
 import { date, int, str } from '../util.js';
 
@@ -11,7 +11,8 @@ const r = Router();
 const FISCAL_COLS = `(SELECT f.status FROM fiscal_docs f WHERE f.order_id = o.id ORDER BY f.id DESC LIMIT 1) AS fiscal_status,
   (SELECT f.alert FROM fiscal_docs f WHERE f.order_id = o.id ORDER BY f.id DESC LIMIT 1) AS fiscal_alert`;
 const view = requireModule('pedidos', 'pdv', 'cozinha', 'encomendas', 'caixa');
-const manage = requireModule('pedidos', 'pdv', 'caixa');
+// lançar pedido, receber pagamento e alterar dados: PDV e caixa (a cozinha só vê os pedidos e muda o preparo)
+const manage = requireModule('pdv', 'caixa');
 
 function itemsFor(ids) {
   if (!ids.length) return new Map();
@@ -48,7 +49,7 @@ r.get('/orders', view, (req, res) => {
     where.push('(o.customer_name LIKE ? OR o.customer_phone LIKE ? OR CAST(o.id AS TEXT) = ? OR o.code = ?)');
     params.push(`%${q}%`, `%${q.replace(/\D/g, '') || q}%`, q.replace('#', ''), q.toUpperCase());
   }
-  const limit = Math.min(int(req.query.limit, 200), 1000);
+  const limit = Math.min(Math.max(int(req.query.limit, 200), 1), 1000);
   const orders = all(
     `SELECT o.*, u.name AS courier_name, ${FISCAL_COLS} FROM orders o LEFT JOIN users u ON u.id = o.courier_id
      ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
@@ -65,9 +66,7 @@ r.get('/orders/:id', view, (req, res) => {
 });
 
 r.post('/orders', manage, (req, res) => {
-  const body = { ...req.body };
-  if (body.discount_cents && !['admin', 'gerente', 'caixa'].includes(req.user.role)) delete body.discount_cents;
-  res.status(201).json(createOrder(body, { user: req.user }));
+  res.status(201).json(createOrder(req.body, { user: req.user }));
 });
 
 r.post('/orders/:id/status', requireModule('pedidos', 'pdv', 'cozinha', 'caixa'), (req, res) => {
@@ -84,20 +83,27 @@ r.patch('/orders/:id', manage, (req, res) => {
   const id = int(req.params.id);
   const order = get('SELECT * FROM orders WHERE id = ?', id);
   if (!order) fail(404, 'Pedido não encontrado');
-  if ('courier_id' in req.body) {
-    const cid = int(req.body.courier_id);
-    if (cid && !get(`SELECT 1 FROM users WHERE id = ? AND role = 'entregador' AND active = 1`, cid)) fail(400, 'Entregador inválido');
-    run('UPDATE orders SET courier_id = ?, updated_at = ? WHERE id = ?', cid || null, now(), id);
-  }
-  if ('notes' in req.body) run('UPDATE orders SET notes = ?, updated_at = ? WHERE id = ?', str(req.body.notes, 500), now(), id);
-  if ('scheduled_for' in req.body) {
-    const s = req.body.scheduled_for ? String(req.body.scheduled_for).replace('T', ' ').slice(0, 16) + ':00' : null;
-    if (s && !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:00$/.test(s)) fail(400, 'Data inválida');
-    run('UPDATE orders SET scheduled_for = ?, updated_at = ? WHERE id = ?', s, now(), id);
-  }
-  if ('payment_method' in req.body) run('UPDATE orders SET payment_method = ?, updated_at = ? WHERE id = ?', str(req.body.payment_method, 30), now(), id);
+  // tudo ou nada: um campo inválido não deixa os outros salvos pela metade
+  tx(() => patchOrder(id, req.body || {}));
   broadcast('order', { id, status: order.status });
   res.json(getOrder(id));
 });
+
+function patchOrder(id, body) {
+  if ('courier_id' in body) {
+    const cid = int(body.courier_id);
+    if (cid && !get(`SELECT 1 FROM users WHERE id = ? AND role = 'entregador' AND active = 1`, cid)) fail(400, 'Entregador inválido');
+    run('UPDATE orders SET courier_id = ?, updated_at = ? WHERE id = ?', cid || null, now(), id);
+  }
+  if ('notes' in body) run('UPDATE orders SET notes = ?, updated_at = ? WHERE id = ?', str(body.notes, 500), now(), id);
+  if ('scheduled_for' in body) {
+    run('UPDATE orders SET scheduled_for = ?, updated_at = ? WHERE id = ?', scheduledAt(body.scheduled_for, 'Data inválida'), now(), id);
+  }
+  if ('payment_method' in body) {
+    const method = str(body.payment_method, 30);
+    if (method && !paymentMethods().some((m) => m.id === method && m.active)) fail(400, 'Forma de pagamento inválida');
+    run('UPDATE orders SET payment_method = ?, updated_at = ? WHERE id = ?', method, now(), id);
+  }
+}
 
 export default r;

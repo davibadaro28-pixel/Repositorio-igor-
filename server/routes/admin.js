@@ -9,6 +9,7 @@ import {
 } from '../auth.js';
 import { subscribe } from '../realtime.js';
 import { fiscalConfig } from '../fiscal/service.js';
+import { DAYS, HHMM } from '../services/orders.js';
 import { rateLimit } from './public.js';
 import { bool, cents, int, required, str } from '../util.js';
 
@@ -18,9 +19,28 @@ const r = Router();
 
 // ---------- Login ----------
 
+// Senhas erradas por login (além do limite por IP): segura tentativas vindas de vários endereços
+const LOGIN_FAILS = 30;
+const LOGIN_WINDOW = 15 * 60e3;
+const loginFails = new Map();
+// login inexistente também passa pelo scrypt: o tempo de resposta não revela quais logins existem
+let dummyHash;
+
 r.post('/auth/login', rateLimit(10, 10 * 60e3), (req, res) => {
-  const u = get('SELECT * FROM users WHERE login = ? AND active = 1', String(req.body.login || '').trim());
-  if (!u || !verifyPassword(String(req.body.password || ''), u.password_hash)) fail(401, 'Login ou senha incorretos');
+  const login = String(req.body.login || '').trim().toLowerCase().slice(0, 60);
+  const t = Date.now();
+  const fails = (loginFails.get(login) || []).filter((x) => t - x < LOGIN_WINDOW);
+  if (fails.length >= LOGIN_FAILS) fail(429, 'Muitas tentativas com este login. Aguarde 15 minutos.');
+  const u = get('SELECT * FROM users WHERE login = ? AND active = 1', login);
+  dummyHash ??= hashPassword(randomBytes(8).toString('hex'));
+  const ok = verifyPassword(String(req.body.password || ''), u ? u.password_hash : dummyHash) && !!u;
+  if (!ok) {
+    if (loginFails.size > 10000) loginFails.clear();
+    loginFails.set(login, [...fails, t]);
+    fail(401, 'Login ou senha incorretos');
+  }
+  loginFails.delete(login);
+  run('DELETE FROM sessions WHERE expires_at <= ?', now()); // limpa sessões vencidas
   const token = createSession(u.id);
   res.json({ token, user: { id: u.id, name: u.name, login: u.login, role: u.role, permissions: PERMISSIONS[u.role] } });
 });
@@ -62,6 +82,21 @@ function cleanTheme(theme, cur = {}) {
   };
 }
 
+const DAY_LABELS = { sunday: 'no domingo', monday: 'na segunda', tuesday: 'na terça', wednesday: 'na quarta', thursday: 'na quinta', friday: 'na sexta', saturday: 'no sábado' };
+/** Horário de funcionamento: os 7 dias com aberto/fechado e horas HH:MM (fechar 00:00 = meia-noite) */
+function cleanHours(hours, cur = {}) {
+  const src = hours && typeof hours === 'object' ? hours : cur;
+  const out = {};
+  for (const d of DAYS) {
+    const x = (src[d] && typeof src[d] === 'object' ? src[d] : cur[d]) || {};
+    const active = !!x.active;
+    const valid = HHMM.test(String(x.open)) && HHMM.test(String(x.close));
+    if (active && !valid) fail(400, `Horário inválido ${DAY_LABELS[d]}: use horas como 18:00`);
+    out[d] = { active, open: valid ? x.open : '09:00', close: valid ? x.close : '18:00' };
+  }
+  return out;
+}
+
 r.get('/settings', requireAuth, (_req, res) => {
   const out = {};
   for (const k of SETTING_KEYS) out[k] = getSetting(k);
@@ -86,6 +121,11 @@ r.put('/settings/:key', requireModule('configuracoes'), (req, res) => {
       prep_time_min: Math.max(0, int(value.prep_time_min ?? cur.prep_time_min, 30)),
       delivery_time_min: Math.max(0, int(value.delivery_time_min ?? cur.delivery_time_min, 60)),
       accepting_orders: !!(value.accepting_orders ?? cur.accepting_orders),
+      delivery_enabled: !!(value.delivery_enabled ?? cur.delivery_enabled),
+      pickup_enabled: !!(value.pickup_enabled ?? cur.pickup_enabled),
+      scheduling_enabled: !!(value.scheduling_enabled ?? cur.scheduling_enabled),
+      allow_out_of_zone: !!(value.allow_out_of_zone ?? cur.allow_out_of_zone),
+      hours: cleanHours(value.hours, cur.hours),
       // logo enviado pelo painel (ou foto embutida na prévia); vazio = iniciais do nome
       logo: value.logo === '' ? '' : /^(\/uploads\/|\/img\/|img\/|data:image\/)/.test(String(value.logo ?? '')) ? String(value.logo) : cur.logo,
       segment: SEGMENTS.includes(value.segment) ? value.segment : cur.segment || 'doceria',
@@ -99,13 +139,15 @@ r.put('/settings/:key', requireModule('configuracoes'), (req, res) => {
   }
   if (key === 'payment_methods') {
     if (!Array.isArray(value) || !value.length) fail(400, 'Lista inválida');
-    value = value.map((m) => ({
-      id: required(m.id, 'o código', 30).toLowerCase().replace(/[^a-z0-9_]/g, ''),
-      label: required(m.label, 'o nome', 80),
-      fee_pct: Math.max(0, Math.min(Number(m.fee_pct) || 0, 50)),
-      active: !!m.active,
-      online: !!m.online,
-    }));
+    value = value.map((m) => {
+      const label = required(m?.label, 'o nome da forma de pagamento', 80);
+      const id = required(m.id, 'o código', 30).toLowerCase().replace(/[^a-z0-9_]/g, '');
+      if (!id) fail(400, `Código inválido em "${label}": use letras e números`);
+      return { id, label, fee_pct: Math.max(0, Math.min(Number(m.fee_pct) || 0, 50)), active: !!m.active, online: !!m.online };
+    });
+    // o código identifica a forma nos pedidos, no caixa e na nota: não pode repetir
+    const dup = value.find((m, i) => value.findIndex((x) => x.id === m.id) !== i);
+    if (dup) fail(400, `Código repetido: "${dup.id}"`);
   }
   if (key === 'loyalty') {
     value = {
@@ -144,6 +186,7 @@ r.post('/users', requireModule('usuarios'), (req, res) => {
 
 r.put('/users/:id', requireModule('usuarios'), (req, res) => {
   const id = int(req.params.id);
+  if (!get('SELECT 1 FROM users WHERE id = ?', id)) fail(404, 'Usuário não encontrado');
   const f = userFields(req.body);
   if (get('SELECT 1 FROM users WHERE login = ? AND id != ?', f[1], id)) fail(400, 'Login já usado');
   if (id === req.user.id && (f[2] !== 'admin' || !f[5])) fail(400, 'Você não pode remover seu próprio acesso de administrador');
@@ -169,12 +212,19 @@ r.get('/backup', requireModule('usuarios'), (_req, res) => {
 // ---------- Upload de imagens (fotos de produtos) ----------
 
 const MIME = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+// o conteúdo tem de ser mesmo a imagem declarada (assinatura dos primeiros bytes)
+const MAGIC = {
+  'image/jpeg': (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
+  'image/png': (b) => [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every((x, i) => b[i] === x),
+  'image/webp': (b) => String.fromCharCode(...b.subarray(0, 4)) === 'RIFF' && String.fromCharCode(...b.subarray(8, 12)) === 'WEBP',
+};
 
 r.post('/upload', requireModule('produtos', 'configuracoes'), (req, res) => {
   const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(req.body.data_url || ''));
   if (!m) fail(400, 'Envie uma imagem JPG, PNG ou WEBP');
   const buf = Buffer.from(m[2], 'base64');
   if (buf.length > 3 * 1024 * 1024) fail(400, 'Imagem muito grande (máx. 3 MB)');
+  if (!MAGIC[m[1]](buf)) fail(400, 'O arquivo não é uma imagem JPG, PNG ou WEBP válida');
   mkdirSync(UPLOAD_DIR, { recursive: true });
   const name = `${Date.now()}-${randomBytes(4).toString('hex')}.${MIME[m[1]]}`;
   writeFileSync(join(UPLOAD_DIR, name), buf);

@@ -23,10 +23,13 @@ import fiscalRoutes from './fiscal/routes.js';
 seedIfEmpty();
 
 export const app = express();
-app.set('trust proxy', 1);
+// IP do cliente (limites de tentativas): 1 proxy na frente por padrão (Railway, Render, Fly). Com mais camadas
+// (ex.: Cloudflare + plataforma) use TRUST_PROXY=2; servidor exposto direto, TRUST_PROXY=false.
+const trustProxy = String(process.env.TRUST_PROXY ?? '1');
+app.set('trust proxy', /^\d+$/.test(trustProxy) ? Number(trustProxy) : trustProxy === 'true' ? true : trustProxy === 'false' ? false : trustProxy);
 app.disable('x-powered-by');
 // guarda o corpo original: os webhooks dos apps de delivery são assinados sobre ele
-app.use(express.json({ limit: '5mb', verify: (req, _res, buf) => { req.rawBody = buf.toString('utf8'); } }));
+app.use(express.json({ limit: '5mb', verify: (req, _res, buf) => { if (req.url.startsWith('/api/hooks/')) req.rawBody = buf.toString('utf8'); } }));
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -101,7 +104,10 @@ if (existsSync(dist)) {
 app.use((err, _req, res, _next) => {
   const status = err.status || err.statusCode || 500;
   if (status >= 500) console.error(err);
-  const message = status >= 500 ? 'Erro interno. Tente novamente.' : err.type === 'entity.too.large' ? 'Arquivo muito grande' : err.message;
+  const message = status >= 500 ? 'Erro interno. Tente novamente.'
+    : err.type === 'entity.too.large' ? 'Arquivo muito grande'
+      : err.type === 'entity.parse.failed' ? 'Dados enviados em formato inválido' // sem a mensagem do parser
+        : err.message;
   res.status(status).json({ error: message });
 });
 
