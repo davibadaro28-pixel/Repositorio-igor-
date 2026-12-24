@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, ShoppingBag, Plus, MapPin, Clock, Instagram, MessageCircle, Star, X, CalendarClock, Bike, Store, Info, Cake, Hamburger, UtensilsCrossed, Users, Heart, RotateCw } from 'lucide-react';
+import { Search, ShoppingBag, Plus, MapPin, Clock, Instagram, MessageCircle, Star, X, CalendarClock, Bike, Store, Info, Cake, Hamburger, IceCreamBowl, UtensilsCrossed, Users, Heart, RotateCw } from 'lucide-react';
 import { useApi } from '../lib/api.js';
 import { BrandLogo } from '../components/Brand.jsx';
 import OptionGroups, { missingGroup } from '../components/OptionGroups.jsx';
@@ -30,7 +30,7 @@ const unitPrice = (p) => {
 
 const Logo = ({ store, className }) => <BrandLogo store={store} className={className} />;
 // foto que falta: ícone do tipo de loja
-const PLACEHOLDER = { hamburgueria: Hamburger, outro: UtensilsCrossed };
+const PLACEHOLDER = { hamburgueria: Hamburger, acaiteria: IceCreamBowl, outro: UtensilsCrossed };
 
 // borda no fim do topo: renda (lembra o papel rendado das confeitarias), onda ou reta
 const EDGES = {
@@ -335,7 +335,7 @@ export default function Menu() {
         }}
       />
       <StoreInfo open={infoOpen} onClose={() => setInfoOpen(false)} store={s} />
-      <Checkout open={cartOpen} onClose={() => setCartOpen(false)} cart={cart} setCart={setCart} store={s} party={party} guests={guests} setGuests={setGuests} notice={cartNotice} perGuest={s.per_guest || 5} />
+      <Checkout open={cartOpen} onClose={() => setCartOpen(false)} cart={cart} setCart={setCart} store={s} party={party} guests={guests} setGuests={setGuests} notice={cartNotice} perGuest={s.per_guest || 5} onStale={() => { store.reload(); menu.reload(); }} />
     </div>
   );
 }
@@ -536,7 +536,8 @@ function ProductModal({ product: p, onClose, onAdd, notePlaceholder, whatsapp, p
   const add = () => {
     if (missing) {
       // leva até o grupo que falta e destaca, em vez de só avisar lá embaixo
-      setErr(`Escolha: ${missing.name}${missing.min > 1 ? ` (${missing.min})` : ''}`);
+      const what = /^escolh/i.test(missing.name) ? missing.name : `Escolha: ${missing.name}`;
+      setErr(`${what}${missing.min > 1 ? ` (pelo menos ${missing.min})` : ''}`);
       const el = groupsRef.current?.children[p.option_groups.indexOf(missing)];
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });

@@ -27,22 +27,36 @@ export class ApiError extends Error {
 
 export async function api(path, { method = 'GET', body, signal } = {}) {
   const token = getToken();
-  const res = await fetch(`/api${path}`, {
-    method,
-    signal,
-    headers: {
-      ...(body ? { 'content-type': 'application/json' } : {}),
-      ...(token ? { authorization: `Bearer ${token}` } : {}),
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const data = res.headers.get('content-type')?.includes('json') ? await res.json() : await res.text();
+  let res;
+  try {
+    res = await fetch(`/api${path}`, {
+      method,
+      signal,
+      headers: {
+        ...(body ? { 'content-type': 'application/json' } : {}),
+        ...(token ? { authorization: `Bearer ${token}` } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch (e) {
+    if (e?.name === 'AbortError') throw e;
+    // celular sem sinal ou servidor fora do ar: mensagem que a pessoa entende (em vez de "Failed to fetch")
+    throw new ApiError(0, 'Sem conexão. Confira sua internet e tente de novo.');
+  }
+  let data;
+  try {
+    data = res.headers.get('content-type')?.includes('json') ? await res.json() : await res.text();
+  } catch (e) {
+    if (e?.name === 'AbortError') throw e;
+    data = null;
+  }
   if (!res.ok) {
     if (res.status === 401 && !path.startsWith('/public') && !path.startsWith('/auth/login')) {
       setToken(null);
       window.dispatchEvent(new Event('lacos:logout'));
     }
-    throw new ApiError(res.status, data?.error || 'Erro de conexão');
+    const fallback = res.status >= 500 ? 'O sistema não respondeu. Tente de novo em instantes.' : 'Não foi possível concluir. Tente de novo.';
+    throw new ApiError(res.status, data?.error || fallback);
   }
   return data;
 }

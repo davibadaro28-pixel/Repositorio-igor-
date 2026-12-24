@@ -80,16 +80,27 @@ export function Stepper({ value, onChange, min = 1, max = 99, label = '' }) {
 
 const DAY_KEYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
+const toMin = (hhmm) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(hhmm || '')) ? Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5)) : null);
+const pad = (n) => String(n).padStart(2, '0');
+
+/**
+ * Horários do expediente que começa no dia ymd, de 30 em 30 min: [{ at: 'YYYY-MM-DD HH:MM', label }].
+ * Fechar às 00:00 ou depois da meia-noite (18:00 às 02:00) continua no dia seguinte, como no servidor.
+ */
 function slotsFor(store, ymd, minDate) {
   const day = store.hours?.[DAY_KEYS[weekdayOf(ymd)]];
   if (!day?.active) return [];
+  const open = toMin(day.open);
+  let close = toMin(day.close);
+  if (open == null || close == null) return [];
+  if (close <= open) close += 24 * 60;
+  const next = addDaysISO(ymd, 1);
   const out = [];
-  const [oh, om] = day.open.split(':').map(Number);
-  const [ch, cm] = day.close.split(':').map(Number);
-  for (let m = oh * 60 + om; m < ch * 60 + cm; m += 30) {
-    const hhmm = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-    const at = parseSP(`${ymd} ${hhmm}:00`);
-    if (at >= minDate) out.push(hhmm);
+  for (let m = open; m < close; m += 30) {
+    const late = m >= 24 * 60;
+    const hhmm = `${pad(Math.floor((m % 1440) / 60))}:${pad(m % 60)}`;
+    const at = `${late ? next : ymd} ${hhmm}`;
+    if (parseSP(`${at}:00`) >= minDate) out.push({ at, label: late ? `${hhmm} (madrugada)` : hhmm });
   }
   return out;
 }
@@ -116,7 +127,20 @@ function matchZone(zones, bairro) {
 
 // ---------------- Sacola / finalização ----------------
 
-export default function Checkout({ open, onClose, cart, setCart, store, party, guests, setGuests, notice, perGuest }) {
+// erro do servidor → campo do formulário a mostrar
+function fieldOf(msg) {
+  if (/troco/i.test(msg)) return 'troco';
+  if (/pagamento/i.test(msg)) return 'pagamento';
+  if (/bairro/i.test(msg)) return 'bairro';
+  if (/endereço/i.test(msg)) return 'rua';
+  if (/seu nome/i.test(msg)) return 'nome';
+  if (/whatsapp/i.test(msg)) return 'whatsapp';
+  if (/encomenda|horário|data/i.test(msg)) return 'quando';
+  if (/pedido mínimo|esgotad|opç|produto|item/i.test(msg)) return 'itens';
+  return undefined;
+}
+
+export default function Checkout({ open, onClose, cart, setCart, store, party, guests, setGuests, notice, perGuest, onStale }) {
   const navigate = useNavigate();
   const [me] = useState(() => load(ME_KEY, {}));
   const methods = store.payment_methods || [];
@@ -177,9 +201,9 @@ export default function Checkout({ open, onClose, cart, setCart, store, party, g
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [when, days.join()]);
   useEffect(() => {
-    if (!slots.includes(time)) setTime(slots[0] || '');
+    if (!slots.some((x) => x.at === time)) setTime(slots[0]?.at || '');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slots.join()]);
+  }, [slots.map((x) => x.at).join()]);
   // a loja desligou uma forma de pagamento: escolhe outra
   useEffect(() => {
     if (!methods.some((m) => m.id === payment)) setPayment(methods[0]?.id || '');
@@ -287,7 +311,7 @@ export default function Checkout({ open, onClose, cart, setCart, store, party, g
         customer: { name: name.trim(), phone: phoneTxt },
         zone_id: type === 'entrega' && zone ? zone.id : null,
         address: type === 'entrega' ? { ...addr, neighborhood: zone?.name || addr.neighborhood.trim() } : null,
-        scheduled_for: when === 'agendar' && time ? `${day} ${time}` : null,
+        scheduled_for: when === 'agendar' && time ? time : null,
         payment_method: payment,
         change_for_cents: changeCents > 0 ? changeCents : null,
         coupon_code: coupon?.code || null,
@@ -301,7 +325,10 @@ export default function Checkout({ open, onClose, cart, setCart, store, party, g
       onClose();
       navigate(`/pedido/${r.code}?novo=1`, { replace: true });
     } catch (e) {
-      showProblem({ msg: e.message || 'Não foi possível enviar. Confira sua internet e tente de novo.' });
+      const msg = e.message || 'Não foi possível enviar. Confira sua internet e tente de novo.';
+      showProblem({ msg, field: e.status === 429 ? undefined : fieldOf(msg) });
+      // item esgotou ou mudou enquanto a pessoa finalizava: atualiza a sacola
+      if (/esgotad|inativo|não está disponível|preço a consultar|opç/i.test(msg)) onStale?.();
     } finally {
       setSending(false);
     }
@@ -401,7 +428,7 @@ export default function Checkout({ open, onClose, cart, setCart, store, party, g
             )}
             {lead > 0 && <p className="mt-2 text-xs text-brand-700">{party ? `Os doces são feitos para a sua festa: as datas abaixo já contam ${lead % 24 === 0 ? `${lead / 24} dias` : `${lead}h`} de preparo.` : `Sua sacola tem item feito sob encomenda (${lead}h de antecedência).`}</p>}
             {when === 'agendar' && (
-              <div className="mt-3 grid grid-cols-[3fr_2fr] gap-2">
+              <div className={cx('mt-3 grid gap-2', slots.some((x) => x.label.length > 5) ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-[3fr_2fr]')}>
                 <Field label="Data">
                   <Select value={day} onChange={(e) => setDay(e.target.value)}>
                     {days.map((d) => <option key={d} value={d}>{dayLabel(d)}</option>)}
@@ -409,7 +436,7 @@ export default function Checkout({ open, onClose, cart, setCart, store, party, g
                 </Field>
                 <Field label="Horário" error={fieldErr('quando')}>
                   <Select value={time} onChange={(e) => setTime(e.target.value)}>
-                    {slots.map((t) => <option key={t}>{t}</option>)}
+                    {slots.map((x) => <option key={x.at} value={x.at}>{x.label}</option>)}
                   </Select>
                 </Field>
               </div>
