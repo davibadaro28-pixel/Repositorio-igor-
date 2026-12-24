@@ -51,14 +51,14 @@ export default function Dashboard() {
         </Link>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Vendas hoje" value={brl(t.revenue_cents)} sub={<>vs. ontem até agora: {brl(y.revenue_cents)} <Delta now={t.revenue_cents} before={y.revenue_cents} /></>} icon={DollarSign} />
         <Stat label="Pedidos hoje" value={t.orders} sub={<>ontem até agora: {y.orders}</>} icon={ShoppingBag} tone="blue" />
         <Stat label="Ticket médio" value={brl(t.orders ? Math.round(t.revenue_cents / t.orders) : 0)} sub={`ontem: ${brl(y.orders ? Math.round(y.revenue_cents / y.orders) : 0)}`} icon={Receipt} tone="green" />
         <Link to="/admin/pedidos"><Stat label="Pedidos em aberto" value={open} sub={data.statusCount.map((s) => `${s.n} ${s.status}`).join(' · ') || 'nenhum'} icon={Clock} tone="amber" /></Link>
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="p-4 xl:col-span-2">
           <h3 className="font-semibold text-stone-800">Faturamento dos últimos 30 dias</h3>
           <p className="mb-2 text-xs text-stone-500">Total {brl(data.last30.reduce((s, d) => s + d.revenue_cents, 0))} · {data.last30.reduce((s, d) => s + d.orders, 0)} pedidos</p>
@@ -70,7 +70,7 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {settings?.store?.scheduling_enabled !== false && <Panel title="Encomendas (próximos 3 dias)" icon={CalendarClock} to="/admin/encomendas" empty={!data.upcoming.length && 'Nenhuma encomenda agendada.'}>
           <ul className="space-y-2 text-sm">
             {data.upcoming.map((o) => (

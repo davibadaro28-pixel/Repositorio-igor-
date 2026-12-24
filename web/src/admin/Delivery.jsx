@@ -31,10 +31,10 @@ function OnRoute() {
   if (!board.data || !couriers.data) return <Spinner />;
   const deliveries = board.data.filter((o) => o.type === 'entrega' && ['pronto', 'entrega', 'preparo', 'confirmado', 'novo'].includes(o.status));
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div>
         {!deliveries.length ? <Card><Empty icon={Bike} title="Nenhuma entrega em andamento" /></Card> : (
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {deliveries.map((o) => <OrderCard key={o.id} o={o} onOpen={() => setOpen(o.id)} />)}
           </div>
         )}

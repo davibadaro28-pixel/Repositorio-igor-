@@ -63,7 +63,7 @@ function Entries({ from, to }) {
 
   return (
     <>
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="A pagar (pendente)" value={brl(sum((e) => e.type === 'despesa' && e.status === 'pendente'))} icon={ArrowUpCircle} tone="red" />
         <Stat label="Vencidas" value={brl(sum((e) => e.status === 'pendente' && e.due_date < t && e.type === 'despesa'))} icon={AlertTriangle} tone="amber" />
         <Stat label="A receber (pendente)" value={brl(sum((e) => e.type === 'receita' && e.status === 'pendente'))} icon={ArrowDownCircle} tone="green" />
@@ -137,7 +137,7 @@ function EntryModal({ entry, cats, onClose, onSaved, onCats }) {
         <Button onClick={save}>Salvar</Button>
       </>
     }>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="sm:col-span-2"><Tabs value={f.type} onChange={(v) => setF({ ...f, type: v, category_id: '' })} tabs={[{ value: 'despesa', label: 'Despesa (a pagar)' }, { value: 'receita', label: 'Receita (a receber)' }]} /></div>
         <Field label="Descrição" className="sm:col-span-2"><Input value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} placeholder="Ex.: Aluguel da loja" /></Field>
         <Field label="Valor"><MoneyInput value={f.amount_cents} onChange={(v) => setF({ ...f, amount_cents: v })} /></Field>
@@ -169,7 +169,7 @@ function Cashflow({ from, to }) {
   const pend = (type) => data.pending.find((p) => p.type === type) || { amount: 0, overdue: 0 };
   return (
     <>
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Entradas no período" value={brl(ent)} sub="vendas recebidas (já sem taxas) + receitas" icon={ArrowDownCircle} tone="green" />
         <Stat label="Saídas no período" value={brl(sai)} sub="despesas pagas" icon={ArrowUpCircle} tone="red" />
         <Stat label="Saldo do período" value={brl(ent - sai)} icon={Check} tone={ent - sai >= 0 ? 'green' : 'red'} />
@@ -214,7 +214,7 @@ function DRE({ from, to }) {
     </tr>
   );
   return (
-    <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
       <Card>
         <Table>
           <thead><tr><th>Demonstrativo de resultado</th><th className="text-right">Valor</th><th className="text-right">% receita</th></tr></thead>

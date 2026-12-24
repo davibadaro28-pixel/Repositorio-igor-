@@ -141,7 +141,7 @@ function EditModal({ customer, onClose, onSaved }) {
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   return (
     <Modal open onClose={onClose} title={f.id ? 'Editar cliente' : 'Novo cliente'} footer={<Button onClick={save}>Salvar</Button>}>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Nome" className="sm:col-span-2"><Input value={f.name} onChange={set('name')} /></Field>
         <Field label="WhatsApp"><Input value={f.phone} onChange={(e) => setF({ ...f, phone: maskPhone(e.target.value) })} inputMode="tel" /></Field>
         <Field label="Aniversário" hint="Dia e mês (ano opcional)"><Input type="date" value={f.birthday?.length === 5 ? `2000-${f.birthday}` : f.birthday} onChange={set('birthday')} /></Field>

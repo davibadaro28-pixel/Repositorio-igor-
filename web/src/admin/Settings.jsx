@@ -57,7 +57,7 @@ function Store({ value, onSaved }) {
   const set = (k) => (e) => setS({ ...s, [k]: e.target.value });
   const setDay = (d, patch) => setS({ ...s, hours: { ...s.hours, [d]: { ...s.hours[d], ...patch } } });
   return (
-    <div className="grid gap-4 xl:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
       <div className="space-y-4">
       <Card className="space-y-3 p-5">
         <h3 className="font-semibold">Dados da loja</h3>
@@ -74,7 +74,7 @@ function Store({ value, onSaved }) {
             {s.logo !== '' && <Button variant="ghost" size="sm" onClick={() => setS({ ...s, logo: '' })}>Usar iniciais</Button>}
           </div>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Nome"><Input value={s.name} onChange={set('name')} /></Field>
           <Field label="Subtítulo"><Input value={s.tagline} onChange={set('tagline')} /></Field>
           <Field label="Frase de destaque" className="sm:col-span-2"><Input value={s.slogan} onChange={set('slogan')} /></Field>
@@ -93,14 +93,14 @@ function Store({ value, onSaved }) {
       <div className="space-y-4">
         <Card className="space-y-3 p-5">
           <h3 className="font-semibold">Pedidos online</h3>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <Toggle checked={s.accepting_orders} onChange={(v) => setS({ ...s, accepting_orders: v })} label="Recebendo pedidos" />
             <Toggle checked={s.delivery_enabled} onChange={(v) => setS({ ...s, delivery_enabled: v })} label="Entrega (delivery)" />
             <Toggle checked={s.pickup_enabled} onChange={(v) => setS({ ...s, pickup_enabled: v })} label="Retirada na loja" />
             <Toggle checked={s.scheduling_enabled} onChange={(v) => setS({ ...s, scheduling_enabled: v })} label="Encomendas agendadas" />
             <Toggle checked={s.allow_out_of_zone} onChange={(v) => setS({ ...s, allow_out_of_zone: v })} label="Aceitar bairro fora da lista" />
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Field label="Pedido mínimo"><MoneyInput value={s.min_order_cents} onChange={(v) => setS({ ...s, min_order_cents: v })} /></Field>
             <Field label="Tempo de preparo (min)"><Input type="number" value={s.prep_time_min} onChange={set('prep_time_min')} /></Field>
             <Field label="Tempo de entrega (min)"><Input type="number" value={s.delivery_time_min} onChange={set('delivery_time_min')} /></Field>
@@ -156,7 +156,7 @@ function Appearance({ s, setS, saved }) {
         <span className="mt-3 inline-flex rounded-full bg-white px-3 py-1 text-xs font-medium text-brand-700">Horários e entrega</span>
         {edge && <div aria-hidden="true" className="absolute inset-x-0 -bottom-px h-3" style={edge} />}
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Tipo de loja" hint="Muda exemplos e textos do sistema (busca, observações, mensagens).">
           <Select value={s.segment || 'doceria'} onChange={(e) => setS({ ...s, segment: e.target.value })}>
             {Object.entries(SEGMENTS).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
@@ -231,7 +231,7 @@ function Loyalty({ value, onSaved }) {
       <h3 className="font-semibold">Programa de fidelidade</h3>
       <p className="text-sm text-stone-600">O cliente ganha pontos a cada pedido concluído e troca por desconto no balcão (PDV).</p>
       <Toggle checked={l.enabled} onChange={(v) => setL({ ...l, enabled: v })} label="Programa ativo" />
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Field label="Pontos por R$ 1"><Input type="number" step="0.1" min="0" value={l.points_per_real} onChange={(e) => setL({ ...l, points_per_real: e.target.value })} /></Field>
         <Field label="Pontos para trocar"><Input type="number" min="1" value={l.redeem_points} onChange={(e) => setL({ ...l, redeem_points: e.target.value })} /></Field>
         <Field label="Vale de desconto"><MoneyInput value={l.redeem_value_cents} onChange={(v) => setL({ ...l, redeem_value_cents: v })} /></Field>
@@ -246,7 +246,7 @@ function Loyalty({ value, onSaved }) {
 function Fiscal({ value }) {
   const env = value?.provider === 'simulado' ? 'modo treinamento' : value?.ambiente === 'producao' ? 'produção' : 'homologação';
   return (
-    <div className="grid gap-4 xl:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
       <Card className="h-fit space-y-3 p-5">
         <h3 className="flex items-center gap-2 font-semibold"><Receipt className="size-5 text-brand-500" /> Nota fiscal (NFC-e)</h3>
         <p className={value?.enabled ? 'text-sm text-emerald-700' : 'text-sm text-stone-600'}>
@@ -287,7 +287,7 @@ function Share() {
   const toast = useToast();
   const qr = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(url)}`;
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <Card className="space-y-3 p-5">
         <h3 className="font-semibold">Link do cardápio digital</h3>
         <div className="flex gap-2">

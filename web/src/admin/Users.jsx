@@ -20,7 +20,7 @@ export default function UsersPage() {
       <PageHeader title="Usuários" subtitle="Cada pessoa da equipe com seu login e o que pode acessar">
         <Button icon={Plus} onClick={() => setEdit({ name: '', login: '', role: 'caixa', phone: '', delivery_fee_cents: 0, active: 1 })}>Novo usuário</Button>
       </PageHeader>
-      <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
         <Card>
           {!list.data ? <Spinner /> : (
             <Table>
@@ -66,7 +66,7 @@ function UserModal({ user, onClose, onSaved }) {
   };
   return (
     <Modal open onClose={onClose} title={f.id ? 'Editar usuário' : 'Novo usuário'} footer={<Button onClick={save}>Salvar</Button>}>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Nome"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
         <Field label="Login"><Input value={f.login} onChange={(e) => setF({ ...f, login: e.target.value.toLowerCase().replace(/\s/g, '') })} autoCapitalize="none" /></Field>
         <Field label="Perfil" className="sm:col-span-2" hint={ROLES[f.role]?.desc}>

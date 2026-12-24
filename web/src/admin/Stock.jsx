@@ -107,7 +107,7 @@ function IngredientModal({ ing, onClose, onSaved }) {
         <Button onClick={save}>Salvar</Button>
       </>
     }>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Nome" className="sm:col-span-2"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
         <Field label="Unidade de controle"><Select value={f.unit} onChange={(e) => setF({ ...f, unit: e.target.value })}>{Object.entries(UNITS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></Field>
         <div className="rounded-xl bg-stone-50 p-3 sm:col-span-2">

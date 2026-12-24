@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { brl } from '../lib/format.js';
 
 // Gráficos de uma série só (uma cor), seguindo a marca: colunas finas, topo arredondado, grade discreta.
@@ -22,12 +22,14 @@ function niceMax(v) {
   return step * exp;
 }
 
+/** Largura do quadro, medida antes de desenhar (o gráfico nunca empurra a página para o lado) */
 function useWidth() {
   const ref = useRef(null);
-  const [w, setW] = useState(600);
-  useEffect(() => {
+  const [w, setW] = useState(0);
+  useLayoutEffect(() => {
     if (!ref.current) return undefined;
-    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width));
+    setW(ref.current.clientWidth);
+    const ro = new ResizeObserver(([e]) => setW(Math.floor(e.contentRect.width)));
     ro.observe(ref.current);
     return () => ro.disconnect();
   }, []);
@@ -41,19 +43,22 @@ function useWidth() {
 export function ColumnChart({ data, height = 220, format = brl, axisFormat = compactBRL, labelEvery }) {
   const [ref, width] = useWidth();
   const [hover, setHover] = useState(null);
-  const pad = { l: 64, r: 8, t: 20, b: 28 };
+  const narrow = width < 420;
+  const pad = { l: narrow ? 52 : 64, r: 8, t: 20, b: 28 };
   const innerW = Math.max(10, width - pad.l - pad.r);
   const innerH = height - pad.t - pad.b;
   const max = niceMax(Math.max(...data.map((d) => d.value), 0));
   const band = innerW / Math.max(data.length, 1);
   const bw = Math.min(24, Math.max(2, band - 2)); // ≤ 24px, sobra vira respiro
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * max);
-  const every = labelEvery || Math.ceil(data.length / Math.max(1, Math.floor(innerW / 56)));
+  // rótulos espaçados pelo tamanho do texto, para não encavalar no celular (labelEvery é só o mínimo)
+  const labelW = Math.max(...data.map((d) => String(d.label).length), 1) * 6.5 + 12;
+  const every = Math.max(labelEvery || 1, Math.ceil(data.length / Math.max(1, Math.floor(innerW / labelW))));
   const peak = data.reduce((best, d, i) => (d.value > (data[best]?.value ?? -1) ? i : best), 0);
 
   return (
-    <div ref={ref} className="relative w-full select-none">
-      <svg width={width} height={height} role="img" aria-label="Gráfico de colunas">
+    <div ref={ref} className="relative w-full min-w-0 select-none" style={{ height }}>
+      {width > 0 && <svg width={width} height={height} className="block" role="img" aria-label="Gráfico de colunas">
         {ticks.map((t) => {
           const y = pad.t + innerH - (t / max) * innerH;
           return (
@@ -72,7 +77,7 @@ export function ColumnChart({ data, height = 220, format = brl, axisFormat = com
             ? `M${x},${pad.t + innerH} L${x},${y + r} Q${x},${y} ${x + r},${y} L${x + bw - r},${y} Q${x + bw},${y} ${x + bw},${y + r} L${x + bw},${pad.t + innerH} Z`
             : '';
           return (
-            <g key={i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
+            <g key={i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onClick={() => setHover(i)}>
               <rect x={pad.l + i * band} y={pad.t} width={band} height={innerH} fill="transparent" />
               {path && <path d={path} style={{ fill: hover === i ? BAR_HOVER : BAR }} />}
               {i === peak && d.value > 0 && hover == null && (
@@ -84,11 +89,11 @@ export function ColumnChart({ data, height = 220, format = brl, axisFormat = com
             </g>
           );
         })}
-      </svg>
+      </svg>}
       {hover != null && data[hover] && (
         <div
-          className="pointer-events-none absolute z-10 -translate-x-1/2 rounded-lg bg-stone-900 px-2.5 py-1.5 text-xs text-white shadow-lg"
-          style={{ left: Math.min(Math.max(pad.l + hover * band + band / 2, 60), width - 60), top: 0 }}
+          className="pointer-events-none absolute z-10 max-w-[140px] -translate-x-1/2 rounded-lg bg-stone-900 px-2.5 py-1.5 text-xs text-white shadow-lg"
+          style={{ left: Math.min(Math.max(pad.l + hover * band + band / 2, 70), width - 70), top: 0 }}
         >
           <p className="font-medium">{data[hover].tip || data[hover].label}</p>
           <p>{format(data[hover].value)}{data[hover].extra ? ` · ${data[hover].extra}` : ''}</p>
@@ -106,8 +111,8 @@ export function BarList({ data, format = brl, max: maxProp }) {
       {data.map((d) => (
         <li key={d.label} title={`${d.label}: ${format(d.value)}${d.sub ? ` · ${d.sub}` : ''}`}>
           <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
-            <span className="truncate text-stone-700">{d.label}</span>
-            <span className="shrink-0 font-medium text-stone-900">{format(d.value)}{d.sub && <span className="ml-1 text-xs font-normal text-stone-500">{d.sub}</span>}</span>
+            <span className="min-w-0 truncate text-stone-700">{d.label}</span>
+            <span className="shrink-0 text-right font-medium text-stone-900">{format(d.value)}{d.sub && <span className="ml-1 text-xs font-normal text-stone-500">{d.sub}</span>}</span>
           </div>
           <div className="h-2 rounded-full bg-brand-50">
             <div className="h-2 rounded-full" style={{ width: `${Math.max(1, (d.value / max) * 100)}%`, background: BAR }} />

@@ -113,7 +113,7 @@ function PlatformCard({ id, data, onSaved }) {
         {data.runtime?.last_error && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{data.runtime.last_error}</p>}
         {data.stats.last_order_at && <p className="text-xs text-stone-500">Último pedido recebido: {dateTimeBR(data.stats.last_order_at)}</p>}
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {meta.fields.map(([k, label, type]) => (
             <Field key={k} label={label} className={k === 'courier_phone' ? 'sm:col-span-2' : ''}>
               <Input type={type || 'text'} value={form[k] || ''} onChange={(e) => set(k, e.target.value)} autoComplete="off" />
@@ -221,7 +221,7 @@ export default function Integrations() {
           Na prévia não há conexão com os apps. Use <b>Simular pedido de teste</b> para ver um pedido do iFood ou da 99Food chegando no quadro de pedidos.
         </p>
       )}
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         {Object.keys(PLATFORMS).map((id) => <PlatformCard key={id} id={id} data={data.data[id]} onSaved={data.reload} />)}
       </div>
       <div className="mt-6"><ItemLinks /></div>

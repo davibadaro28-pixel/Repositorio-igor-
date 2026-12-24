@@ -70,7 +70,7 @@ function CouponModal({ coupon, onClose, onSaved }) {
         <Button onClick={save}>Salvar</Button>
       </>
     }>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Código"><Input value={f.code} onChange={(e) => setF({ ...f, code: e.target.value.toUpperCase().replace(/\s/g, '') })} placeholder={segmentCopy(settings?.store).couponEx} /></Field>
         <Field label="Tipo">
           <Select value={f.type} onChange={(e) => setF({ ...f, type: e.target.value, value: e.target.value === 'percent' ? 10 : 0 })}>

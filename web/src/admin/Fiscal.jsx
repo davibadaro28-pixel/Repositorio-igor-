@@ -93,7 +93,7 @@ function Docs({ environment, enabled }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Stat label="Autorizadas" value={totals.autorizado?.n || 0} sub={brl(totals.autorizado?.total_cents)} icon={CheckCircle2} tone="green" />
         <Stat label="Canceladas" value={totals.cancelado?.n || 0} sub={brl(totals.cancelado?.total_cents)} icon={XCircle} tone="amber" />
         <Stat label="Precisam de atenção" value={attention} sub="rejeitadas ou sem resposta" icon={AlertTriangle} tone="red" />
@@ -185,14 +185,14 @@ function Config({ data, onSaved }) {
 
   const focus = f.provider !== 'simulado';
   return (
-    <div className="grid gap-4 xl:grid-cols-[1fr_380px]">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
       <div className="space-y-4">
         <Card className="space-y-4 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="flex items-center gap-2 font-semibold"><Receipt className="size-5 text-brand-500" /> Emissor da nota</h3>
             <Toggle checked={!!f.enabled} onChange={(v) => set('enabled', v)} label="Emitir NFC-e" />
           </div>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {[['focusnfe', 'Focus NFe', 'Notas reais pela SEFAZ-SP (homologação para testes ou produção).'], ['simulado', 'Treinamento', 'Simula as notas para a equipe aprender. Sem valor fiscal.']].map(([v, l, d]) => (
               <button key={v} type="button" onClick={() => set('provider', v)} className={cx('rounded-2xl p-3 text-left ring-1 transition cursor-pointer', f.provider === v ? 'bg-brand-50 ring-2 ring-brand-400' : 'ring-stone-200 hover:bg-stone-50')}>
                 <p className="font-medium">{l}</p><p className="text-xs text-stone-500">{d}</p>
@@ -200,7 +200,7 @@ function Config({ data, onSaved }) {
             ))}
           </div>
           {focus && (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Ambiente" className="sm:col-span-2">
                 <Select value={f.ambiente} onChange={(e) => set('ambiente', e.target.value)}>
                   <option value="homologacao">Homologação – testes, sem valor fiscal</option>
@@ -211,7 +211,7 @@ function Config({ data, onSaved }) {
               <Field label="Token de produção"><Input type="password" autoComplete="off" value={f.token_producao || ''} onChange={(e) => set('token_producao', e.target.value)} /></Field>
             </div>
           )}
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="CNPJ da loja"><Input value={maskDoc(f.cnpj)} inputMode="numeric" placeholder="00.000.000/0000-00" onChange={(e) => set('cnpj', e.target.value.replace(/\D/g, ''))} /></Field>
             <Field label="Regime tributário">
               <Select value={f.regime} onChange={(e) => set('regime', e.target.value)}>
@@ -253,7 +253,7 @@ function Config({ data, onSaved }) {
         <Card className="space-y-3 p-5">
           <h3 className="font-semibold">Formas de pagamento na nota</h3>
           <p className="text-sm text-stone-500">Como cada forma de pagamento da loja aparece na NFC-e.</p>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {methods.map((m) => (
               <Field key={m.id} label={m.label}>
                 <Select value={f.payment_codes?.[m.id] || '99'} onChange={(e) => set('payment_codes', { ...f.payment_codes, [m.id]: e.target.value })}>
@@ -268,7 +268,7 @@ function Config({ data, onSaved }) {
           <h3 className="font-semibold">Vendas pelo iFood e pela 99Food</h3>
           <p className="text-sm text-stone-500">Nas vendas pelos apps, a nota informa o app como intermediador. Os CNPJs já vêm preenchidos; o identificador da loja vem da tela iFood e 99Food quando fica em branco.</p>
           {[['ifood', 'iFood'], ['99food', '99Food']].map(([k, l]) => (
-            <div key={k} className="grid gap-3 sm:grid-cols-2">
+            <div key={k} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label={`CNPJ do ${l}`}><Input value={maskDoc(f.intermediarios?.[k]?.cnpj)} inputMode="numeric" onChange={(e) => set('intermediarios', { ...f.intermediarios, [k]: { ...f.intermediarios[k], cnpj: e.target.value.replace(/\D/g, '') } })} /></Field>
               <Field label={`Identificador da loja no ${l}`}><Input value={f.intermediarios?.[k]?.id || ''} placeholder={data.store_ids[k] || 'ID da loja no app'} onChange={(e) => set('intermediarios', { ...f.intermediarios, [k]: { ...f.intermediarios[k], id: e.target.value } })} /></Field>
             </div>
@@ -464,7 +464,7 @@ function ProfileModal({ profile, regime, codes, onClose, onSaved }) {
   const rateFor = (cst) => ['01', '02'].includes(cst);
   return (
     <Modal open onClose={onClose} title={p.id ? 'Editar perfil tributário' : 'Novo perfil tributário'} footer={<Button icon={Save} loading={saving} onClick={save}>Salvar perfil</Button>}>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Nome" className="sm:col-span-2"><Input value={p.name} onChange={set('name')} placeholder="Ex.: Produção própria" /></Field>
         <Field label="CFOP" hint="5101 produção própria · 5102 revenda · 5405 revenda com ST"><Input value={p.cfop} inputMode="numeric" maxLength={4} onChange={set('cfop')} /></Field>
         <Field label={regime === 'normal' ? 'CST do ICMS' : 'CSOSN (Simples Nacional)'}>

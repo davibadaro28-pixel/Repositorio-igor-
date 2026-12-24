@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { X, Loader2, Inbox } from 'lucide-react';
 import { STATUS, moneyInput, parseMoney } from '../lib/format.js';
 
@@ -12,7 +12,8 @@ const VARIANTS = {
   success: 'bg-emerald-600 text-white hover:bg-emerald-700',
   dark: 'bg-stone-800 text-white hover:bg-stone-900',
 };
-const SIZES = { sm: 'h-8 px-3 text-sm', md: 'h-10 px-4 text-sm', lg: 'h-12 px-5 text-base' };
+// no celular o botão pequeno ganha altura para o dedo (36 px)
+const SIZES = { sm: 'h-9 px-3 text-sm sm:h-8', md: 'h-10 px-4 text-sm', lg: 'h-12 px-5 text-base' };
 
 export function Button({ variant = 'primary', size = 'md', className, loading, children, icon: Icon, ...props }) {
   return (
@@ -83,7 +84,8 @@ export function Toggle({ checked, onChange, label, disabled }) {
         aria-checked={!!checked}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={cx('relative h-6 w-11 shrink-0 rounded-full transition', checked ? 'bg-brand-600' : 'bg-stone-300')}
+        // a área de toque passa um pouco da chave (fica confortável no celular)
+        className={cx("relative h-6 w-11 shrink-0 rounded-full transition before:absolute before:-inset-2 before:content-['']", checked ? 'bg-brand-600' : 'bg-stone-300')}
       >
         <span className={cx('absolute top-0.5 size-5 rounded-full bg-white shadow transition-all', checked ? 'left-[22px]' : 'left-0.5')} />
       </button>
@@ -120,11 +122,12 @@ export function Stat({ label, value, sub, icon: Icon, tone = 'brand' }) {
 export function PageHeader({ title, subtitle, children }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div>
+      <div className="min-w-0">
         <h1 className="text-xl font-semibold text-stone-900 sm:text-2xl">{title}</h1>
         {subtitle && <p className="mt-0.5 text-sm text-stone-500">{subtitle}</p>}
       </div>
-      {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
+      {/* max-w-full: abas largas rolam de lado em vez de empurrar a página */}
+      {children && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{children}</div>}
     </div>
   );
 }
@@ -152,28 +155,64 @@ export function ErrorBox({ children }) {
   return <div className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-red-200">{children}</div>;
 }
 
+// quantos modais estão abertos (o fundo só volta a rolar quando fecha o último)
+let openModals = 0;
+
+/** Área visível de verdade da tela: no celular encolhe quando o teclado abre */
+function useVisibleArea(active) {
+  const [area, setArea] = useState(null);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!active || !vv) return undefined;
+    const update = () => setArea({ top: vv.offsetTop, height: vv.height });
+    update();
+    vv.addEventListener('resize', update);
+    vv.addEventListener('scroll', update);
+    return () => {
+      vv.removeEventListener('resize', update);
+      vv.removeEventListener('scroll', update);
+    };
+  }, [active]);
+  return area;
+}
+
+/**
+ * Janela por cima da tela. No celular abre como folha de baixo para cima,
+ * ocupa só a área visível (o rodapé com os botões fica acima do teclado) e o conteúdo rola por dentro.
+ */
 export function Modal({ open, onClose, title, children, footer, size = 'md' }) {
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => e.key === 'Escape' && onClose?.();
+    const onKey = (e) => e.key === 'Escape' && closeRef.current?.();
     window.addEventListener('keydown', onKey);
+    openModals += 1;
     document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      openModals = Math.max(0, openModals - 1);
+      if (!openModals) document.body.style.overflow = '';
     };
-  }, [open, onClose]);
+  }, [open]);
+  const area = useVisibleArea(open);
   if (!open) return null;
   const widths = { sm: 'sm:max-w-sm', md: 'sm:max-w-lg', lg: 'sm:max-w-2xl', xl: 'sm:max-w-4xl' };
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-stone-900/40 backdrop-blur-[2px] sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}>
-      <div role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined} className={cx('flex max-h-[92dvh] w-full flex-col rounded-t-3xl bg-white shadow-xl sm:rounded-3xl', widths[size])}>
-        <div className="flex items-center justify-between gap-3 border-b border-stone-100 px-5 py-4">
-          <h2 className="text-lg font-semibold text-stone-900">{title}</h2>
-          <button onClick={onClose} className="rounded-full p-1.5 text-stone-400 hover:bg-stone-100 hover:text-stone-700" aria-label="Fechar"><X className="size-5" /></button>
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-stone-900/40 backdrop-blur-[2px] sm:items-center sm:p-4"
+      style={area ? { top: area.top, height: area.height, bottom: 'auto' } : undefined}
+      onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}
+    >
+      <div role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined} className={cx('flex max-h-[94%] w-full min-w-0 flex-col rounded-t-3xl bg-white shadow-xl sm:max-h-full sm:rounded-3xl', widths[size])}>
+        {/* alça de folha (só no celular) */}
+        <span aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-stone-200 sm:hidden" />
+        <div className="flex items-center justify-between gap-3 border-b border-stone-100 px-5 pb-3 pt-2 sm:py-4">
+          <h2 className="min-w-0 text-lg font-semibold text-stone-900">{title}</h2>
+          <button onClick={onClose} className="-mr-1.5 shrink-0 rounded-full p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-700 cursor-pointer" aria-label="Fechar"><X className="size-5" /></button>
         </div>
-        <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
-        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-stone-100 px-5 py-3">{footer}</div>}
+        <div className={cx('min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4', !footer && 'pb-[max(1rem,env(safe-area-inset-bottom))]')}>{children}</div>
+        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-stone-100 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-3">{footer}</div>}
       </div>
     </div>
   );
@@ -181,12 +220,13 @@ export function Modal({ open, onClose, title, children, footer, size = 'md' }) {
 
 export function Tabs({ tabs, value, onChange, className }) {
   return (
-    <div className={cx('no-scrollbar flex gap-1 overflow-x-auto rounded-xl bg-stone-100 p-1', className)}>
+    <div className={cx('no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-xl bg-stone-100 p-1', className)}>
       {tabs.map((t) => (
         <button
           key={t.value}
+          type="button"
           onClick={() => onChange(t.value)}
-          className={cx('whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition cursor-pointer', value === t.value ? 'bg-white text-brand-700 shadow-sm' : 'text-stone-600 hover:text-stone-900')}
+          className={cx('shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition cursor-pointer sm:py-1.5', value === t.value ? 'bg-white text-brand-700 shadow-sm' : 'text-stone-600 hover:text-stone-900')}
         >
           {t.label}
           {t.count != null && <span className="ml-1.5 rounded-full bg-brand-100 px-1.5 text-xs text-brand-700">{t.count}</span>}
@@ -196,10 +236,56 @@ export function Tabs({ tabs, value, onChange, className }) {
   );
 }
 
-export function Table({ children, className }) {
+// Tabela que vira lista de cartões no celular (< 640 px): cada linha é um cartão,
+// a 1ª coluna é o título, as outras aparecem com o nome da coluna em cima do valor
+// e a coluna sem título (ações) fica no canto do cartão.
+// Para as ações irem para baixo do cartão (vários botões), use className={ACTIONS_ROW} na célula.
+const CARDS = [
+  'max-sm:block max-sm:[&_tbody]:block max-sm:[&_thead]:hidden',
+  'max-sm:[&_tbody_tr]:relative max-sm:[&_tbody_tr]:grid max-sm:[&_tbody_tr]:gap-x-4 max-sm:[&_tbody_tr]:gap-y-2 max-sm:[&_tbody_tr]:px-4 max-sm:[&_tbody_tr]:py-3',
+  'max-sm:[&_td]:min-w-0 max-sm:[&_td]:p-0 max-sm:[&_td]:text-left max-sm:[&_td]:break-words max-sm:[&_td:empty]:hidden',
+  'max-sm:[&_td:first-child]:col-span-full max-sm:[&_td:first-child]:pr-12',
+  'max-sm:[&_td[data-label]]:before:mb-0.5 max-sm:[&_td[data-label]]:before:block max-sm:[&_td[data-label]]:before:text-[11px] max-sm:[&_td[data-label]]:before:font-medium max-sm:[&_td[data-label]]:before:uppercase max-sm:[&_td[data-label]]:before:tracking-wide max-sm:[&_td[data-label]]:before:text-stone-500 max-sm:[&_td[data-label]]:before:content-[attr(data-label)]',
+  'max-sm:[&_td:not([data-label]):not(:first-child)]:absolute max-sm:[&_td:not([data-label]):not(:first-child)]:right-2 max-sm:[&_td:not([data-label]):not(:first-child)]:top-2',
+].join(' ');
+const COLS = { 2: 'max-sm:[&_tbody_tr]:grid-cols-2', 3: 'max-sm:[&_tbody_tr]:grid-cols-3' };
+/** Célula de ações que, no celular, ocupa a linha de baixo do cartão (em vez do canto) */
+export const ACTIONS_ROW = 'max-sm:!static max-sm:col-span-full';
+
+/** Copia o título de cada coluna para as células (data-label), usado nos cartões do celular */
+function useColumnLabels(ref, on) {
+  useLayoutEffect(() => {
+    const table = ref.current;
+    if (!on || !table) return undefined;
+    const label = () => {
+      const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+      for (const tr of table.querySelectorAll('tbody tr')) {
+        let col = 0;
+        for (const td of tr.children) {
+          const l = col > 0 ? heads[col] : '';
+          if (l && td.getAttribute('data-label') !== l) td.setAttribute('data-label', l);
+          else if (!l && td.hasAttribute('data-label')) td.removeAttribute('data-label');
+          col += td.colSpan || 1;
+        }
+      }
+    };
+    label();
+    const mo = new MutationObserver(label);
+    mo.observe(table, { childList: true, subtree: true, characterData: true });
+    return () => mo.disconnect();
+  }, [ref, on]);
+}
+
+/**
+ * Tabela. cards: no celular vira lista de cartões (2 ou 3 colunas de dados por cartão);
+ * sem cards, a tabela rola de lado dentro do próprio quadro.
+ */
+export function Table({ children, className, cards }) {
+  const ref = useRef(null);
+  useColumnLabels(ref, !!cards);
   return (
     <div className={cx('overflow-x-auto', className)}>
-      <table className="w-full text-left text-sm [&_td]:px-3 [&_td]:py-2.5 [&_th]:px-3 [&_th]:py-2 [&_th]:text-xs [&_th]:font-medium [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-stone-500 [&_tbody_tr]:border-t [&_tbody_tr]:border-stone-100">
+      <table ref={ref} className={cx('w-full text-left text-sm [&_td]:px-3 [&_td]:py-2.5 [&_th]:px-3 [&_th]:py-2 [&_th]:text-xs [&_th]:font-medium [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-stone-500 [&_tbody_tr]:border-t [&_tbody_tr]:border-stone-100', cards && CARDS, cards && (COLS[cards] || COLS[2]))}>
         {children}
       </table>
     </div>

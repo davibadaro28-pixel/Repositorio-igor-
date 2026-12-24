@@ -30,7 +30,7 @@ export default function Encomendas() {
       {!list.data ? <Spinner /> : !orders.length ? (
         <Card><Empty icon={CalendarDays} title="Nenhuma encomenda nesta semana">Encomendas feitas pelo cardápio digital (opção “Agendar”) ou no PDV (marcando “Encomenda”) aparecem aqui.</Empty></Card>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
           {days.map((d) => {
             const dayOrders = orders.filter((o) => o.scheduled_for.slice(0, 10) === d);
             if (!dayOrders.length) return null;

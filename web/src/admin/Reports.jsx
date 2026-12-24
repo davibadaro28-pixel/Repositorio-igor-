@@ -32,7 +32,7 @@ export default function Reports() {
       </Card>
       {!data ? <Spinner /> : (
         <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
             <Stat label="Faturamento" value={brl(data.revenue_cents)} sub={`descontos ${brl(data.discount_cents)}`} icon={DollarSign} />
             <Stat label="Pedidos" value={data.orders} icon={ShoppingBag} tone="blue" />
             <Stat label="Ticket médio" value={brl(data.avg_ticket_cents)} icon={Receipt} tone="green" />
@@ -79,7 +79,7 @@ export default function Reports() {
             <ColumnChart data={data.byDay.map((d) => ({ label: dateBR(d.day).slice(0, 5), value: d.revenue_cents, tip: dateBR(d.day), extra: `${d.orders} pedidos` }))} />
           </Card>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card className="p-4">
               <h3 className="font-semibold">Pedidos por horário</h3>
               <p className="mb-2 text-xs text-stone-500">Ajuda a escalar equipe e produção</p>
@@ -101,7 +101,7 @@ export default function Reports() {
             </Card>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <Card className="p-4"><h3 className="mb-3 font-semibold">Por categoria</h3><BarList data={data.categories.map((c) => ({ label: c.name, value: c.revenue_cents, sub: `${qty(c.qty)} un` }))} /></Card>
             <Card className="p-4"><h3 className="mb-3 font-semibold">Por forma de pagamento</h3><BarList data={data.byPayment.map((p) => ({ label: methodLabel(methods, p.method), value: p.amount_cents, sub: p.fee_cents ? `taxa ${brl(p.fee_cents)}` : '' }))} /></Card>
             <Card className="p-4 space-y-5">
@@ -110,7 +110,7 @@ export default function Reports() {
             </Card>
           </div>
 
-          <div className="grid gap-4 xl:grid-cols-[2fr_1fr]">
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <Card>
               <h3 className="border-b border-stone-100 px-4 py-3 font-semibold">Produtos vendidos</h3>
               <Table>

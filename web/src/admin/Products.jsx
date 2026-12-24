@@ -73,7 +73,7 @@ export default function Products() {
         <Button icon={Plus} onClick={() => setEditing(blank(Number(cat) || categories.data[0]?.id))}>Novo produto</Button>
       </PageHeader>
 
-      <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
         <Card className="h-fit p-2">
           <button onClick={() => setCat('')} className={cx('w-full rounded-lg px-3 py-2 text-left text-sm font-medium cursor-pointer', !cat ? 'bg-brand-50 text-brand-700' : 'hover:bg-stone-50')}>Todas</button>
           {categories.data.map((c, i) => (
@@ -234,7 +234,7 @@ function ProductModal({ product, categories, onClose, onSaved }) {
         <Button loading={saving} onClick={save}>Salvar</Button>
       </>
     }>
-      <div className="grid gap-5 md:grid-cols-[220px_1fr]">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-[220px_minmax(0,1fr)]">
         <div>
           <label className="relative block aspect-square cursor-pointer overflow-hidden rounded-2xl bg-brand-50 ring-1 ring-brand-100">
             {p.image ? <img src={p.image} alt="" className="size-full object-cover" /> : <span className="flex size-full flex-col items-center justify-center text-sm text-brand-500"><ImagePlus className="mb-1 size-8" /> Adicionar foto</span>}
@@ -251,7 +251,7 @@ function ProductModal({ product, categories, onClose, onSaved }) {
           </div>
         </div>
         <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="Nome"><Input value={p.name} onChange={(e) => set({ name: e.target.value })} /></Field>
             <Field label="Categoria">
               <Select value={p.category_id} onChange={(e) => set({ category_id: Number(e.target.value) })}>
