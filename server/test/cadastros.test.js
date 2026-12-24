@@ -111,3 +111,15 @@ test('alterar cadastro que não existe responde 404', async () => {
   assert.equal((await api('/users/9999', { method: 'PUT', body: { name: 'X', login: 'x', role: 'caixa' } })).status, 404);
   assert.equal((await api('/customers/9999', { method: 'PUT', body: { name: 'X' } })).status, 404);
 });
+
+test('períodos e datas: data inexistente não derruba o relatório e período invertido é avisado', async () => {
+  assert.equal((await api('/reports/summary?to=2026-13-01')).status, 200, 'mês 13 vira o padrão (antes: erro interno)');
+  assert.equal((await api('/couriers/report?to=2026-99-99')).status, 200);
+  const invertido = await api('/reports/summary?from=2026-12-31&to=2026-01-01');
+  assert.equal(invertido.status, 400);
+  assert.match(invertido.data.error, /data inicial/);
+  assert.equal((await api('/finance/cashflow?from=0001-01-01&to=9999-12-31')).status, 400, 'fluxo de caixa dia a dia tem limite de período');
+  assert.equal((await api('/finance/cashflow?from=2025-01-01&to=2026-12-31')).status, 200);
+  const conta = await api('/finance/entries', { method: 'POST', body: { type: 'despesa', description: 'x', amount_cents: 100, due_date: '2026-02-31' } });
+  assert.equal(conta.status, 400, 'vencimento em 31/02');
+});

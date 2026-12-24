@@ -92,7 +92,7 @@ r.delete('/finance/entries/:id', (req, res) => {
 
 // Fluxo de caixa realizado (por dia): recebimentos de vendas + lançamentos pagos
 r.get('/finance/cashflow', (req, res) => {
-  const { from, to, fromTs, toTs } = range(req.query, 30);
+  const { from, to, fromTs, toTs } = range(req.query, 30, { maxDays: 731 });
   const sales = all(
     `SELECT substr(created_at, 1, 10) AS day, SUM(amount_cents) AS gross, SUM(fee_cents) AS fees
      FROM order_payments WHERE created_at BETWEEN ? AND ? GROUP BY day`, fromTs, toTs,
