@@ -40,10 +40,15 @@ for (const loja of lojas) {
       assert.ok(HHMM.test(h.open) && HHMM.test(h.close), `horário de ${d}: ${h.open}–${h.close}`);
     }
     for (const [name, fee] of cfg.zones || []) assert.ok(name && Number.isInteger(fee) && fee >= 0, `bairro ${name}: taxa em centavos`);
+    // arquivos servidos da pasta public/ da loja: ícones do app (manifesto), logo e fotos do cardápio
+    const file = (path) => existsSync(join(root, 'lojas', loja, 'public', path));
+    for (const icon of ['/img/icon-192.png', '/img/icon-512.png']) assert.ok(file(icon), `falta ${icon} (ícone do app)`);
+    if (cfg.store.logo && !cfg.store.logo.startsWith('data:')) assert.ok(file(cfg.store.logo), `falta o logo ${cfg.store.logo}`);
     assert.ok(Array.isArray(catalog) && catalog.length, 'cardápio com categorias');
     for (const cat of catalog) {
       for (const p of cat.products) {
         const where = `${cat.name} → ${p.name}`;
+        if (p.image) assert.ok(file(p.image), `${where}: falta a foto ${p.image}`);
         assert.ok(p.variants?.length, `${where}: sem preço`);
         for (const v of p.variants) assert.ok(Number.isFinite(v.price) && v.price >= 0, `${where}: preço inválido`);
         const groups = p.option_groups || [];
