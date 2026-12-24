@@ -72,7 +72,9 @@ export default function FiscalBox({ orderId, compact }) {
     return <p className="text-xs text-stone-400">Nota fiscal desligada. <Link to="/admin/fiscal" className="underline">Ativar NFC-e</Link></p>;
   }
   if (!o) return null;
-  const canEmit = o.status !== 'cancelado' && user.role !== 'cozinha' && user.role !== 'entregador';
+  // emitir e consultar a nota: PDV, caixa ou notas fiscais
+  const canOperate = canAccess(user, 'pdv') || canAccess(user, 'caixa') || canAccess(user, 'fiscal');
+  const canEmit = o.status !== 'cancelado' && canOperate;
 
   const sync = async () => {
     setBusy(true);
@@ -87,18 +89,19 @@ export default function FiscalBox({ orderId, compact }) {
     }
   };
 
-  const tone = !doc ? 'bg-stone-50 ring-stone-200' : FISCAL_STATUS[doc.status].color;
+  const info = doc && (FISCAL_STATUS[doc.status] || { label: `NFC-e: ${doc.status}`, color: 'bg-stone-50 text-stone-700 ring-stone-200' });
+  const tone = !doc ? 'bg-stone-50 ring-stone-200' : info.color;
   return (
     <div className={cx('space-y-2 rounded-2xl px-3 py-2.5 text-sm ring-1', tone)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-2 font-medium">
           {!doc ? <Receipt className="size-4" /> : doc.status === 'processando' ? <Loader2 className="size-4 animate-spin" /> : doc.status === 'autorizado' ? <CheckCircle2 className="size-4" /> : doc.status === 'cancelado' ? <XCircle className="size-4" /> : <AlertTriangle className="size-4" />}
-          {!doc ? 'Nota fiscal (NFC-e)' : `${FISCAL_STATUS[doc.status].label}${doc.number ? ` nº ${doc.number}` : ''}${doc.series ? ` · série ${doc.series}` : ''}`}
+          {!doc ? 'Nota fiscal (NFC-e)' : `${info.label}${doc.number ? ` nº ${doc.number}` : ''}${doc.series ? ` · série ${doc.series}` : ''}`}
         </p>
         <div className="flex flex-wrap gap-1.5">
           {!doc && canEmit && <Button size="sm" icon={Receipt} onClick={() => setEmitOpen(true)}>Emitir NFC-e</Button>}
           {doc?.status === 'autorizado' && <DanfeButton doc={doc} />}
-          {doc?.status === 'processando' && <Button size="sm" variant="secondary" icon={RefreshCw} loading={busy} onClick={sync}>Consultar</Button>}
+          {doc?.status === 'processando' && canOperate && <Button size="sm" variant="secondary" icon={RefreshCw} loading={busy} onClick={sync}>Consultar</Button>}
           {['rejeitado', 'cancelado', 'denegado'].includes(doc?.status) && canEmit && doc.status !== 'denegado' && (
             <Button size="sm" variant={doc.status === 'rejeitado' ? 'primary' : 'secondary'} icon={Receipt} onClick={() => setEmitOpen(true)}>{doc.status === 'rejeitado' ? 'Emitir de novo' : 'Emitir nova nota'}</Button>
           )}
@@ -143,12 +146,11 @@ function EmitModal({ order, onClose, onDone }) {
     }
   };
   return (
-    <Modal open onClose={onClose} size="sm" title={`NFC-e do pedido #${order.id}`} footer={<Button loading={loading} icon={Receipt} onClick={submit}>Emitir {brl(order.total_cents)}</Button>}>
+    <Modal open onClose={onClose} size="sm" error={err} title={`NFC-e do pedido #${order.id}`} footer={<Button loading={loading} icon={Receipt} onClick={submit}>Emitir {brl(order.total_cents)}</Button>}>
       <div className="space-y-3">
         <Field label="CPF ou CNPJ na nota (opcional)" hint="Deixe em branco se o cliente não quiser.">
           <Input value={doc} inputMode="numeric" placeholder="000.000.000-00" onChange={(e) => setDoc(maskDoc(e.target.value))} autoFocus />
         </Field>
-        <ErrorBox>{err}</ErrorBox>
       </div>
     </Modal>
   );
@@ -170,7 +172,7 @@ export function CancelNoteModal({ doc, onClose, onDone }) {
     }
   };
   return (
-    <Modal open onClose={onClose} size="sm" title={`Cancelar NFC-e${doc.number ? ` nº ${doc.number}` : ''}`} footer={
+    <Modal open onClose={onClose} size="sm" error={err} title={`Cancelar NFC-e${doc.number ? ` nº ${doc.number}` : ''}`} footer={
       <>
         <Button variant="ghost" onClick={onClose}>Voltar</Button>
         <Button variant="danger" loading={loading} disabled={reason.trim().length < 15} onClick={submit}>Cancelar nota</Button>
@@ -181,7 +183,6 @@ export function CancelNoteModal({ doc, onClose, onDone }) {
         <Field label="Motivo (mínimo 15 letras)" hint={`${reason.trim().length}/15`}>
           <Textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Ex.: Cliente desistiu da compra antes de receber" />
         </Field>
-        <ErrorBox>{err}</ErrorBox>
       </div>
     </Modal>
   );

@@ -4,6 +4,7 @@ import { IS_PREVIEW } from '../lib/env.js';
 import { useApi } from '../lib/api.js';
 import { brl, dateTimeBR, phone, addressLine, methodLabel, TYPE, CHANNEL, optionsList } from '../lib/format.js';
 import { useSettings } from './AdminApp.jsx';
+import { segmentCopy } from '../lib/segment.js';
 
 /** Comanda / cupom não fiscal para impressora térmica 80 mm */
 export default function PrintOrder() {
@@ -26,9 +27,9 @@ export default function PrintOrder() {
       <div className="print-area mx-auto w-[76mm] bg-white p-2 font-mono text-[12px] leading-tight text-black shadow print:shadow-none">
         <div className="text-center">
           <p className="text-[15px] font-bold">{store.name.toUpperCase()}</p>
-          <p>{store.tagline}</p>
-          <p className="text-[10px]">{store.address}</p>
-          <p className="text-[10px]">{store.phone}</p>
+          {store.tagline && <p>{store.tagline}</p>}
+          {store.address && <p className="text-[10px]">{store.address}</p>}
+          {store.phone && <p className="text-[10px]">{store.phone}</p>}
         </div>
         {line}
         <p className="text-center text-[18px] font-bold">PEDIDO #{o.id}</p>
@@ -49,7 +50,7 @@ export default function PrintOrder() {
         {o.items.map((i) => (
           <div key={i.id} className="mb-1">
             <div className="flex justify-between gap-2">
-              <span><b>{i.qty}x</b> {i.name}{i.variant_name ? ` (${i.variant_name})` : ''}</span>
+              <span><b>{i.qty}x</b> {i.name}{i.variant_name ? ` – ${i.variant_name}` : ''}</span>
               <span className="shrink-0">{brl(i.total_cents)}</span>
             </div>
             {optionsList(i.options).map((x) => <p key={x} className="pl-3">+ {x}</p>)}
@@ -64,12 +65,12 @@ export default function PrintOrder() {
         {line}
         <p><b>Pagamento:</b> {o.payments.length ? o.payments.map((p) => `${methodLabel(methods, p.method)} ${brl(p.amount_cents)}`).join(' + ') : methodLabel(methods, o.payment_method)}</p>
         <p className="font-bold">{o.paid ? 'PAGO' : 'A RECEBER'}</p>
-        {o.change_for_cents ? <p><b>Troco para:</b> {brl(o.change_for_cents)} (levar {brl(o.change_for_cents - o.total_cents)})</p> : null}
+        {o.change_for_cents > o.total_cents ? <p><b>Troco para:</b> {brl(o.change_for_cents)} (levar {brl(o.change_for_cents - o.total_cents)})</p> : null}
         {o.notes && <p className="mt-1 font-bold">OBS: {o.notes}</p>}
         {line}
         <p className="text-center text-[10px]">Documento sem valor fiscal</p>
-        <p className="text-center">Obrigada pela preferência! 🎀</p>
-        <p className="text-center text-[10px]">@{store.instagram}</p>
+        <p className="text-center">Agradecemos a preferência! {segmentCopy(store).emoji}</p>
+        {store.instagram && <p className="text-center text-[10px]">@{store.instagram.replace(/^@/, '')}</p>}
       </div>
       {IS_PREVIEW ? (
         <div className="mt-4 text-center print:hidden">
