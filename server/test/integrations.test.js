@@ -157,7 +157,25 @@ test('99Food: cancelamento pelo app cancela na loja e devolve o estoque', async 
   assert.ok(!food99Api.calls.some((c) => c.url === '/v1/order/order/cancel'), 'não avisa de volta quem cancelou');
 });
 
+test('99Food: pedido novo sem itens não entra (a 99Food reenvia)', async () => {
+  const raw = `{"app_id":1,"app_shop_id":"lacos","type":"orderNew","timestamp":1,"data":{"order_id":5764607801871631999}}`;
+  const r = await api('/hooks/99food', { method: 'POST', raw, token: null, headers: { 'didi-header-sign': sign(raw) } });
+  assert.equal(r.status, 500);
+  assert.ok(!(await api('/orders?channel=99food')).data.some((o) => o.external_id === '5764607801871631999'));
+});
+
 // ---------- iFood ----------
+
+test('iFood: webhook confere a assinatura e recusa corpo inválido', async () => {
+  const { createHmac } = await import('node:crypto');
+  const hmac = (raw) => createHmac('sha256', 'csecret').update(raw).digest('hex');
+  const raw = '[{"id":"evx","code":"XYZ","orderId":"nao-existe"}]';
+  assert.equal((await api('/hooks/ifood', { method: 'POST', raw, token: null, headers: { 'x-ifood-signature': 'errada' } })).status, 401);
+  assert.equal((await api('/hooks/ifood', { method: 'POST', raw, token: null, headers: { 'x-ifood-signature': hmac(raw).toUpperCase() } })).status, 202);
+  const lixo = 'não é json';
+  const r = await fetch(`${base}/hooks/ifood`, { method: 'POST', headers: { 'content-type': 'text/plain', 'x-ifood-signature': hmac(lixo) }, body: lixo });
+  assert.equal(r.status, 401, 'sem corpo JSON não há assinatura a conferir');
+});
 
 test('iFood: polling importa o pedido, confirma o evento e aceitar avisa o iFood', async () => {
   const { poll } = await import('../integrations/ifood.js');
