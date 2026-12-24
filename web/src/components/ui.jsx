@@ -209,7 +209,7 @@ function useVisibleArea(active) {
  * Janela por cima da tela. No celular abre como folha de baixo para cima,
  * ocupa só a área visível (o rodapé com os botões fica acima do teclado) e o conteúdo rola por dentro.
  */
-export function Modal({ open, onClose, title, children, footer, size = 'md' }) {
+export function Modal({ open, onClose, title, children, footer, error, size = 'md' }) {
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   useEffect(() => {
@@ -241,7 +241,9 @@ export function Modal({ open, onClose, title, children, footer, size = 'md' }) {
           <h2 className="min-w-0 text-lg font-semibold text-stone-900">{title}</h2>
           <button onClick={onClose} className="-mr-1.5 shrink-0 rounded-full p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-700 cursor-pointer" aria-label="Fechar"><X className="size-5" /></button>
         </div>
-        <div className={cx('min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4', !footer && 'pb-[max(1rem,env(safe-area-inset-bottom))]')}>{children}</div>
+        <div className={cx('min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4', !footer && !error && 'pb-[max(1rem,env(safe-area-inset-bottom))]')}>{children}</div>
+        {/* erro sempre à vista, logo acima dos botões (não fica perdido no fim de um formulário longo) */}
+        {error && <div role="alert" className="border-t border-red-100 bg-red-50 px-5 py-2.5 text-sm text-red-700">{error}</div>}
         {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-stone-100 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-3">{footer}</div>}
       </div>
     </div>

@@ -124,7 +124,7 @@ function Docs({ environment, enabled }) {
         { value: 'atencao', label: 'Com problema', count: attention || null }, { value: 'cancelado', label: 'Canceladas' },
       ]} />
       <Card>
-        {list.error && !list.data ? <div className="p-4"><ErrorBox>{list.error}</ErrorBox></div> : !list.data ? <Spinner /> : !list.data.docs.length ? (
+        {list.error ? <div className="p-4"><ErrorBox>{list.error}</ErrorBox></div> : !list.data ? <Spinner /> : !list.data.docs.length ? (
           <Empty icon={Receipt} title="Nenhuma nota no período">{enabled ? 'Emita pelo botão “Emitir NFC-e” no pedido ou ligue a emissão automática.' : 'Ligue a emissão em Configuração.'}</Empty>
         ) : (
           <>
@@ -496,7 +496,7 @@ function ProfileModal({ profile, regime, codes, onClose, onSaved }) {
   };
   const rateFor = (cst) => ['01', '02'].includes(cst);
   return (
-    <Modal open onClose={onClose} title={p.id ? 'Editar perfil tributário' : 'Novo perfil tributário'} footer={<Button icon={Save} loading={saving} onClick={save}>Salvar perfil</Button>}>
+    <Modal open onClose={onClose} error={err} title={p.id ? 'Editar perfil tributário' : 'Novo perfil tributário'} footer={<Button icon={Save} loading={saving} onClick={save}>Salvar perfil</Button>}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Nome" className="sm:col-span-2"><Input value={p.name} onChange={set('name')} placeholder="Ex.: Produção própria" /></Field>
         <Field label="CFOP" hint="5101 produção própria · 5102 revenda · 5405 revenda com ST"><Input value={p.cfop} inputMode="numeric" maxLength={4} onChange={set('cfop')} /></Field>
@@ -522,7 +522,6 @@ function ProfileModal({ profile, regime, codes, onClose, onSaved }) {
             <Field label="Classificação tributária (cClassTrib)" hint="6 dígitos (ex.: 000001)"><Input value={p.ibs_cbs_class || ''} inputMode="numeric" maxLength={6} onChange={set('ibs_cbs_class')} /></Field>
           </>
         )}
-        <div className="sm:col-span-2"><ErrorBox>{err}</ErrorBox></div>
       </div>
     </Modal>
   );

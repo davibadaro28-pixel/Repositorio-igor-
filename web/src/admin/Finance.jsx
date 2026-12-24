@@ -78,7 +78,7 @@ function Entries({ from, to }) {
         <Button icon={Plus} onClick={() => setEdit({ type: 'despesa', description: '', amount_cents: 0, due_date: todayISO(), status: 'pendente', category_id: '', repeat_months: 1 })}>Novo lançamento</Button>
       </div>
       <Card>
-        {list.error && !list.data ? <div className="p-4"><ErrorBox>{list.error}</ErrorBox></div> : !list.data ? <Spinner /> : !rows.length ? <Empty title="Nenhum lançamento no período">Cadastre aluguel, energia, compras, salários… Para contas fixas use “repetir por X meses”.</Empty> : (
+        {list.error ? <div className="p-4"><ErrorBox>{list.error}</ErrorBox></div> : !list.data ? <Spinner /> : !rows.length ? <Empty title="Nenhum lançamento no período">Cadastre aluguel, energia, compras, salários… Para contas fixas use “repetir por X meses”.</Empty> : (
           <>
           {/* celular: lista compacta; tocar no lançamento abre a edição */}
           <ul className="divide-y divide-stone-100 sm:hidden">
@@ -176,7 +176,7 @@ function EntryModal({ entry, cats, onClose, onSaved, onCats }) {
     }
   };
   return (
-    <Modal open onClose={onClose} title={f.id ? 'Editar lançamento' : 'Novo lançamento'} footer={
+    <Modal open onClose={onClose} error={err} title={f.id ? 'Editar lançamento' : 'Novo lançamento'} footer={
       <>
         {f.id && <ConfirmButton className="mr-auto" onConfirm={del} confirmLabel="Excluir mesmo?" />}
         <Button loading={saving} onClick={save}>Salvar</Button>
@@ -200,14 +200,14 @@ function EntryModal({ entry, cats, onClose, onSaved, onCats }) {
         </Field>
         {!f.id && <Field label="Repetir por quantos meses?" hint="1 = só este mês. Ex.: 12 para aluguel"><Input type="number" min="1" max="36" value={f.repeat_months} onChange={(e) => setF({ ...f, repeat_months: Number(e.target.value) })} /></Field>}
         <Field label="Observações" className="sm:col-span-2"><Textarea value={f.notes || ''} onChange={(e) => setF({ ...f, notes: e.target.value })} /></Field>
-        <div className="sm:col-span-2"><ErrorBox>{err}</ErrorBox></div>
       </div>
     </Modal>
   );
 }
 
 function Cashflow({ from, to }) {
-  const { data } = useApi(`/finance/cashflow?from=${from}&to=${to}`);
+  const { data, error } = useApi(`/finance/cashflow?from=${from}&to=${to}`);
+  if (error) return <ErrorBox>{error}</ErrorBox>;
   if (!data) return <Spinner />;
   const ent = data.days.reduce((s, d) => s + d.entradas, 0);
   const sai = data.days.reduce((s, d) => s + d.saidas, 0);
@@ -250,7 +250,8 @@ function Cashflow({ from, to }) {
 
 function DRE({ from, to }) {
   const [mode, setMode] = useState('compras');
-  const { data } = useApi(`/finance/dre?from=${from}&to=${to}&cmv=${mode}`);
+  const { data, error } = useApi(`/finance/dre?from=${from}&to=${to}&cmv=${mode}`);
+  if (error) return <ErrorBox>{error}</ErrorBox>;
   if (!data) return <Spinner />;
   const rl = data.receita_liquida || 1;
   const Row = ({ label, value, strong, neg, indent, note }) => (

@@ -174,7 +174,7 @@ function EditModal({ customer, onClose, onSaved }) {
   };
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   return (
-    <Modal open onClose={onClose} title={f.id ? 'Editar cliente' : 'Novo cliente'} footer={<Button loading={saving} onClick={save}>Salvar</Button>}>
+    <Modal open onClose={onClose} error={err} title={f.id ? 'Editar cliente' : 'Novo cliente'} footer={<Button loading={saving} onClick={save}>Salvar</Button>}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Nome" className="sm:col-span-2"><Input value={f.name} onChange={set('name')} /></Field>
         <Field label="WhatsApp"><Input value={f.phone} onChange={(e) => setF({ ...f, phone: maskPhone(e.target.value) })} inputMode="tel" /></Field>
@@ -187,7 +187,6 @@ function EditModal({ customer, onClose, onSaved }) {
         <Field label="Referência"><Input value={f.reference || ''} onChange={set('reference')} /></Field>
         {f.id && <Field label="Pontos de fidelidade"><Input type="number" min="0" value={f.points ?? 0} onChange={set('points')} /></Field>}
         <Field label="Observações" className="sm:col-span-2" hint="Ex.: alergias, preferências"><Textarea value={f.notes || ''} onChange={set('notes')} /></Field>
-        <div className="sm:col-span-2"><ErrorBox>{err}</ErrorBox></div>
       </div>
     </Modal>
   );

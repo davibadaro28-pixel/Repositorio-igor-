@@ -72,7 +72,7 @@ function UserModal({ user, onClose, onSaved }) {
     }
   };
   return (
-    <Modal open onClose={onClose} title={f.id ? 'Editar usuário' : 'Novo usuário'} footer={<Button loading={saving} onClick={save}>Salvar</Button>}>
+    <Modal open onClose={onClose} error={err} title={f.id ? 'Editar usuário' : 'Novo usuário'} footer={<Button loading={saving} onClick={save}>Salvar</Button>}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Nome"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
         <Field label="Login"><Input value={f.login} onChange={(e) => setF({ ...f, login: e.target.value.toLowerCase().replace(/\s/g, '') })} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" /></Field>
@@ -85,7 +85,6 @@ function UserModal({ user, onClose, onSaved }) {
           <Input type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="new-password" />
         </Field>
         {f.id && <div className="sm:col-span-2"><Toggle checked={!!f.active} onChange={(v) => setF({ ...f, active: v ? 1 : 0 })} label="Ativo (pode entrar no sistema)" /></div>}
-        <div className="sm:col-span-2"><ErrorBox>{err}</ErrorBox></div>
       </div>
     </Modal>
   );

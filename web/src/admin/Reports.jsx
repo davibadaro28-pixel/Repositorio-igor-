@@ -28,7 +28,7 @@ export default function Reports() {
       <Card className="mb-4 p-3">
         <DateRange from={from} to={to} onChange={(f, t) => { setFrom(f); setTo(t); }} presets={presets} />
       </Card>
-      {error && !data ? <ErrorBox>{error}</ErrorBox> : !data ? <Spinner /> : (
+      {error ? <ErrorBox>{error}</ErrorBox> : !data ? <Spinner /> : (
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-5">
             <Stat label="Faturamento" value={brl(data.revenue_cents)} sub={`descontos ${brl(data.discount_cents)}`} icon={DollarSign} />

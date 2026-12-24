@@ -117,7 +117,7 @@ function IngredientModal({ ing, onClose, onSaved }) {
     }
   };
   return (
-    <Modal open onClose={onClose} title={f.id ? 'Editar insumo' : 'Novo insumo'} footer={
+    <Modal open onClose={onClose} error={err} title={f.id ? 'Editar insumo' : 'Novo insumo'} footer={
       <>
         {f.id && <ConfirmButton className="mr-auto" onConfirm={del} confirmLabel="Excluir mesmo?" />}
         <Button loading={saving} onClick={save}>Salvar</Button>
@@ -137,7 +137,6 @@ function IngredientModal({ ing, onClose, onSaved }) {
         <Field label={`Estoque mínimo (${f.unit})`} hint="Avisa no painel quando chegar neste nível"><Input type="number" min="0" inputMode="decimal" value={f.min_qty} onChange={(e) => setF({ ...f, min_qty: Number(e.target.value) })} /></Field>
         <Field label="Fornecedor"><Input value={f.supplier || ''} onChange={(e) => setF({ ...f, supplier: e.target.value })} /></Field>
         <Toggle checked={!!f.active} onChange={(v) => setF({ ...f, active: v ? 1 : 0 })} label="Ativo" />
-        <div className="sm:col-span-2"><ErrorBox>{err}</ErrorBox></div>
       </div>
     </Modal>
   );
@@ -166,7 +165,7 @@ function MoveModal({ ing, type: initialType, onClose, onSaved }) {
     }
   };
   return (
-    <Modal open onClose={onClose} size="sm" title={ing.name} footer={<Button loading={saving} onClick={save}>Confirmar</Button>}>
+    <Modal open onClose={onClose} error={err} size="sm" title={ing.name} footer={<Button loading={saving} onClick={save}>Confirmar</Button>}>
       <div className="space-y-3">
         <Tabs value={type} onChange={setType} tabs={[{ value: 'entrada', label: 'Compra' }, { value: 'perda', label: 'Perda' }, { value: 'saida', label: 'Saída' }, { value: 'ajuste', label: 'Inventário' }]} />
         <p className="text-sm text-stone-500">Saldo atual: <b>{qty(ing.stock_qty)} {ing.unit}</b></p>
@@ -180,7 +179,6 @@ function MoveModal({ ing, type: initialType, onClose, onSaved }) {
           </>
         )}
         <Field label="Observação"><Input value={note} onChange={(e) => setNote(e.target.value)} placeholder={type === 'perda' ? 'Ex.: venceu, caiu' : ''} /></Field>
-        <ErrorBox>{err}</ErrorBox>
       </div>
     </Modal>
   );
@@ -188,9 +186,10 @@ function MoveModal({ ing, type: initialType, onClose, onSaved }) {
 
 function CMV() {
   const { settings } = useSettings();
-  const { data, reload } = useApi('/stock/cmv');
+  const { data, error, reload } = useApi('/stock/cmv');
   const [recipe, setRecipe] = useState(null);
   const [only, setOnly] = useState('all');
+  if (error && !data) return <ErrorBox>{error}</ErrorBox>;
   if (!data) return <Spinner />;
   const rows = data.filter((r) => (only === 'missing' ? !r.recipe_items : only === 'done' ? r.recipe_items : true));
   const withRecipe = data.filter((r) => r.recipe_items).length;
@@ -223,7 +222,8 @@ function CMV() {
 }
 
 function Movements() {
-  const { data } = useApi('/stock/movements?limit=300');
+  const { data, error } = useApi('/stock/movements?limit=300');
+  if (error && !data) return <ErrorBox>{error}</ErrorBox>;
   if (!data) return <Spinner />;
   if (!data.length) return <Card><Empty title="Nenhuma movimentação ainda" /></Card>;
   const labels = { entrada: 'Compra', saida: 'Saída', perda: 'Perda', ajuste: 'Inventário', venda: 'Venda', estorno: 'Estorno' };
@@ -297,7 +297,7 @@ export function RecipeModal({ product, onClose }) {
   };
 
   return (
-    <Modal open onClose={onClose} size="lg" title={<span className="flex items-center gap-2"><FlaskConical className="size-5 text-brand-500" /> Ficha técnica · {product.name}</span>} footer={<Button loading={saving} onClick={save} disabled={!vid}>Salvar ficha</Button>}>
+    <Modal open onClose={onClose} error={err} size="lg" title={<span className="flex items-center gap-2"><FlaskConical className="size-5 text-brand-500" /> Ficha técnica · {product.name}</span>} footer={<Button loading={saving} onClick={save} disabled={!vid}>Salvar ficha</Button>}>
       {!variants.data || !ingredients.data ? <Spinner /> : (
         <div className="space-y-4">
           {variants.data.length > 1 && (
@@ -340,7 +340,6 @@ export function RecipeModal({ product, onClose }) {
               ))}
             </div>
           )}
-          <ErrorBox>{err}</ErrorBox>
         </div>
       )}
     </Modal>

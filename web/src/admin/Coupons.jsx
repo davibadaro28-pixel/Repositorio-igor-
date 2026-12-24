@@ -66,6 +66,7 @@ function CouponModal({ coupon, onClose, onSaved }) {
     if (f.type === 'percent' && !(f.value >= 1 && f.value <= 100)) return 'O desconto em % precisa ser de 1 a 100.';
     if (f.type === 'fixed' && !(f.value > 0)) return 'Informe o valor do desconto.';
     if (f.starts_at && f.ends_at && f.ends_at < f.starts_at) return 'A data final é antes da data de início.';
+    if (f.max_uses !== '' && f.max_uses != null && !(Number(f.max_uses) >= 1)) return 'Limite de usos inválido (deixe vazio para ilimitado).';
     return null;
   };
   const save = async () => {
@@ -92,7 +93,7 @@ function CouponModal({ coupon, onClose, onSaved }) {
     }
   };
   return (
-    <Modal open onClose={onClose} title={f.id ? 'Editar cupom' : 'Novo cupom'} footer={
+    <Modal open onClose={onClose} error={err} title={f.id ? 'Editar cupom' : 'Novo cupom'} footer={
       <>
         {f.id && <ConfirmButton className="mr-auto" onConfirm={del} confirmLabel="Excluir mesmo?" />}
         <Button loading={saving} onClick={save}>Salvar</Button>
@@ -117,7 +118,6 @@ function CouponModal({ coupon, onClose, onSaved }) {
           <Toggle checked={!!f.first_order_only} onChange={(v) => setF({ ...f, first_order_only: v ? 1 : 0 })} label="Só na primeira compra" />
           <Toggle checked={!!f.active} onChange={(v) => setF({ ...f, active: v ? 1 : 0 })} label="Ativo" />
         </div>
-        <div className="sm:col-span-2"><ErrorBox>{err}</ErrorBox></div>
       </div>
     </Modal>
   );

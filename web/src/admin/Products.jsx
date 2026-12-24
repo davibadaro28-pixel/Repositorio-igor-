@@ -30,13 +30,19 @@ const CHIP_ON = 'bg-brand-600 text-white ring-brand-600';
 const CHIP_OFF = 'bg-white text-stone-700 ring-stone-200';
 const ICON_BTN = 'grid size-9 shrink-0 place-items-center rounded-lg hover:bg-stone-100 cursor-pointer';
 
-/** Grupos prontos (um toque) para hamburguerias: ponto da carne, tirar ingredientes e adicionais */
+/** Grupos prontos (um toque) por tipo de loja: ponto da carne, tirar ingredientes, caldas, complementos e adicionais */
 const opts = (names, price = 0) => names.map((name) => ({ name, price_cents: price }));
 const GROUP_TEMPLATES = {
   hamburgueria: [
     { name: 'Ponto da carne', min: 1, max: 1, options: opts(['Mal passado', 'Ao ponto', 'Bem passado']) },
     { name: 'Tirar algum ingrediente?', min: 0, max: 4, options: opts(['Sem cebola', 'Sem tomate', 'Sem alface', 'Sem molho']) },
     { name: 'Adicionais', min: 0, max: 5, repeat: true, options: [{ name: 'Bacon', price_cents: 400 }, { name: 'Cheddar', price_cents: 300 }, { name: 'Hambúrguer extra', price_cents: 600 }] },
+  ],
+  acaiteria: [
+    { name: 'Escolha até 2 caldas', min: 1, max: 2, options: opts(['Calda de chocolate', 'Calda de leite condensado', 'Calda de morango']) },
+    { name: 'Escolha até 3 complementos', min: 1, max: 3, options: opts(['Granola', 'Leite em pó', 'Banana', 'Granulado', 'Paçoca']) },
+    { name: 'Deseja adicionais?', min: 0, max: 9, repeat: true, options: [{ name: 'Bombom', price_cents: 250 }, { name: 'Nutella', price_cents: 400 }, { name: 'Morango', price_cents: 300 }] },
+    { name: 'Tirar algum item?', min: 0, max: 3, options: opts(['Sem granola', 'Sem leite em pó', 'Sem banana']) },
   ],
 };
 
@@ -165,7 +171,7 @@ export default function Products() {
                       <span key={v.id}>
                         {v.name && <span className="text-stone-500">{v.name}: </span>}<b className="whitespace-nowrap">{brl(v.price_cents)}</b>
                         <span className="ml-1 font-mono text-[11px] text-stone-400" title="Código para o iFood e a 99Food (Código PDV)">V{v.id}</span>
-                        {v.cost_cents > 0 && <span className={cx('ml-1 whitespace-nowrap text-xs', v.margin_pct < 60 ? 'text-amber-600' : 'text-emerald-600')}>margem {pct(v.margin_pct)}</span>}
+                        {v.cost_cents > 0 && <span className={cx('ml-1 whitespace-nowrap text-xs', v.margin_pct < 0 ? 'font-medium text-red-600' : v.margin_pct < 60 ? 'text-amber-600' : 'text-emerald-600')}>margem {pct(v.margin_pct)}</span>}
                       </span>
                     ))}
                   </p>
@@ -223,7 +229,7 @@ function CategoryModal({ cat, sections, onClose, onSaved }) {
     }
   };
   return (
-    <Modal open onClose={onClose} size="sm" title={cat.id ? 'Editar categoria' : 'Nova categoria'} footer={
+    <Modal open onClose={onClose} error={err} size="sm" title={cat.id ? 'Editar categoria' : 'Nova categoria'} footer={
       <>
         {cat.id && <ConfirmButton className="mr-auto" onConfirm={del} confirmLabel="Excluir mesmo?" />}
         <Button loading={saving} onClick={save}>Salvar</Button>
@@ -236,7 +242,6 @@ function CategoryModal({ cat, sections, onClose, onSaved }) {
           <datalist id="menu-sections">{sections.map((x) => <option key={x} value={x} />)}</datalist>
         </Field>
         {cat.id && <Toggle checked={!!active} onChange={(v) => setActive(v ? 1 : 0)} label="Categoria visível" />}
-        <ErrorBox>{err}</ErrorBox>
       </form>
     </Modal>
   );
@@ -317,7 +322,7 @@ function ProductModal({ product, categories, all, onClose, onSaved }) {
   };
 
   return (
-    <Modal open onClose={onClose} size="xl" title={p.id ? 'Editar produto' : 'Novo produto'} footer={
+    <Modal open onClose={onClose} error={err} size="xl" title={p.id ? 'Editar produto' : 'Novo produto'} footer={
       <>
         {p.id && <ConfirmButton className="mr-auto" onConfirm={remove} title="Produto que já teve vendas é arquivado (some do cardápio, mas fica nos relatórios)" />}
         <Button variant="secondary" className="max-sm:hidden" onClick={onClose}>Cancelar</Button>
@@ -420,7 +425,6 @@ function ProductModal({ product, categories, all, onClose, onSaved }) {
           <Field label="Só por encomenda com antecedência de (horas)" hint={segmentCopy(settings?.store).leadHint}>
             <Input type="number" min="0" className="w-32" value={p.lead_time_hours} onChange={(e) => set({ lead_time_hours: Number(e.target.value) })} />
           </Field>
-          <ErrorBox>{err}</ErrorBox>
         </div>
       </div>
     </Modal>

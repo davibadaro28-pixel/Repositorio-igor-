@@ -140,6 +140,10 @@ function Store({ value, onSaved }) {
                     <Input type="time" className="min-w-0 flex-1 sm:max-w-36" value={s.hours[k].close} onChange={(e) => setDay(k, { close: e.target.value })} aria-label={`${label}: fecha`} />
                   </div>
                 )}
+                {/* fechar no mesmo horário ou antes de abrir = passa da meia-noite (ex.: 18:00 às 02:00) */}
+                {s.hours[k].active && s.hours[k].open && s.hours[k].close && s.hours[k].close <= s.hours[k].open && (
+                  <span className="basis-full pl-[4.75rem] text-xs text-stone-500">{s.hours[k].close === '00:00' ? 'fecha à meia-noite' : `fecha às ${s.hours[k].close} da madrugada seguinte`}</span>
+                )}
               </div>
             ))}
           </div>
@@ -230,6 +234,7 @@ function Payments({ value, onSaved }) {
   const [why, setWhy] = useState('');
   const save = (l) => {
     if (l.some((m) => !m.label.trim())) return setWhy('Dê um nome para cada forma de pagamento.');
+    if (l.some((m) => !m.id)) return setWhy('Use letras ou números no nome da forma de pagamento.');
     const ids = l.map((m) => m.id);
     if (new Set(ids).size < ids.length) return setWhy('Há duas formas de pagamento com o mesmo nome.');
     setWhy('');

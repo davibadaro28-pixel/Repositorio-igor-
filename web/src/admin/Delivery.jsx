@@ -153,7 +153,7 @@ function Settlement() {
         <DateRange from={from} to={to} onChange={(f, t) => { setFrom(f); setTo(t); }} presets={[['Hoje', todayISO(), todayISO()], ['7 dias', addDaysISO(todayISO(), -6), todayISO()], ['15 dias', addDaysISO(todayISO(), -14), todayISO()], ['30 dias', addDaysISO(todayISO(), -29), todayISO()]]} />
       </Card>
       <Card>
-        {error && !data ? <div className="p-4"><ErrorBox>{error}</ErrorBox></div> : !data ? <Spinner /> : !data.couriers.length ? <Empty icon={Bike} title="Nenhum entregador cadastrado">Cadastre em Usuários com o perfil “Entregador”.</Empty> : (
+        {error ? <div className="p-4"><ErrorBox>{error}</ErrorBox></div> : !data ? <Spinner /> : !data.couriers.length ? <Empty icon={Bike} title="Nenhum entregador cadastrado">Cadastre em Usuários com o perfil “Entregador”.</Empty> : (
           <Table cards={2}>
             <thead><tr><th>Entregador</th><th className="text-right">Entregas</th><th className="text-right">Taxas cobradas dos clientes</th><th className="text-right">Dinheiro com o entregador</th><th className="text-right">A pagar ao entregador</th></tr></thead>
             <tbody>
