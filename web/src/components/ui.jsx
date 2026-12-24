@@ -183,8 +183,9 @@ export function ErrorBox({ children }) {
   return <div className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-red-200">{children}</div>;
 }
 
-// quantos modais estão abertos (o fundo só volta a rolar quando fecha o último)
-let openModals = 0;
+// modais abertos, do mais antigo ao de cima: o fundo só volta a rolar quando fecha o último
+// e o Esc fecha só o de cima (ex.: pedido aberto por cima da ficha do cliente)
+const modalStack = [];
 
 /** Área visível de verdade da tela: no celular encolhe quando o teclado abre */
 function useVisibleArea(active) {
@@ -213,14 +214,15 @@ export function Modal({ open, onClose, title, children, footer, size = 'md' }) {
   closeRef.current = onClose;
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => e.key === 'Escape' && closeRef.current?.();
+    const me = {};
+    modalStack.push(me);
+    const onKey = (e) => e.key === 'Escape' && modalStack[modalStack.length - 1] === me && closeRef.current?.();
     window.addEventListener('keydown', onKey);
-    openModals += 1;
     document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKey);
-      openModals = Math.max(0, openModals - 1);
-      if (!openModals) document.body.style.overflow = '';
+      modalStack.splice(modalStack.indexOf(me), 1);
+      if (!modalStack.length) document.body.style.overflow = '';
     };
   }, [open]);
   const area = useVisibleArea(open);

@@ -30,10 +30,15 @@ export default function SettingsPage() {
   );
 }
 
+// compara configurações sem ligar para a ordem das chaves nem para número digitado como texto
+const norm = (v) => (Array.isArray(v) ? v.map(norm) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, norm(v[k])])) : v == null ? '' : String(v));
+const same = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
+
 function useSave(key, onSaved) {
   const toast = useToast();
   const [err, setErr] = useState('');
   const [saving, setSaving] = useState(false);
+  // devolve true quando salvou
   const save = async (value) => {
     setErr('');
     setSaving(true);
@@ -41,8 +46,10 @@ function useSave(key, onSaved) {
       await api.put(`/settings/${key}`, value);
       toast('Configurações salvas');
       onSaved();
+      return true;
     } catch (e) {
       setErr(e.message);
+      return false;
     } finally {
       setSaving(false);
     }
@@ -54,12 +61,17 @@ function Store({ value, onSaved }) {
   const [s, setS] = useState(value);
   // quando as configurações recarregam (ex.: chave "Recebendo pedidos" do topo), não apaga o que está sendo editado
   const last = useRef(value);
+  const adopt = useRef(false); // acabou de salvar: aceita o que veio do servidor
   useEffect(() => {
-    setS((cur) => (JSON.stringify(cur) === JSON.stringify(last.current) ? value : { ...cur, accepting_orders: value.accepting_orders }));
+    setS((cur) => (adopt.current || same(cur, last.current) ? value : { ...cur, accepting_orders: value.accepting_orders }));
+    adopt.current = false;
     last.current = value;
   }, [value]);
-  const dirty = JSON.stringify(s) !== JSON.stringify(value);
-  const { save, err, saving } = useSave('store', onSaved);
+  const dirty = !same(s, value);
+  const { save: send, err, saving } = useSave('store', onSaved);
+  const save = async (v) => {
+    if (await send(v)) adopt.current = true;
+  };
   const set = (k) => (e) => setS({ ...s, [k]: e.target.value });
   const setDay = (d, patch) => setS({ ...s, hours: { ...s.hours, [d]: { ...s.hours[d], ...patch } } });
   return (
@@ -119,12 +131,13 @@ function Store({ value, onSaved }) {
             {DAYS.map(([k, label]) => (
               <div key={k} className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span className="w-16 text-sm">{label}</span>
-                <Toggle checked={s.hours[k].active} onChange={(v) => setDay(k, { active: v })} label={<span className="inline-block w-14 text-xs text-stone-500">{s.hours[k].active ? 'aberto' : 'fechado'}</span>} />
+                <Toggle checked={s.hours[k].active} onChange={(v) => setDay(k, { active: v })} label={s.hours[k].active ? undefined : <span className="text-xs text-stone-500">fechado</span>} />
+                {/* aberto: horários na mesma linha se couber, senão na linha de baixo */}
                 {s.hours[k].active && (
-                  <div className="flex min-w-[13rem] flex-1 items-center gap-2">
-                    <Input type="time" className="min-w-0 flex-1 sm:max-w-32" value={s.hours[k].open} onChange={(e) => setDay(k, { open: e.target.value })} aria-label={`${label}: abre`} />
+                  <div className="flex min-w-[15rem] flex-1 items-center gap-2">
+                    <Input type="time" className="min-w-0 flex-1 sm:max-w-36" value={s.hours[k].open} onChange={(e) => setDay(k, { open: e.target.value })} aria-label={`${label}: abre`} />
                     <span className="text-sm text-stone-400">às</span>
-                    <Input type="time" className="min-w-0 flex-1 sm:max-w-32" value={s.hours[k].close} onChange={(e) => setDay(k, { close: e.target.value })} aria-label={`${label}: fecha`} />
+                    <Input type="time" className="min-w-0 flex-1 sm:max-w-36" value={s.hours[k].close} onChange={(e) => setDay(k, { close: e.target.value })} aria-label={`${label}: fecha`} />
                   </div>
                 )}
               </div>
