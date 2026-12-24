@@ -82,7 +82,7 @@ r.get('/cash/sessions', (req, res) => {
     `SELECT c.*, uo.name AS opened_by_name, uc.name AS closed_by_name,
        (SELECT COALESCE(SUM(amount_cents), 0) FROM order_payments p WHERE p.cash_session_id = c.id) AS sales_cents
      FROM cash_sessions c LEFT JOIN users uo ON uo.id = c.opened_by LEFT JOIN users uc ON uc.id = c.closed_by
-     ORDER BY c.id DESC LIMIT ?`, Math.min(int(req.query.limit, 60), 365),
+     ORDER BY c.id DESC LIMIT ?`, Math.min(Math.max(int(req.query.limit, 60), 1), 365),
   ).map((c) => ({ ...c, counted: c.counted ? JSON.parse(c.counted) : null, expected: c.expected ? JSON.parse(c.expected) : null })));
 });
 

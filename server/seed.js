@@ -20,7 +20,7 @@ const DEFAULT_STORE = {
   logo: '',                          // vazio = iniciais do nome
   address: '',
   notice: '',
-  segment: 'doceria',                // 'doceria', 'hamburgueria' ou 'outro' (textos e exemplos do sistema)
+  segment: 'doceria',                // 'doceria', 'festas', 'hamburgueria', 'acaiteria' ou 'outro' (textos e exemplos do sistema)
   theme: DEFAULT_THEME,
   hours: {
     sunday: { active: false, open: '10:00', close: '14:00' },
