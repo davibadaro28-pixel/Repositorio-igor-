@@ -112,7 +112,7 @@ r.get('/stock/movements', stock, (req, res) => {
     `SELECT m.*, i.name AS ingredient_name, i.unit, p.name AS product_name, u.name AS user_name
      FROM stock_movements m LEFT JOIN ingredients i ON i.id = m.ingredient_id LEFT JOIN products p ON p.id = m.product_id
      LEFT JOIN users u ON u.id = m.user_id ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
-     ORDER BY m.id DESC LIMIT ?`, ...params, Math.min(int(req.query.limit, 200), 1000),
+     ORDER BY m.id DESC LIMIT ?`, ...params, Math.min(Math.max(int(req.query.limit, 200), 1), 1000),
   ));
 });
 

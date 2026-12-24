@@ -1,0 +1,195 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+
+// Regras do pedido: dados inválidos viram erro claro (400), nunca "Erro interno"; etapas e perfis
+process.env.DB_PATH = ':memory:';
+process.env.ADMIN_PASSWORD = 'admin123';
+
+const { app } = await import('../index.js');
+const { get, getSetting, setSetting } = await import('../db.js');
+
+let server;
+let base;
+let admin;
+let ip = 0;
+
+async function api(path, { method = 'GET', body, token, raw } = {}) {
+  const res = await fetch(base + path, {
+    method,
+    // cada chamada pública com um IP diferente, para não esbarrar no limite de pedidos por IP
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': `10.1.0.${++ip % 250}`, ...(token ? { authorization: `Bearer ${token}` } : {}) },
+    body: raw ?? (body !== undefined ? JSON.stringify(body) : undefined),
+  });
+  const data = res.headers.get('content-type')?.includes('json') ? await res.json() : await res.text();
+  return { status: res.status, data };
+}
+
+const login = async (l, p) => (await api('/auth/login', { method: 'POST', body: { login: l, password: p } })).data.token;
+const customer = { name: 'Maria Teste', phone: '(11) 98888-7777' };
+let simple; // produto sem escolhas, vendido na hora
+let cozinha;
+let caixa;
+
+before(async () => {
+  server = app.listen(0);
+  await new Promise((r) => server.once('listening', r));
+  base = `http://127.0.0.1:${server.address().port}/api`;
+  const store = getSetting('store');
+  for (const d of Object.values(store.hours)) Object.assign(d, { active: true, open: '00:00', close: '23:59' });
+  setSetting('store', store);
+  admin = await login('admin', 'admin123');
+  const { data } = await api('/public/menu');
+  simple = data.categories.flatMap((c) => c.products).find((p) => !p.option_groups.length && !p.lead_time_hours).variants[0];
+  await api('/users', { method: 'POST', token: admin, body: { name: 'Cozinha', login: 'cozinha', role: 'cozinha', password: 'cozinha1' } });
+  await api('/users', { method: 'POST', token: admin, body: { name: 'Caixa', login: 'caixa', role: 'caixa', password: 'caixa123' } });
+  cozinha = await login('cozinha', 'cozinha1');
+  caixa = await login('caixa', 'caixa123');
+});
+
+after(() => server.close());
+
+const item = (extra = {}) => ({ variant_id: simple.id, qty: 1, ...extra });
+const pub = (body) => api('/public/orders', { method: 'POST', body: { type: 'retirada', customer, payment_method: 'pix', items: [item()], ...body } });
+const pdv = (body) => api('/orders', { method: 'POST', token: admin, body: { type: 'balcao', items: [item()], ...body } });
+
+test('dados malformados no pedido dão erro claro, não erro interno', async () => {
+  for (const body of [{ items: [null] }, { items: [item({ options: [null] })] }, { items: [item({ options: [{ group: 'X', name: 'Y' }] })] }, { customer: 'x' }]) {
+    const r = await pub(body);
+    assert.equal(r.status, 400, JSON.stringify(body));
+  }
+  for (const body of [{ discount_cents: 'abc' }, { type: 'entrega', delivery_fee_cents: 'abc' }, { payments: [null] }, { discount_cents: -100 }]) {
+    const r = await pdv(body);
+    assert.equal(r.status, 400, `${JSON.stringify(body)} → ${JSON.stringify(r.data)}`);
+  }
+  const json = await api('/orders', { method: 'POST', token: admin, raw: '{malformado' });
+  assert.equal(json.status, 400);
+  assert.doesNotMatch(json.data.error, /JSON at position/, 'mensagem do parser não vaza');
+});
+
+test('troco: só para valor que cubra o total', async () => {
+  const pouco = await pub({ payment_method: 'dinheiro', change_for_cents: 100 });
+  assert.equal(pouco.status, 400);
+  assert.match(pouco.data.error, /troco/);
+  assert.equal((await pub({ payment_method: 'dinheiro', change_for_cents: -5000 })).status, 400);
+  const ok = await pub({ payment_method: 'dinheiro', change_for_cents: simple.price_cents + 5000 });
+  assert.equal(ok.status, 201, JSON.stringify(ok.data));
+  const o = (await api(`/orders/${ok.data.id}`, { token: admin })).data;
+  assert.equal(o.change_for_cents, simple.price_cents + 5000);
+  const pix = await pub({ payment_method: 'pix', change_for_cents: 1 });
+  assert.equal((await api(`/orders/${pix.data.id}`, { token: admin })).data.change_for_cents, null, 'troco só no dinheiro');
+});
+
+test('cardápio aceita só formas de pagamento liberadas para pedido online', async () => {
+  const r = await pub({ payment_method: 'ifood' });
+  assert.equal(r.status, 400);
+  assert.match(r.data.error, /Forma de pagamento/);
+});
+
+test('encomenda: data inexistente ou longe demais é recusada', async () => {
+  setSetting('store', { ...getSetting('store'), scheduling_enabled: true });
+  const ano = Number(new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }).slice(0, 4)) + 1;
+  const inexistente = await pub({ scheduled_for: `${ano}-02-30 12:00` });
+  assert.equal(inexistente.status, 400);
+  assert.match(inexistente.data.error, /Data da encomenda inválida/);
+  const longe = await pub({ scheduled_for: `${ano + 1}-06-10 12:00` });
+  assert.equal(longe.status, 400);
+  assert.match(longe.data.error, /90 dias/);
+  assert.equal((await pdv({ scheduled_for: '2026-13-01 10:00' })).status, 400, 'painel também valida a data');
+});
+
+test('venda de balcão não pode nascer "em entrega"', async () => {
+  const r = await pdv({ status: 'entrega' });
+  assert.equal(r.status, 400);
+});
+
+test('grupo sem repetição: cada opção uma vez só', async () => {
+  const cats = (await api('/categories', { token: admin })).data;
+  const created = await api('/products', {
+    method: 'POST', token: admin,
+    body: {
+      name: 'Bolo 2 sabores', category_id: cats[0].id, variants: [{ price_cents: 5000 }],
+      option_groups: [{ name: 'Sabores', min: 2, max: 2, options: [{ name: 'Ninho', price_cents: 500 }, { name: 'Morango', price_cents: 0 }] }],
+    },
+  });
+  assert.equal(created.status, 201, JSON.stringify(created.data));
+  const v = created.data.variants[0];
+  const pick = (...names) => names.map((name) => ({ group: 'Sabores', name }));
+  const dup = await pdv({ items: [{ variant_id: v.id, qty: 1, options: pick('Ninho', 'Ninho') }] });
+  assert.equal(dup.status, 400);
+  assert.match(dup.data.error, /uma vez só/);
+  const ok = await pdv({ items: [{ variant_id: v.id, qty: 1, options: pick('Ninho', 'Morango') }] });
+  assert.equal(ok.status, 201, JSON.stringify(ok.data));
+  assert.equal(ok.data.total_cents, 5500);
+});
+
+test('cupom de frete grátis não é gasto em pedido sem taxa de entrega', async () => {
+  await api('/coupons', { method: 'POST', token: admin, body: { code: 'FRETEX', type: 'frete', max_uses: 1 } });
+  const r = await pub({ coupon_code: 'FRETEX' });
+  assert.equal(r.status, 400);
+  assert.match(r.data.error, /frete grátis/);
+  assert.equal(get(`SELECT uses FROM coupons WHERE code = 'FRETEX'`).uses, 0);
+  const preview = await api('/public/coupon', { method: 'POST', body: { code: 'FRETEX', subtotal_cents: 5000, delivery_fee_cents: 0 } });
+  assert.equal(preview.status, 400);
+});
+
+test('aniversário em formato inválido não vai para o cadastro', async () => {
+  const r = await pub({ customer: { name: 'Bia', phone: '11955554444', birthday: '<b>x</b>' } });
+  assert.equal(r.status, 201);
+  assert.equal(get(`SELECT birthday FROM customers WHERE phone = '11955554444'`).birthday, null);
+  await pub({ customer: { name: 'Bia', phone: '11955554444', birthday: '03-15' } });
+  assert.equal(get(`SELECT birthday FROM customers WHERE phone = '11955554444'`).birthday, '03-15');
+});
+
+test('venda concluída sem pagamento lançado registra o pagamento informado', async () => {
+  const r = await pdv({ status: 'concluido', channel: 'whatsapp', payment_method: 'pix' });
+  assert.equal(r.status, 201);
+  assert.equal(r.data.paid, 1);
+  assert.equal(r.data.payments.reduce((s, p) => s + p.amount_cents, 0), r.data.total_cents);
+});
+
+test('alterar pedido: forma de pagamento inválida não salva nada', async () => {
+  const o = (await pdv({ notes: 'antes' })).data;
+  const r = await api(`/orders/${o.id}`, { method: 'PATCH', token: admin, body: { notes: 'depois', payment_method: 'zzz' } });
+  assert.equal(r.status, 400);
+  assert.equal((await api(`/orders/${o.id}`, { token: admin })).data.notes, 'antes');
+});
+
+test('etapas só andam para a frente', async () => {
+  const o = (await pdv({ type: 'entrega' })).data;
+  const step = (status, token = admin) => api(`/orders/${o.id}/status`, { method: 'POST', token, body: { status } });
+  assert.equal((await step('pronto')).status, 200);
+  const back = await step('preparo');
+  assert.equal(back.status, 400);
+  assert.match(back.data.error, /voltar etapa/);
+  assert.equal((await step('confirmado', cozinha)).status, 400, 'nem a cozinha volta etapa');
+  assert.equal((await step('entrega')).status, 200);
+  assert.equal((await step('novo')).status, 400);
+  assert.equal((await step('concluido')).status, 200);
+});
+
+test('cozinha só vê e muda o preparo: não lança venda, pagamento, nota nem vê clientes', async () => {
+  assert.equal((await api('/orders', { method: 'POST', token: cozinha, body: { type: 'balcao', items: [item()] } })).status, 403);
+  const o = (await pdv({})).data;
+  assert.equal((await api(`/orders/${o.id}/payments`, { method: 'POST', token: cozinha, body: { payments: [{ method: 'pix', amount_cents: 100 }] } })).status, 403);
+  assert.equal((await api(`/orders/${o.id}`, { method: 'PATCH', token: cozinha, body: { notes: 'x' } })).status, 403);
+  assert.equal((await api(`/fiscal/orders/${o.id}/emit`, { method: 'POST', token: cozinha })).status, 403);
+  assert.equal((await api('/customers', { token: cozinha })).status, 403);
+  assert.equal((await api('/orders/board', { token: cozinha })).status, 200);
+  assert.equal((await api(`/orders/${o.id}/status`, { method: 'POST', token: cozinha, body: { status: 'preparo' } })).status, 200);
+  // o caixa continua lançando e recebendo
+  assert.equal((await api('/orders', { method: 'POST', token: caixa, body: { type: 'balcao', items: [item()] } })).status, 201);
+  assert.equal((await api('/customers', { token: caixa })).status, 200);
+});
+
+test('entregador só pega pedido pronto', async () => {
+  await api('/users', { method: 'POST', token: admin, body: { name: 'Moto', login: 'moto', role: 'entregador', password: 'moto123' } });
+  const moto = await login('moto', 'moto123');
+  const courierId = get(`SELECT id FROM users WHERE login = 'moto'`).id;
+  const o = (await pdv({ type: 'entrega' })).data;
+  await api(`/orders/${o.id}`, { method: 'PATCH', token: admin, body: { courier_id: courierId } });
+  const cedo = await api(`/courier/orders/${o.id}/status`, { method: 'POST', token: moto, body: { status: 'entrega' } });
+  assert.equal(cedo.status, 400);
+  await api(`/orders/${o.id}/status`, { method: 'POST', token: admin, body: { status: 'pronto' } });
+  assert.equal((await api(`/courier/orders/${o.id}/status`, { method: 'POST', token: moto, body: { status: 'entrega' } })).data.status, 'entrega');
+  assert.equal((await api(`/courier/orders/${o.id}/status`, { method: 'POST', token: moto, body: { status: 'concluido' } })).data.status, 'concluido');
+});

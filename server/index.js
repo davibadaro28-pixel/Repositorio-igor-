@@ -101,7 +101,10 @@ if (existsSync(dist)) {
 app.use((err, _req, res, _next) => {
   const status = err.status || err.statusCode || 500;
   if (status >= 500) console.error(err);
-  const message = status >= 500 ? 'Erro interno. Tente novamente.' : err.type === 'entity.too.large' ? 'Arquivo muito grande' : err.message;
+  const message = status >= 500 ? 'Erro interno. Tente novamente.'
+    : err.type === 'entity.too.large' ? 'Arquivo muito grande'
+      : err.type === 'entity.parse.failed' ? 'Dados enviados em formato inválido' // sem a mensagem do parser
+        : err.message;
   res.status(status).json({ error: message });
 });
 
