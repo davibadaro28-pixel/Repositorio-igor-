@@ -9,6 +9,7 @@ import { segmentCopy, isParty, unitsOf } from '../lib/segment.js';
 import { asset } from '../lib/env.js';
 import { Button, Field, Input, Spinner, Textarea, cx } from '../components/ui.jsx';
 import { Sheet } from '../components/Sheet.jsx';
+import { InstallApp } from '../components/InstallApp.jsx';
 import { cleanDesc, displayName, norm, shortName, splitTitle } from '../lib/menuText.js';
 import Checkout, { CART_KEY, Stepper, cartCount, cartTotal, load, save, sweetsIn, syncCart } from './Checkout.jsx';
 
@@ -301,6 +302,7 @@ export default function Menu() {
           {s.slogan && <p>{s.slogan}</p>}
           {s.address && <p className="text-xs">{s.address}</p>}
           <button type="button" onClick={() => setInfoOpen(true)} className="mt-1 min-h-10 text-sm font-medium text-brand-700 underline-offset-4 hover:underline cursor-pointer">Horários, bairros atendidos e pagamento</button>
+          <div className="mt-2 rounded-xl bg-brand-700 empty:hidden"><InstallApp label="Instalar o cardápio no celular" /></div>
         </footer>
       </main>
 

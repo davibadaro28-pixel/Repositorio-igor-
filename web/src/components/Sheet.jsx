@@ -50,7 +50,8 @@ function useKeyboardViewport(active) {
     if (!active || !v) return undefined;
     const update = () => {
       const full = Math.max(window.innerHeight, document.documentElement.clientHeight);
-      setBox(full - v.height > 120 ? { top: v.offsetTop, height: v.height } : null);
+      // zoom com os dedos também diminui a área visível: só conta como teclado sem zoom
+      setBox(full - v.height > 120 && Math.abs((v.scale || 1) - 1) < 0.05 ? { top: v.offsetTop, height: v.height } : null);
     };
     update();
     v.addEventListener('resize', update);
