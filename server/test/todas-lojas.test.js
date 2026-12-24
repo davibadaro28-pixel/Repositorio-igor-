@@ -82,3 +82,12 @@ for (const loja of lojas) {
     assert.equal(r.badTotals, 0, 'total = subtotal + entrega − desconto em todos os pedidos de demonstração');
   });
 }
+
+test('loja que não existe: erro dizendo qual arquivo falta', () => {
+  assert.throws(
+    () => execFileSync(process.execPath, ['--no-warnings', '--input-type=module', '-e', `await import('./server/index.js');`], {
+      cwd: root, env: { ...process.env, LOJA: 'loja-que-nao-existe', DB_PATH: ':memory:', ADMIN_PASSWORD: 'x' }, encoding: 'utf8', stdio: 'pipe',
+    }),
+    (e) => /lojas\/loja-que-nao-existe\/loja\.json \(arquivo não existe/.test(e.stderr),
+  );
+});
