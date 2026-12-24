@@ -8,9 +8,10 @@ const BAR_HOVER = 'var(--color-brand-700)';
 const GRID = '#ece7e4';
 const MUTED = '#8a7f83';
 
-const compactBRL = (cents) => {
+// short: no celular o eixo mostra "3,8 mil" (sem o R$) para caber
+const compactBRL = (cents, short) => {
   const v = cents / 100;
-  if (v >= 1000) return `R$ ${(v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mil`;
+  if (v >= 1000) return `${short ? '' : 'R$ '}${(v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mil`;
   return `R$ ${Math.round(v)}`;
 };
 
@@ -44,17 +45,20 @@ export function ColumnChart({ data, height = 220, format = brl, axisFormat = com
   const [ref, width] = useWidth();
   const [hover, setHover] = useState(null);
   const narrow = width < 420;
-  const pad = { l: narrow ? 52 : 64, r: 8, t: 20, b: 28 };
+  const max = niceMax(Math.max(...data.map((d) => d.value), 0));
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * max);
+  const axis = (v) => axisFormat(v, narrow);
+  // margem esquerda do tamanho do maior rótulo do eixo
+  const pad = { l: Math.min(72, Math.max(28, Math.max(...ticks.map((t) => String(axis(t)).length)) * 6.3 + 12)), r: 8, t: 20, b: 28 };
   const innerW = Math.max(10, width - pad.l - pad.r);
   const innerH = height - pad.t - pad.b;
-  const max = niceMax(Math.max(...data.map((d) => d.value), 0));
   const band = innerW / Math.max(data.length, 1);
   const bw = Math.min(24, Math.max(2, band - 2)); // ≤ 24px, sobra vira respiro
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * max);
   // rótulos espaçados pelo tamanho do texto, para não encavalar no celular (labelEvery é só o mínimo)
   const labelW = Math.max(...data.map((d) => String(d.label).length), 1) * 6.5 + 12;
   const every = Math.max(labelEvery || 1, Math.ceil(data.length / Math.max(1, Math.floor(innerW / labelW))));
   const peak = data.reduce((best, d, i) => (d.value > (data[best]?.value ?? -1) ? i : best), 0);
+  const peakW = String(axisFormat(data[peak]?.value || 0)).length * 6.5;
 
   return (
     <div ref={ref} className="relative w-full min-w-0 select-none" style={{ height }}>
@@ -64,7 +68,7 @@ export function ColumnChart({ data, height = 220, format = brl, axisFormat = com
           return (
             <g key={t}>
               <line x1={pad.l} x2={width - pad.r} y1={y} y2={y} stroke={GRID} strokeWidth="1" />
-              <text x={pad.l - 8} y={y} dy="0.32em" textAnchor="end" fontSize="11" fill={MUTED}>{axisFormat(t)}</text>
+              <text x={pad.l - 8} y={y} dy="0.32em" textAnchor="end" fontSize="11" fill={MUTED}>{axis(t)}</text>
             </g>
           );
         })}
@@ -81,7 +85,8 @@ export function ColumnChart({ data, height = 220, format = brl, axisFormat = com
               <rect x={pad.l + i * band} y={pad.t} width={band} height={innerH} fill="transparent" />
               {path && <path d={path} style={{ fill: hover === i ? BAR_HOVER : BAR }} />}
               {i === peak && d.value > 0 && hover == null && (
-                <text x={x + bw / 2} y={y - 6} textAnchor="middle" fontSize="11" fontWeight="600" fill="#44383c">{axisFormat(d.value)}</text>
+                // rótulo do pico sem sair pelas bordas do gráfico
+                <text x={Math.min(Math.max(x + bw / 2, pad.l + peakW / 2), width - peakW / 2 - 2)} y={y - 6} textAnchor="middle" fontSize="11" fontWeight="600" fill="#44383c">{axisFormat(d.value)}</text>
               )}
               {i % every === 0 && (
                 <text x={x + bw / 2} y={height - 8} textAnchor="middle" fontSize="11" fill={MUTED}>{d.label}</text>

@@ -63,7 +63,7 @@ function Entries({ from, to }) {
 
   return (
     <>
-      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
         <Stat label="A pagar (pendente)" value={brl(sum((e) => e.type === 'despesa' && e.status === 'pendente'))} icon={ArrowUpCircle} tone="red" />
         <Stat label="Vencidas" value={brl(sum((e) => e.status === 'pendente' && e.due_date < t && e.type === 'despesa'))} icon={AlertTriangle} tone="amber" />
         <Stat label="A receber (pendente)" value={brl(sum((e) => e.type === 'receita' && e.status === 'pendente'))} icon={ArrowDownCircle} tone="green" />
@@ -169,7 +169,7 @@ function Cashflow({ from, to }) {
   const pend = (type) => data.pending.find((p) => p.type === type) || { amount: 0, overdue: 0 };
   return (
     <>
-      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
         <Stat label="Entradas no período" value={brl(ent)} sub="vendas recebidas (já sem taxas) + receitas" icon={ArrowDownCircle} tone="green" />
         <Stat label="Saídas no período" value={brl(sai)} sub="despesas pagas" icon={ArrowUpCircle} tone="red" />
         <Stat label="Saldo do período" value={brl(ent - sai)} icon={Check} tone={ent - sai >= 0 ? 'green' : 'red'} />

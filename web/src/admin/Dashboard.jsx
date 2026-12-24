@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { DollarSign, ShoppingBag, Receipt, Clock, CalendarClock, AlertTriangle, Cake, PackageX, Wallet, Gift, TrendingUp, TrendingDown } from 'lucide-react';
 import { useApi } from '../lib/api.js';
 import { brl, dateBR, timeBR, waLink, CHANNEL, TYPE, qty } from '../lib/format.js';
-import { Card, PageHeader, Spinner, Stat, cx } from '../components/ui.jsx';
+import { Card, ErrorBox, PageHeader, Spinner, Stat, cx } from '../components/ui.jsx';
 import { ColumnChart, BarList } from '../components/charts.jsx';
 import { useAuth, useLive, useSettings, canAccess } from './AdminApp.jsx';
 
@@ -19,10 +19,10 @@ function Delta({ now, before }) {
 
 function Panel({ title, icon: Icon, to, children, empty }) {
   return (
-    <Card className="p-4">
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="flex items-center gap-2 font-semibold text-stone-800"><Icon className="size-4 text-brand-500" /> {title}</h3>
-        {to && <Link to={to} className="text-xs font-medium text-brand-700 hover:underline">ver tudo</Link>}
+    <Card className="min-w-0 p-4">
+      <div className="mb-3 flex items-start justify-between gap-2">
+        <h3 className="flex min-w-0 items-start gap-2 font-semibold text-stone-800"><Icon className="mt-1 size-4 shrink-0 text-brand-500" /> <span className="min-w-0">{title}</span></h3>
+        {to && <Link to={to} className="-my-1.5 -mr-2 shrink-0 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium text-brand-700 hover:bg-brand-50">ver tudo</Link>}
       </div>
       {empty ? <p className="text-sm text-stone-400">{empty}</p> : children}
     </Card>
@@ -33,7 +33,8 @@ export default function Dashboard() {
   const { settings } = useSettings();
   const { tick } = useLive();
   const { user } = useAuth();
-  const { data } = useApi('/reports/dashboard', [tick]);
+  const { data, error } = useApi('/reports/dashboard', [tick]);
+  if (error && !data) return <ErrorBox>{error}</ErrorBox>;
   if (!data) return <Spinner />;
   const t = data.today;
   const y = data.yesterday_same_time;
@@ -51,11 +52,11 @@ export default function Dashboard() {
         </Link>
       )}
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Vendas hoje" value={brl(t.revenue_cents)} sub={<>vs. ontem até agora: {brl(y.revenue_cents)} <Delta now={t.revenue_cents} before={y.revenue_cents} /></>} icon={DollarSign} />
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <Stat label="Vendas hoje" value={brl(t.revenue_cents)} sub={<>ontem até agora: {brl(y.revenue_cents)} <Delta now={t.revenue_cents} before={y.revenue_cents} /></>} icon={DollarSign} />
         <Stat label="Pedidos hoje" value={t.orders} sub={<>ontem até agora: {y.orders}</>} icon={ShoppingBag} tone="blue" />
         <Stat label="Ticket médio" value={brl(t.orders ? Math.round(t.revenue_cents / t.orders) : 0)} sub={`ontem: ${brl(y.orders ? Math.round(y.revenue_cents / y.orders) : 0)}`} icon={Receipt} tone="green" />
-        <Link to="/admin/pedidos"><Stat label="Pedidos em aberto" value={open} sub={data.statusCount.map((s) => `${s.n} ${s.status}`).join(' · ') || 'nenhum'} icon={Clock} tone="amber" /></Link>
+        <Link to="/admin/pedidos" className="block min-w-0"><Stat label="Pedidos em aberto" value={open} sub={data.statusCount.map((s) => `${s.n} ${s.status}`).join(' · ') || 'nenhum'} icon={Clock} tone="amber" /></Link>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
@@ -75,8 +76,8 @@ export default function Dashboard() {
           <ul className="space-y-2 text-sm">
             {data.upcoming.map((o) => (
               <li key={o.id} className="flex justify-between gap-2">
-                <span><b>{dateBR(o.scheduled_for).slice(0, 5)} {timeBR(o.scheduled_for)}</b> · #{o.id} {o.customer_name}</span>
-                <span className="text-stone-500">{TYPE[o.type]}</span>
+                <span className="min-w-0"><b>{dateBR(o.scheduled_for).slice(0, 5)} {timeBR(o.scheduled_for)}</b> · #{o.id} {o.customer_name}</span>
+                <span className="shrink-0 text-stone-500">{TYPE[o.type]}</span>
               </li>
             ))}
           </ul>
@@ -87,14 +88,14 @@ export default function Dashboard() {
         {canAccess(user, 'estoque') && (
           <Panel title="Estoque baixo" icon={AlertTriangle} to="/admin/estoque" empty={!data.lowStock.length && 'Tudo certo com o estoque mínimo.'}>
             <ul className="space-y-1 text-sm">
-              {data.lowStock.map((i) => <li key={i.id} className="flex justify-between"><span>{i.name}</span><span className="font-medium text-red-600">{qty(i.stock_qty)} {i.unit} <span className="font-normal text-stone-400">/ mín. {qty(i.min_qty)}</span></span></li>)}
+              {data.lowStock.map((i) => <li key={i.id} className="flex justify-between gap-2"><span className="min-w-0">{i.name}</span><span className="shrink-0 text-right font-medium text-red-600">{qty(i.stock_qty)} {i.unit} <span className="font-normal text-stone-400">/ mín. {qty(i.min_qty)}</span></span></li>)}
             </ul>
           </Panel>
         )}
         {canAccess(user, 'financeiro') && (
           <Panel title="Contas a pagar (vencidas e próximos 3 dias)" icon={Receipt} to="/admin/financeiro" empty={!data.bills.length && 'Nenhuma conta vencendo.'}>
             <ul className="space-y-1 text-sm">
-              {data.bills.map((b) => <li key={b.id} className="flex justify-between gap-2"><span className="truncate">{dateBR(b.due_date).slice(0, 5)} · {b.description}</span><span className="font-medium">{brl(b.amount_cents)}</span></li>)}
+              {data.bills.map((b) => <li key={b.id} className="flex justify-between gap-2"><span className="min-w-0 truncate">{dateBR(b.due_date).slice(0, 5)} · {b.description}</span><span className="shrink-0 font-medium">{brl(b.amount_cents)}</span></li>)}
             </ul>
           </Panel>
         )}
@@ -102,8 +103,8 @@ export default function Dashboard() {
           <ul className="space-y-1 text-sm">
             {data.birthdays.map((c) => (
               <li key={c.id} className="flex items-center justify-between gap-2">
-                <span>{c.birthday.slice(-5).split('-').reverse().join('/')} · {c.name}</span>
-                {c.phone && <a className="text-xs font-medium text-emerald-700 hover:underline" target="_blank" rel="noreferrer" href={waLink(c.phone, `Feliz aniversário, ${c.name.split(' ')[0]}! 🎂🎀 A ${settings?.store?.name || 'loja'} preparou um mimo especial pra você!`)}>parabenizar</a>}
+                <span className="min-w-0">{c.birthday.slice(-5).split('-').reverse().join('/')} · {c.name}</span>
+                {c.phone && <a className="-my-1 shrink-0 rounded-lg px-2 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50" target="_blank" rel="noreferrer" href={waLink(c.phone, `Feliz aniversário, ${c.name.split(' ')[0]}! 🎂🎀 A ${settings?.store?.name || 'loja'} preparou um mimo especial pra você!`)}>parabenizar</a>}
               </li>
             ))}
           </ul>

@@ -134,18 +134,15 @@ export function Card({ className, children, ...props }) {
   return <div className={cx('rounded-2xl bg-white shadow-sm ring-1 ring-stone-200/70', className)} {...props}>{children}</div>;
 }
 
+/** Número de destaque. Compacto no celular (cabe 2 por linha), ícone no canto. */
 export function Stat({ label, value, sub, icon: Icon, tone = 'brand' }) {
   const tones = { brand: 'bg-brand-50 text-brand-600', green: 'bg-emerald-50 text-emerald-600', amber: 'bg-amber-50 text-amber-600', blue: 'bg-sky-50 text-sky-600', red: 'bg-red-50 text-red-600' };
   return (
-    <Card className="p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wide text-stone-500">{label}</p>
-          <p className="mt-1 text-xl font-semibold text-stone-900 sm:text-2xl">{value}</p>
-          {sub && <p className="mt-0.5 text-xs text-stone-500">{sub}</p>}
-        </div>
-        {Icon && <span className={cx('rounded-xl p-2', tones[tone])}><Icon className="size-5" /></span>}
-      </div>
+    <Card className="relative h-full min-w-0 p-3 sm:p-4">
+      {Icon && <span className={cx('absolute right-3 top-3 rounded-lg p-1.5 sm:right-4 sm:top-4 sm:rounded-xl sm:p-2', tones[tone])}><Icon className="size-4 sm:size-5" /></span>}
+      <p className={cx('text-[11px] font-medium uppercase tracking-wide text-stone-500 sm:text-xs', Icon && 'pr-9 sm:pr-12')}>{label}</p>
+      <p className="mt-1 text-lg font-semibold tabular-nums text-stone-900 sm:text-2xl">{value}</p>
+      {sub && <div className="mt-0.5 text-xs text-stone-500">{sub}</div>}
     </Card>
   );
 }
@@ -279,7 +276,7 @@ const CARDS = [
   'max-sm:[&_td[data-label]]:before:mb-0.5 max-sm:[&_td[data-label]]:before:block max-sm:[&_td[data-label]]:before:text-[11px] max-sm:[&_td[data-label]]:before:font-medium max-sm:[&_td[data-label]]:before:uppercase max-sm:[&_td[data-label]]:before:tracking-wide max-sm:[&_td[data-label]]:before:text-stone-500 max-sm:[&_td[data-label]]:before:content-[attr(data-label)]',
   'max-sm:[&_td:not([data-label]):not(:first-child)]:absolute max-sm:[&_td:not([data-label]):not(:first-child)]:right-2 max-sm:[&_td:not([data-label]):not(:first-child)]:top-2',
 ].join(' ');
-const COLS = { 2: 'max-sm:[&_tbody_tr]:grid-cols-2', 3: 'max-sm:[&_tbody_tr]:grid-cols-3' };
+const COLS = { 1: 'max-sm:[&_tbody_tr]:grid-cols-1', 2: 'max-sm:[&_tbody_tr]:grid-cols-2', 3: 'max-sm:[&_tbody_tr]:grid-cols-3' };
 /** Célula de ações que, no celular, ocupa a linha de baixo do cartão (em vez do canto) */
 export const ACTIONS_ROW = 'max-sm:!static max-sm:col-span-full';
 
@@ -319,6 +316,29 @@ export function Table({ children, className, cards }) {
       <table ref={ref} className={cx('w-full text-left text-sm [&_td]:px-3 [&_td]:py-2.5 [&_th]:px-3 [&_th]:py-2 [&_th]:text-xs [&_th]:font-medium [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-stone-500 [&_tbody_tr]:border-t [&_tbody_tr]:border-stone-100', cards && CARDS, cards && (COLS[cards] || COLS[2]))}>
         {children}
       </table>
+    </div>
+  );
+}
+
+/**
+ * Período De/Até com atalhos (presets: [[rótulo, de, até], …]). O atalho em uso fica marcado.
+ * No celular as datas ficam lado a lado e os atalhos numa fila que rola de lado.
+ */
+export function DateRange({ from, to, onChange, presets = [], className }) {
+  const set = (f, t) => onChange(f, f && t && f > t ? f : t); // "até" nunca antes de "de"
+  return (
+    <div className={cx('flex flex-wrap items-end gap-2', className)}>
+      <div className="grid w-full grid-cols-2 gap-2 sm:w-auto">
+        <label className="min-w-0 text-xs text-stone-500">De<Input type="date" className="min-w-0" value={from} onChange={(e) => set(e.target.value, to)} /></label>
+        <label className="min-w-0 text-xs text-stone-500">Até<Input type="date" className="min-w-0" value={to} min={from} onChange={(e) => onChange(from && e.target.value && e.target.value < from ? e.target.value : from, e.target.value)} /></label>
+      </div>
+      {presets.length > 0 && (
+        <div className="no-scrollbar flex max-w-full gap-1 overflow-x-auto">
+          {presets.map(([label, f, t]) => (
+            <Button key={label} size="sm" variant={from === f && to === t ? 'secondary' : 'ghost'} className="shrink-0" onClick={() => onChange(f, t)}>{label}</Button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
