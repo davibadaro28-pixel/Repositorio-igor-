@@ -132,3 +132,10 @@ test('estoque de produto pronto: saída baixa e tipo desconhecido é recusado', 
   assert.equal((await api(`/products/${p.id}/stock`, { method: 'POST', body: { type: 'retirada', qty: 3 } })).status, 400, 'antes virava entrada e somava');
   assert.equal((await api(`/products/${p.id}/stock`, { method: 'POST', body: { type: 'entrada', qty: 0 } })).status, 400);
 });
+
+test('valores de dinheiro absurdos são recusados', async () => {
+  const cats = (await api('/categories')).data;
+  const r = await api('/products', { method: 'POST', body: { name: 'Caro', category_id: cats[0].id, variants: [{ price_cents: 1e20 }] } });
+  assert.equal(r.status, 400);
+  assert.equal((await api('/cash/open', { method: 'POST', body: { opening_cents: 1e15 } })).status, 400);
+});

@@ -26,7 +26,7 @@ const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 function moneyIn(v, label) {
   if (v == null || v === '') return 0;
   const n = Math.round(Number(v));
-  if (!Number.isFinite(n) || n < 0) fail(400, `${label} inválido`);
+  if (!Number.isFinite(n) || n < 0 || n > 1e9) fail(400, `${label} inválido`);
   return n;
 }
 export const brl = (c) => `R$ ${(c / 100).toFixed(2).replace('.', ',')}`;
@@ -260,6 +260,7 @@ export function recordPayments(orderId, payments, userId) {
     if (!isObj(p)) fail(400, 'Pagamento inválido');
     const amount = Math.round(Number(p.amount_cents));
     if (!(amount > 0)) continue;
+    if (amount > 1e9) fail(400, 'Valor de pagamento inválido');
     const m = methods.find((x) => x.id === p.method);
     if (!m) fail(400, `Forma de pagamento inválida: ${p.method}`);
     const fee = Math.round((amount * (Number(m.fee_pct) || 0)) / 100);

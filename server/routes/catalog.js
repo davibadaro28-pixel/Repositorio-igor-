@@ -82,7 +82,7 @@ function parseGroups(groups) {
       const options = [];
       for (const o of Array.isArray(g.options) ? g.options.filter(isObj) : []) {
         const name = str(o.name, 80);
-        if (name && !options.some((x) => x.name === name)) options.push({ name, price_cents: Math.max(0, int(o.price_cents, 0)) });
+        if (name && !options.some((x) => x.name === name)) options.push({ name, price_cents: Math.min(Math.max(0, int(o.price_cents, 0)), 1e9) });
       }
       return {
         name: str(g.name, 80),

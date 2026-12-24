@@ -9,9 +9,12 @@ export const num = (v, def = null) => {
   const n = Number(v);
   return Number.isFinite(n) ? n : def;
 };
+// maior valor aceito em qualquer campo de dinheiro: R$ 10 milhões (acima disso é erro de digitação e perde precisão)
+export const MAX_CENTS = 1e9;
 export const cents = (v) => {
   const n = Math.round(Number(v));
   if (!Number.isFinite(n) || n < 0) fail(400, 'Valor inválido');
+  if (n > MAX_CENTS) fail(400, 'Valor alto demais');
   return n;
 };
 export const bool = (v) => (v === true || v === 1 || v === '1' || v === 'true' ? 1 : 0);
