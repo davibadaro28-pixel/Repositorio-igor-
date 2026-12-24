@@ -20,8 +20,10 @@ function fakeApi(handler) {
   return { server, calls };
 }
 
+// Pedido de ontem às 15:00 UTC (12:00 em São Paulo): data fixa sairia do período padrão dos relatórios (últimos 30 dias)
+const ONTEM = new Date(Date.now() - 86400e3).toISOString().slice(0, 10);
 const IFOOD_ORDER = {
-  id: 'a1b2c3d4-ifood', displayId: '4821', orderType: 'DELIVERY', orderTiming: 'IMMEDIATE', createdAt: '2026-10-22T15:00:00Z',
+  id: 'a1b2c3d4-ifood', displayId: '4821', orderType: 'DELIVERY', orderTiming: 'IMMEDIATE', createdAt: `${ONTEM}T15:00:00Z`,
   customer: { name: 'Joana Lima', phone: { number: '0800 705 2000', localizer: '55443322' } },
   items: [{ name: 'Brownie Tradicional iFood', externalCode: '', quantity: 2, unitPrice: 24, totalPrice: 48, options: [], observations: 'sem nozes' }],
   total: { subTotal: 48, deliveryFee: 6.99, benefits: 0, orderAmount: 54.99 },
@@ -173,7 +175,7 @@ test('iFood: polling importa o pedido, confirma o evento e aceitar avisa o iFood
   assert.equal(o.delivery_fee_cents, 0, 'entrega do iFood: taxa não é da loja');
   assert.equal(o.total_cents, 4800);
   assert.equal(o.platform_fee_cents, 576, '12% de comissão');
-  assert.equal(o.created_at, '2026-10-22 12:00:00', 'horário convertido para São Paulo');
+  assert.equal(o.created_at, `${ONTEM} 12:00:00`, 'horário convertido para São Paulo');
   assert.equal(o.items[0].notes, 'sem nozes');
 
   await api(`/orders/${o.id}/status`, { method: 'POST', body: { status: 'preparo' } });
