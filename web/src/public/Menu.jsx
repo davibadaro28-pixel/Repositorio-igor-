@@ -39,6 +39,11 @@ const EDGES = {
 };
 // nome da loja na fonte escolhida, com o tamanho ajustado para cada fonte
 const nameSize = (rem) => ({ fontSize: `calc(${rem}rem * var(--font-script-scale, 1))` });
+// nome comprido diminui para caber sem quebrar no meio da palavra
+const nameFit = (name) => {
+  const longest = Math.max(...String(name || '').split(/\s+/).map((w) => w.length));
+  return String(name || '').length > 26 || longest > 11 ? 0.66 : String(name || '').length > 16 || longest > 9 ? 0.82 : 1;
+};
 
 export default function Menu() {
   const store = useApi('/public/store');
@@ -163,7 +168,7 @@ export default function Menu() {
         <div className={cx('mx-auto flex max-w-5xl items-center gap-4 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))] sm:pt-7', SIDES)}>
           <Logo store={s} className="size-16 shrink-0 text-2xl ring-2 ring-white/80 sm:size-20 sm:text-3xl" />
           <div className="min-w-0 flex-1">
-            <h1 className="break-words font-script text-[length:calc(2.15rem*var(--font-script-scale,1))] leading-none sm:text-[length:calc(3rem*var(--font-script-scale,1))]">{s.name}</h1>
+            <h1 className="break-words font-script text-[length:calc(2.15rem*var(--font-script-scale,1)*var(--fit))] leading-none [text-wrap:balance] sm:text-[length:calc(3rem*var(--font-script-scale,1)*var(--fit))]" style={{ '--fit': nameFit(s.name) }}>{s.name}</h1>
             {s.tagline && <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.25em] text-brand-200">{s.tagline}</p>}
             {s.slogan && <p className="mt-1 hidden text-sm text-white/85 sm:block">{s.slogan}</p>}
           </div>
