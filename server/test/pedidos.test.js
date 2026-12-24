@@ -228,3 +228,15 @@ test('cancelar venda paga estorna no caixa, devolve o uso do cupom e os pontos u
   await api('/cash/close', { method: 'POST', token: admin, body: { counted: { dinheiro: 10000 } } });
   setSetting('loyalty', loyalty);
 });
+
+test('produto de categoria desligada não entra em pedido do cardápio', async () => {
+  const cats = (await api('/categories', { token: admin })).data;
+  const p = (await api('/products', { token: admin })).data.find((x) => x.variants[0]?.id === simple.id);
+  const cat = cats.find((c) => c.id === p.category_id);
+  await api(`/categories/${cat.id}`, { method: 'PUT', token: admin, body: { ...cat, active: 0 } });
+  const r = await pub({});
+  assert.equal(r.status, 400);
+  assert.match(r.data.error, /não está disponível/);
+  assert.equal((await pdv({})).status, 201, 'no balcão continua vendendo');
+  await api(`/categories/${cat.id}`, { method: 'PUT', token: admin, body: { ...cat, active: 1 } });
+});

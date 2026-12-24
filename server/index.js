@@ -26,7 +26,7 @@ export const app = express();
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 // guarda o corpo original: os webhooks dos apps de delivery são assinados sobre ele
-app.use(express.json({ limit: '5mb', verify: (req, _res, buf) => { req.rawBody = buf.toString('utf8'); } }));
+app.use(express.json({ limit: '5mb', verify: (req, _res, buf) => { if (req.url.startsWith('/api/hooks/')) req.rawBody = buf.toString('utf8'); } }));
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
