@@ -11,6 +11,7 @@ várias lojas: cada cliente tem uma pasta em [`lojas/`](lojas/) com o cardápio,
 | **Ninha Bolos** – bolos decorados por encomenda (João Pessoa – PB) | `lojas/ninha-bolos` | 19 bolos e doces em 4 categorias, todos com preço a consultar no WhatsApp até a loja passar os valores |
 | **Doce Vício** – doces finos só para festas e eventos (Rio de Janeiro – RJ) | `lojas/doce-vicio` | 35 doces em 3 linhas (Bronze, Prata e Ouro), vendidos em pacotes de 25, 50 e 100 unidades, com calculadora de convidados |
 | **Max Burguer** – hambúrguer artesanal, pastel, coxinha e batata recheada (demonstração; Instagram @maxburguer01) | `lojas/max-burguer` | 54 produtos em 11 categorias (combos, hambúrgueres tradicionais e artesanais, agridoce, batata frita, pastéis, coxinhas, cachorro-quente, molhos, bebidas e sucos), com sabores, tamanhos M/G e acompanhamentos. Fotos refeitas em alta a partir das artes do cardápio da loja |
+| **Recanto do Açaí** – açaiteria delivery express em Cataguases-MG (bairro Recanto das Palmeiras) | `lojas/recanto-do-acai` | Pote de 2 litros, promoção 3 copos de 300 ml e açaí de 400, 500 e 700 ml com até 2 caldas e 3 complementos grátis e adicionais (bombom, kiwi, bis), tirados do iFood da loja. Tipo de loja "Açaiteria / sorveteria", logo e cores roxas da marca |
 | **Sua Hamburgueria** – loja de demonstração genérica para vender o sistema a hamburguerias | `lojas/sua-hamburgueria` | 28 produtos em 6 categorias (smash, artesanais, combos, porções, bebidas e sobremesas), com ponto da carne, adicionais, "tirar ingrediente", combos com bebida e batata à escolha e ficha técnica de cada lanche. Fotos da VS Burger sem os logos dos lanches |
 
 Os cardápios vieram dos cardápios online atuais de cada loja (produtos, preços, adicionais e fotos).
@@ -222,6 +223,7 @@ Variáveis de ambiente:
 | `UPLOAD_DIR` | `server/data/uploads` | Fotos enviadas pelo painel |
 | `ADMIN_PASSWORD` | gerada | Senha do primeiro `admin` |
 | `FOCUS_API_URL` | Focus NFe (homologação/produção) | Só para testes da emissão de NFC-e |
+| `TRUST_PROXY` | `1` | Quantos proxies ficam na frente do servidor, para o sistema saber o IP real do cliente (limite de tentativas de login e de pedidos). `1` em Railway, Render e Fly; `2` com Cloudflare na frente da plataforma; `false` com o servidor exposto direto |
 
 **Backup:** Configurações → Fiscal e integrações → “Baixar backup agora” (ou copie o arquivo do banco).
 
