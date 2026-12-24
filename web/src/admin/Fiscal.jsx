@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Download, FileCode2, PlugZap, Receipt, RefreshCw, Save, Search, XCircle, AlertTriangle, CheckCircle2, Plus, Pencil, Trash2, ListChecks } from 'lucide-react';
+import { Download, FileCode2, PlugZap, Receipt, RefreshCw, Save, Search, XCircle, AlertTriangle, CheckCircle2, Plus, Pencil, ListChecks } from 'lucide-react';
 import { api, getToken, useApi } from '../lib/api.js';
 import { IS_PREVIEW } from '../lib/env.js';
 import { brl, dateTimeBR, todayISO, addDaysISO, CHANNEL } from '../lib/format.js';
-import { Badge, Button, Card, Empty, ErrorBox, Field, Input, Modal, PageHeader, Select, Spinner, Stat, Table, Tabs, Textarea, Toggle, cx, useToast } from '../components/ui.jsx';
+import { ACTIONS_ROW, Badge, Button, Card, ConfirmButton, DateRange, Empty, ErrorBox, Field, Input, Modal, PageHeader, Select, Spinner, Stat, Table, Tabs, Textarea, Toggle, cx, useToast } from '../components/ui.jsx';
 import { useLive, useSettings } from './AdminApp.jsx';
 import OrderDrawer from './OrderDrawer.jsx';
 import { CancelNoteModal, DanfeButton, FISCAL_STATUS, canCancelNow, formatDoc, maskDoc } from './FiscalBox.jsx';
@@ -91,20 +91,29 @@ function Docs({ environment, enabled }) {
     }
   };
 
+  const docActions = (d) => {
+    const items = [
+      d.status === 'autorizado' && <DanfeButton key="danfe" doc={d} />,
+      d.has_xml && !IS_PREVIEW && <a key="xml" href={`/api/fiscal/docs/${d.id}/xml?token=${token}`}><Button size="sm" variant="ghost" icon={FileCode2}>XML</Button></a>,
+      d.status === 'processando' && <Button key="sync" size="sm" variant="secondary" icon={RefreshCw} loading={busy === d.id} onClick={() => sync(d)}>Consultar</Button>,
+      d.status === 'rejeitado' && <Button key="fix" size="sm" onClick={() => setOpen(d.order_id)}>Corrigir</Button>,
+      d.status === 'autorizado' && canCancelNow(d) && <Button key="cancel" size="sm" variant="ghost" className="text-red-600" onClick={() => setCancel(d)}>Cancelar</Button>,
+    ].filter(Boolean);
+    return items.length ? items : null;
+  };
+
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Stat label="Autorizadas" value={totals.autorizado?.n || 0} sub={brl(totals.autorizado?.total_cents)} icon={CheckCircle2} tone="green" />
         <Stat label="Canceladas" value={totals.cancelado?.n || 0} sub={brl(totals.cancelado?.total_cents)} icon={XCircle} tone="amber" />
         <Stat label="Precisam de atenção" value={attention} sub="rejeitadas ou sem resposta" icon={AlertTriangle} tone="red" />
       </div>
       <Card className="flex flex-wrap items-end gap-2 p-3">
-        <label className="text-xs text-stone-500">De<Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
-        <label className="text-xs text-stone-500">Até<Input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
-        {presets.map(([l, f, t]) => <Button key={l} size="sm" variant="ghost" onClick={() => { setFrom(f); setTo(t); }}>{l}</Button>)}
-        <form onSubmit={(e) => { e.preventDefault(); setQuery(q); }} className="flex min-w-60 flex-1 gap-2">
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nº da nota, pedido, CPF ou cliente" />
-          <Button type="submit" variant="secondary" icon={Search}>Buscar</Button>
+        <DateRange from={from} to={to} onChange={(f, t) => { setFrom(f); setTo(t); }} presets={presets} />
+        <form onSubmit={(e) => { e.preventDefault(); setQuery(q.trim()); }} className="flex w-full gap-2 sm:w-auto sm:min-w-60 sm:flex-1" role="search">
+          <Input type="search" className="min-w-0 flex-1" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nº da nota, pedido, CPF ou cliente" enterKeyHint="search" />
+          <Button type="submit" variant="secondary" icon={Search} aria-label="Buscar"><span className="max-sm:hidden">Buscar</span></Button>
         </form>
         {IS_PREVIEW
           ? <Button variant="secondary" icon={Download} onClick={() => toast('Na prévia não dá para baixar arquivos. No sistema instalado, sai um .zip com os XMLs e o resumo.')}>XMLs para o contador</Button>
@@ -115,10 +124,36 @@ function Docs({ environment, enabled }) {
         { value: 'atencao', label: 'Com problema', count: attention || null }, { value: 'cancelado', label: 'Canceladas' },
       ]} />
       <Card>
-        {!list.data ? <Spinner /> : !list.data.docs.length ? (
+        {list.error && !list.data ? <div className="p-4"><ErrorBox>{list.error}</ErrorBox></div> : !list.data ? <Spinner /> : !list.data.docs.length ? (
           <Empty icon={Receipt} title="Nenhuma nota no período">{enabled ? 'Emita pelo botão “Emitir NFC-e” no pedido ou ligue a emissão automática.' : 'Ligue a emissão em Configuração.'}</Empty>
         ) : (
-          <Table>
+          <>
+          {/* celular: lista compacta das notas */}
+          <ul className="divide-y divide-stone-100 sm:hidden">
+            {list.data.docs.map((d) => {
+              const actions = docActions(d);
+              return (
+                <li key={d.id} className="space-y-1.5 px-4 py-3 text-sm">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="min-w-0 font-medium">NFC-e {d.number || '—'}{d.series ? <span className="ml-1 text-xs font-normal text-stone-500">série {d.series}</span> : null}</p>
+                    <b className="shrink-0 font-medium">{brl(d.total_cents)}</b>
+                  </div>
+                  <p className="text-xs text-stone-500">
+                    <button type="button" className="font-medium text-brand-700 cursor-pointer" onClick={() => setOpen(d.order_id)}>#{d.order_id}</button>
+                    {' · '}{CHANNEL[d.channel]}{d.external_code ? ` #${d.external_code}` : ''} · {d.customer_name || 'consumidor'}{d.customer_doc ? ` · ${formatDoc(d.customer_doc)}` : ''}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs text-stone-500">{dateTimeBR(d.issued_at || d.created_at).slice(0, 16).replace(/\/\d{4}/, '')}</span>
+                    <Badge className={FISCAL_STATUS[d.status].color}>{FISCAL_STATUS[d.status].label.replace('NFC-e ', '')}</Badge>
+                    {actions && <div className="ml-auto flex flex-wrap justify-end gap-1.5">{actions}</div>}
+                  </div>
+                  {d.status !== 'autorizado' && d.message && <p className="text-xs text-stone-600">{d.message}</p>}
+                  {d.alert && <p className="text-xs font-medium text-red-700">{d.alert}</p>}
+                </li>
+              );
+            })}
+          </ul>
+          <Table className="hidden sm:block">
             <thead><tr><th>Nota</th><th>Data</th><th>Pedido</th><th>Consumidor</th><th className="text-right">Valor</th><th>Situação</th><th /></tr></thead>
             <tbody>
               {list.data.docs.map((d) => (
@@ -134,18 +169,13 @@ function Docs({ environment, enabled }) {
                     {d.alert && <span className="mt-1 block text-xs font-medium text-red-700">{d.alert}</span>}
                   </td>
                   <td>
-                    <div className="flex flex-wrap justify-end gap-1.5">
-                      {d.status === 'autorizado' && <DanfeButton doc={d} />}
-                      {d.has_xml && !IS_PREVIEW ? <a href={`/api/fiscal/docs/${d.id}/xml?token=${token}`}><Button size="sm" variant="ghost" icon={FileCode2}>XML</Button></a> : null}
-                      {d.status === 'processando' && <Button size="sm" variant="secondary" icon={RefreshCw} loading={busy === d.id} onClick={() => sync(d)}>Consultar</Button>}
-                      {d.status === 'rejeitado' && <Button size="sm" onClick={() => setOpen(d.order_id)}>Corrigir</Button>}
-                      {d.status === 'autorizado' && canCancelNow(d) && <Button size="sm" variant="ghost" className="text-red-600" onClick={() => setCancel(d)}>Cancelar</Button>}
-                    </div>
+                    <div className="flex flex-wrap justify-end gap-1.5">{docActions(d)}</div>
                   </td>
                 </tr>
               ))}
             </tbody>
           </Table>
+          </>
         )}
       </Card>
       {open && <OrderDrawer id={open} onClose={() => setOpen(null)} onChange={() => list.reload()} />}
@@ -187,7 +217,7 @@ function Config({ data, onSaved }) {
   return (
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
       <div className="space-y-4">
-        <Card className="space-y-4 p-5">
+        <Card className="space-y-4 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="flex items-center gap-2 font-semibold"><Receipt className="size-5 text-brand-500" /> Emissor da nota</h3>
             <Toggle checked={!!f.enabled} onChange={(v) => set('enabled', v)} label="Emitir NFC-e" />
@@ -231,7 +261,7 @@ function Config({ data, onSaved }) {
           </div>
         </Card>
 
-        <Card className="space-y-3 p-5">
+        <Card className="space-y-3 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-semibold">Emissão automática</h3>
             <Toggle checked={!!f.auto_emit} onChange={(v) => set('auto_emit', v)} label="Ligada" />
@@ -250,7 +280,7 @@ function Config({ data, onSaved }) {
           </div>
         </Card>
 
-        <Card className="space-y-3 p-5">
+        <Card className="space-y-3 p-4 sm:p-5">
           <h3 className="font-semibold">Formas de pagamento na nota</h3>
           <p className="text-sm text-stone-500">Como cada forma de pagamento da loja aparece na NFC-e.</p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -264,7 +294,7 @@ function Config({ data, onSaved }) {
           </div>
         </Card>
 
-        <Card className="space-y-3 p-5">
+        <Card className="space-y-3 p-4 sm:p-5">
           <h3 className="font-semibold">Vendas pelo iFood e pela 99Food</h3>
           <p className="text-sm text-stone-500">Nas vendas pelos apps, a nota informa o app como intermediador. Os CNPJs já vêm preenchidos; o identificador da loja vem da tela iFood e 99Food quando fica em branco.</p>
           {[['ifood', 'iFood'], ['99food', '99Food']].map(([k, l]) => (
@@ -275,14 +305,14 @@ function Config({ data, onSaved }) {
           ))}
         </Card>
 
-        <Card className="space-y-3 p-5">
+        <Card className="space-y-3 p-4 sm:p-5">
           <h3 className="font-semibold">Texto no rodapé da nota</h3>
           <Textarea value={f.info_adicional || ''} onChange={(e) => set('info_adicional', e.target.value)} placeholder="Ex.: Obrigada pela preferência! Siga nosso Instagram" />
           <Button icon={Save} loading={busy === 'save'} onClick={() => save(false)}>Salvar</Button>
         </Card>
       </div>
 
-      <Card className="h-fit space-y-3 p-5 text-sm">
+      <Card className="h-fit space-y-3 p-4 sm:p-5 text-sm">
         <h3 className="flex items-center gap-2 font-semibold"><ListChecks className="size-5 text-brand-500" /> Como ligar a nota de verdade</h3>
         <ol className="list-decimal space-y-2 pl-5 text-stone-700">
           <li><b>Contador:</b> confirme o regime, o credenciamento da empresa para emitir NFC-e na SEFAZ-SP (o SAT não é mais aceito em SP desde 2026) e confira os NCM e perfis em <b>Tributação</b>.</li>
@@ -366,12 +396,12 @@ function Taxes({ data, onSaved }) {
         {segmentCopy(settings?.store).fiscal} Peça ao contador para conferir antes de emitir em produção. Bebidas com substituição tributária costumam exigir também o CEST.
       </p>
 
-      <Card className="p-5">
+      <Card className="p-4 sm:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-semibold">Perfis tributários</h3>
           <Button size="sm" variant="secondary" icon={Plus} onClick={() => setEditing({ name: '', cfop: '5101', icms_cst: regime === 'normal' ? '00' : '102', pis_cst: '49', cofins_cst: '49' })}>Novo perfil</Button>
         </div>
-        <Table>
+        <Table cards={2}>
           <thead><tr><th>Perfil</th><th>CFOP</th><th>ICMS</th><th>PIS / COFINS</th><th>Padrão</th><th /></tr></thead>
           <tbody>
             {profiles.map((p) => (
@@ -380,10 +410,12 @@ function Taxes({ data, onSaved }) {
                 <td>{p.cfop}</td>
                 <td>{p.icms_cst} <span className="block text-xs text-stone-500">{icmsLabel(p.icms_cst)}</span></td>
                 <td>{p.pis_cst} / {p.cofins_cst}{p.ibs_cbs_cst ? <span className="block text-xs text-stone-500">IBS/CBS {p.ibs_cbs_cst} · {p.ibs_cbs_class}</span> : null}</td>
-                <td><input type="radio" className="accent-brand-600" checked={defaultProfile?.id === p.id} onChange={() => setDefault(p.id)} aria-label="Perfil padrão" /></td>
-                <td className="whitespace-nowrap text-right">
-                  <button className="p-1 text-stone-400 hover:text-brand-700 cursor-pointer" onClick={() => setEditing(p)} aria-label="Editar"><Pencil className="size-4" /></button>
-                  <button className="p-1 text-stone-400 hover:text-red-600 cursor-pointer" onClick={() => removeProfile(p)} aria-label="Excluir"><Trash2 className="size-4" /></button>
+                <td><label className="inline-flex min-h-9 items-center gap-2 text-sm cursor-pointer"><input type="radio" name="perfil-padrao" className="size-4 accent-brand-600" checked={defaultProfile?.id === p.id} onChange={() => setDefault(p.id)} aria-label="Perfil padrão" /><span className="sm:hidden">{defaultProfile?.id === p.id ? 'padrão' : 'usar como padrão'}</span></label></td>
+                <td className={cx('whitespace-nowrap text-right', ACTIONS_ROW)}>
+                  <div className="flex justify-end gap-1">
+                    <Button size="sm" variant="ghost" icon={Pencil} onClick={() => setEditing(p)} aria-label={`Editar ${p.name}`} title="Editar" />
+                    <ConfirmButton size="sm" onConfirm={() => removeProfile(p)} confirmLabel="Excluir?" aria-label={`Excluir ${p.name}`} title="Excluir">{''}</ConfirmButton>
+                  </div>
                 </td>
               </tr>
             ))}
@@ -394,16 +426,16 @@ function Taxes({ data, onSaved }) {
 
       <Card>
         <div className="flex flex-wrap items-end gap-2 border-b border-stone-100 p-3">
-          <div className="w-full max-w-xs"><Input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Buscar produto ou categoria" /></div>
+          <div className="w-full sm:max-w-xs"><Input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Buscar produto ou categoria" /></div>
           <Toggle checked={onlyMissing} onChange={setOnlyMissing} label={`Só sem NCM (${(rows || []).filter((r) => r.active && String(r.ncm || '').length !== 8).length})`} />
-          <div className="ml-auto flex flex-wrap items-end gap-2">
-            <div className="w-48">
+          <div className="flex w-full flex-wrap items-end gap-2 sm:ml-auto sm:w-auto">
+            <div className="w-full sm:w-48">
               <Select value={bulk.category} onChange={(e) => setBulk({ ...bulk, category: e.target.value })}>
                 <option value="">Categoria…</option>
                 {categories.map((c) => <option key={c}>{c}</option>)}
               </Select>
             </div>
-            <div className="w-64">
+            <div className="w-full sm:w-64">
               <Select value={bulk.profile} onChange={(e) => setBulk({ ...bulk, profile: e.target.value })}>
                 <option value="">Perfil padrão</option>
                 {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -412,8 +444,8 @@ function Taxes({ data, onSaved }) {
             <Button size="sm" variant="secondary" disabled={!bulk.category} onClick={() => rows.filter((r) => r.category_name === bulk.category).forEach((r) => change(r.id, { tax_profile_id: bulk.profile ? Number(bulk.profile) : null }))}>Aplicar à categoria</Button>
           </div>
         </div>
-        {!rows ? <Spinner /> : (
-          <Table>
+        {list.error && !rows ? <div className="p-4"><ErrorBox>{list.error}</ErrorBox></div> : !rows ? <Spinner /> : (
+          <Table cards={2}>
             <thead><tr><th>Produto</th><th className="w-36">NCM</th><th className="w-32">CEST</th><th>Perfil tributário</th></tr></thead>
             <tbody>
               {shown.map((r) => (
@@ -421,7 +453,7 @@ function Taxes({ data, onSaved }) {
                   <td>{r.name}<span className="block text-xs text-stone-500">{r.category_name}</span></td>
                   <td><Input className={cx('h-9 font-mono', String(r.ncm || '').length !== 8 && 'ring-red-300')} inputMode="numeric" maxLength={10} value={r.ncm || ''} placeholder="8 dígitos" onChange={(e) => change(r.id, { ncm: e.target.value.replace(/\D/g, '') })} /></td>
                   <td><Input className="h-9 font-mono" inputMode="numeric" maxLength={9} value={r.cest || ''} placeholder="—" onChange={(e) => change(r.id, { cest: e.target.value.replace(/\D/g, '') })} /></td>
-                  <td>
+                  <td className="max-sm:col-span-full">
                     <Select className="h-9" value={r.tax_profile_id || ''} onChange={(e) => change(r.id, { tax_profile_id: e.target.value ? Number(e.target.value) : null })}>
                       <option value="">Padrão ({defaultProfile?.name || '—'})</option>
                       {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -432,7 +464,8 @@ function Taxes({ data, onSaved }) {
             </tbody>
           </Table>
         )}
-        <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-stone-100 bg-white/95 p-3">
+        {/* fica acima das abas do celular */}
+        <div className="sticky bottom-[var(--nav-h,0px)] z-10 flex flex-wrap items-center justify-end gap-3 rounded-b-2xl border-t border-stone-100 bg-white/95 p-3 backdrop-blur">
           <ErrorBox>{err}</ErrorBox>
           <span className="text-sm text-stone-500">{changed ? `${changed} produto(s) alterado(s)` : 'Nenhuma alteração'}</span>
           <Button icon={Save} loading={saving} disabled={!changed} onClick={save}>Salvar tributação</Button>

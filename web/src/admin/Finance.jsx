@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Plus, Check, Undo2, Pencil, Trash2, ArrowDownCircle, ArrowUpCircle, AlertTriangle } from 'lucide-react';
+import { Plus, Check, Undo2, Pencil, ArrowDownCircle, ArrowUpCircle, AlertTriangle } from 'lucide-react';
 import { api, useApi } from '../lib/api.js';
-import { brl, dateBR, todayISO, addDaysISO, pct } from '../lib/format.js';
-import { Button, Card, Field, Input, Modal, MoneyInput, PageHeader, Select, Spinner, Stat, Table, Tabs, Textarea, cx, useToast, ErrorBox, Empty } from '../components/ui.jsx';
+import { brl, dateBR, todayISO, addDaysISO, pct, weekdayBR } from '../lib/format.js';
+import { Button, Card, ConfirmButton, DateRange, Field, Input, Modal, MoneyInput, PageHeader, Select, Spinner, Stat, Table, Tabs, Textarea, cx, useToast, ErrorBox, Empty } from '../components/ui.jsx';
 import { ColumnChart } from '../components/charts.jsx';
 
 const monthStart = () => todayISO().slice(0, 8) + '01';
@@ -15,16 +15,10 @@ const monthEnd = () => {
 function Period({ from, to, setFrom, setTo }) {
   const presets = [
     ['Este mês', monthStart(), monthEnd()],
-    ['Últimos 7 dias', addDaysISO(todayISO(), -6), todayISO()],
-    ['Últimos 30 dias', addDaysISO(todayISO(), -29), todayISO()],
+    ['7 dias', addDaysISO(todayISO(), -6), todayISO()],
+    ['30 dias', addDaysISO(todayISO(), -29), todayISO()],
   ];
-  return (
-    <div className="flex flex-wrap items-end gap-2">
-      <label className="text-xs text-stone-500">De<Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
-      <label className="text-xs text-stone-500">Até<Input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
-      {presets.map(([l, f, t]) => <Button key={l} size="sm" variant="ghost" onClick={() => { setFrom(f); setTo(t); }}>{l}</Button>)}
-    </div>
-  );
+  return <DateRange from={from} to={to} onChange={(f, t) => { setFrom(f); setTo(t); }} presets={presets} />;
 }
 
 export default function Finance() {
@@ -55,10 +49,18 @@ function Entries({ from, to }) {
   const t = todayISO();
   const sum = (fn) => rows.filter(fn).reduce((s, e) => s + e.amount_cents, 0);
 
+  const [paying, setPaying] = useState(null);
   const pay = async (e, paid) => {
-    await api.post(`/finance/entries/${e.id}/pay`, { paid });
-    list.reload();
-    toast(paid ? 'Marcado como pago' : 'Pagamento desfeito');
+    setPaying(e.id);
+    try {
+      await api.post(`/finance/entries/${e.id}/pay`, { paid });
+      list.reload();
+      toast(paid ? (e.type === 'despesa' ? 'Marcado como pago' : 'Marcado como recebido') : 'Pagamento desfeito');
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      setPaying(null);
+    }
   };
 
   return (
@@ -76,8 +78,34 @@ function Entries({ from, to }) {
         <Button icon={Plus} onClick={() => setEdit({ type: 'despesa', description: '', amount_cents: 0, due_date: todayISO(), status: 'pendente', category_id: '', repeat_months: 1 })}>Novo lançamento</Button>
       </div>
       <Card>
-        {!list.data ? <Spinner /> : !rows.length ? <Empty title="Nenhum lançamento no período">Cadastre aluguel, energia, compras, salários… Para contas fixas use “repetir por X meses”.</Empty> : (
-          <Table>
+        {list.error && !list.data ? <div className="p-4"><ErrorBox>{list.error}</ErrorBox></div> : !list.data ? <Spinner /> : !rows.length ? <Empty title="Nenhum lançamento no período">Cadastre aluguel, energia, compras, salários… Para contas fixas use “repetir por X meses”.</Empty> : (
+          <>
+          {/* celular: lista compacta; tocar no lançamento abre a edição */}
+          <ul className="divide-y divide-stone-100 sm:hidden">
+            {rows.map((e) => {
+              const late = e.status === 'pendente' && e.due_date < t;
+              return (
+                <li key={e.id} className="flex items-center gap-2 py-2.5 pl-4 pr-3">
+                  <button type="button" onClick={() => setEdit(e)} className="min-w-0 flex-1 text-left text-sm cursor-pointer">
+                    <span className="flex items-start justify-between gap-2">
+                      <span className="min-w-0 font-medium">{e.description}</span>
+                      <span className={cx('shrink-0 whitespace-nowrap font-medium', e.type === 'despesa' ? 'text-red-700' : 'text-emerald-700')}>{e.type === 'despesa' ? '−' : '+'} {brl(e.amount_cents)}</span>
+                    </span>
+                    <span className="block truncate text-xs text-stone-500">{[e.supplier, e.category_name].filter(Boolean).join(' · ') || 'Sem categoria'}</span>
+                    <span className="block text-xs">
+                      <span className={late ? 'font-medium text-red-600' : 'text-stone-500'}>vence {dateBR(e.due_date).slice(0, 5)}</span>
+                      {' · '}
+                      {e.status === 'pago' ? <span className="text-emerald-700">pago{e.paid_at ? ` ${dateBR(e.paid_at).slice(0, 5)}` : ''}</span> : late ? <span className="font-medium text-red-600">vencida</span> : <span className="text-amber-700">pendente</span>}
+                    </span>
+                  </button>
+                  {e.status === 'pendente'
+                    ? <Button size="sm" variant="success" icon={Check} loading={paying === e.id} onClick={() => pay(e, true)} aria-label={e.type === 'despesa' ? 'Pagar' : 'Receber'}>{e.type === 'despesa' ? 'Pagar' : 'Receber'}</Button>
+                    : <Button size="sm" variant="ghost" icon={Undo2} loading={paying === e.id} onClick={() => pay(e, false)} title="Desfazer pagamento" aria-label="Desfazer pagamento" />}
+                </li>
+              );
+            })}
+          </ul>
+          <Table className="hidden sm:block">
             <thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th className="text-right">Valor</th><th>Situação</th><th /></tr></thead>
             <tbody>
               {rows.map((e) => {
@@ -91,8 +119,8 @@ function Entries({ from, to }) {
                     <td>{e.status === 'pago' ? <span className="text-emerald-700">Pago {e.paid_at && dateBR(e.paid_at)}</span> : late ? <span className="font-medium text-red-600">Vencida</span> : <span className="text-amber-700">Pendente</span>}</td>
                     <td>
                       <div className="flex justify-end gap-1">
-                        {e.status === 'pendente' ? <Button size="sm" variant="success" icon={Check} onClick={() => pay(e, true)}>{e.type === 'despesa' ? 'Pagar' : 'Receber'}</Button> : <Button size="sm" variant="ghost" icon={Undo2} onClick={() => pay(e, false)} title="Desfazer" />}
-                        <Button size="sm" variant="ghost" icon={Pencil} onClick={() => setEdit(e)} title="Editar" />
+                        {e.status === 'pendente' ? <Button size="sm" variant="success" icon={Check} loading={paying === e.id} onClick={() => pay(e, true)}>{e.type === 'despesa' ? 'Pagar' : 'Receber'}</Button> : <Button size="sm" variant="ghost" icon={Undo2} loading={paying === e.id} onClick={() => pay(e, false)} title="Desfazer pagamento" aria-label="Desfazer pagamento" />}
+                        <Button size="sm" variant="ghost" icon={Pencil} onClick={() => setEdit(e)} title="Editar" aria-label="Editar" />
                       </div>
                     </td>
                   </tr>
@@ -100,6 +128,7 @@ function Entries({ from, to }) {
               })}
             </tbody>
           </Table>
+          </>
         )}
       </Card>
       {edit && cats.data && <EntryModal entry={edit} cats={cats.data} onClose={() => setEdit(null)} onSaved={() => { setEdit(null); list.reload(); }} onCats={cats.reload} />}
@@ -111,30 +140,46 @@ function EntryModal({ entry, cats, onClose, onSaved, onCats }) {
   const [f, setF] = useState({ ...entry, category_id: entry.category_id || '' });
   const [err, setErr] = useState('');
   const [newCat, setNewCat] = useState('');
+  const [saving, setSaving] = useState(false);
   const save = async () => {
+    if (!f.description.trim()) return setErr('Escreva uma descrição (ex.: Aluguel da loja).');
+    if (!(f.amount_cents > 0)) return setErr('Informe o valor.');
+    if (!f.due_date) return setErr('Informe a data de vencimento.');
+    setErr('');
+    setSaving(true);
     try {
       if (f.id) await api.put(`/finance/entries/${f.id}`, f);
       else await api.post('/finance/entries', f);
       onSaved();
     } catch (e) {
       setErr(e.message);
+    } finally {
+      setSaving(false);
     }
   };
   const del = async () => {
-    await api.del(`/finance/entries/${f.id}`);
-    onSaved();
+    try {
+      await api.del(`/finance/entries/${f.id}`);
+      onSaved();
+    } catch (e) {
+      setErr(e.message);
+    }
   };
   const addCat = async () => {
-    const c = await api.post('/finance/categories', { name: newCat, type: f.type });
-    setNewCat('');
-    await onCats();
-    setF({ ...f, category_id: c.id });
+    try {
+      const c = await api.post('/finance/categories', { name: newCat.trim(), type: f.type });
+      setNewCat('');
+      await onCats();
+      setF((x) => ({ ...x, category_id: c.id }));
+    } catch (e) {
+      setErr(e.message);
+    }
   };
   return (
     <Modal open onClose={onClose} title={f.id ? 'Editar lançamento' : 'Novo lançamento'} footer={
       <>
-        {f.id && <Button variant="ghost" className="mr-auto text-red-600" icon={Trash2} onClick={del}>Excluir</Button>}
-        <Button onClick={save}>Salvar</Button>
+        {f.id && <ConfirmButton className="mr-auto" onConfirm={del} confirmLabel="Excluir mesmo?" />}
+        <Button loading={saving} onClick={save}>Salvar</Button>
       </>
     }>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -148,14 +193,14 @@ function EntryModal({ entry, cats, onClose, onSaved, onCats }) {
             {cats.filter((c) => c.type === f.type).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </Select>
         </Field>
-        <Field label="Nova categoria"><div className="flex gap-1"><Input value={newCat} onChange={(e) => setNewCat(e.target.value)} /><Button variant="secondary" disabled={!newCat} onClick={addCat}>+</Button></div></Field>
+        <Field label="Nova categoria"><div className="flex gap-1"><Input className="min-w-0 flex-1" value={newCat} onChange={(e) => setNewCat(e.target.value)} placeholder="Ex.: Manutenção" /><Button variant="secondary" icon={Plus} disabled={!newCat.trim()} onClick={addCat} aria-label="Criar categoria" /></div></Field>
         <Field label="Fornecedor / cliente"><Input value={f.supplier || ''} onChange={(e) => setF({ ...f, supplier: e.target.value })} /></Field>
         <Field label="Situação">
           <Select value={f.status} onChange={(e) => setF({ ...f, status: e.target.value })}><option value="pendente">Pendente</option><option value="pago">Pago</option></Select>
         </Field>
         {!f.id && <Field label="Repetir por quantos meses?" hint="1 = só este mês. Ex.: 12 para aluguel"><Input type="number" min="1" max="36" value={f.repeat_months} onChange={(e) => setF({ ...f, repeat_months: Number(e.target.value) })} /></Field>}
         <Field label="Observações" className="sm:col-span-2"><Textarea value={f.notes || ''} onChange={(e) => setF({ ...f, notes: e.target.value })} /></Field>
-        <ErrorBox>{err}</ErrorBox>
+        <div className="sm:col-span-2"><ErrorBox>{err}</ErrorBox></div>
       </div>
     </Modal>
   );
@@ -181,12 +226,13 @@ function Cashflow({ from, to }) {
         <ColumnChart data={data.days.map((d) => ({ label: dateBR(d.day).slice(0, 5), value: Math.max(0, d.saldo_dia), tip: dateBR(d.day), extra: `entradas ${brl(d.entradas)} · saídas ${brl(d.saidas)}` }))} />
       </Card>
       <Card>
-        <Table>
+        {!data.days.some((d) => d.entradas || d.saidas) ? <Empty title="Nenhuma entrada ou saída no período" /> : (
+        <Table cards={2}>
           <thead><tr><th>Dia</th><th className="text-right">Vendas</th><th className="text-right">Outras receitas</th><th className="text-right">Saídas</th><th className="text-right">Saldo do dia</th><th className="text-right">Acumulado</th></tr></thead>
           <tbody>
             {data.days.filter((d) => d.entradas || d.saidas).map((d) => (
               <tr key={d.day}>
-                <td>{dateBR(d.day)}</td>
+                <td className="font-medium sm:font-normal">{dateBR(d.day)} <span className="text-xs font-normal text-stone-500">{weekdayBR(d.day)}</span></td>
                 <td className="text-right">{brl(d.vendas)}</td>
                 <td className="text-right">{brl(d.outras_receitas)}</td>
                 <td className="text-right text-red-700">{brl(d.saidas)}</td>
@@ -196,6 +242,7 @@ function Cashflow({ from, to }) {
             ))}
           </tbody>
         </Table>
+        )}
       </Card>
     </>
   );
@@ -208,7 +255,7 @@ function DRE({ from, to }) {
   const rl = data.receita_liquida || 1;
   const Row = ({ label, value, strong, neg, indent, note }) => (
     <tr className={cx(strong && 'bg-stone-50 font-semibold')}>
-      <td className={cx(indent && 'pl-8 text-stone-600')}>{label}{note && <span className="block text-xs font-normal text-stone-400">{note}</span>}</td>
+      <td className={cx(indent && '!pl-6 text-stone-600 sm:!pl-8')}>{label}{note && <span className="block text-xs font-normal text-stone-400">{note}</span>}</td>
       <td className={cx('text-right', neg && 'text-red-700')}>{neg ? '− ' : ''}{brl(Math.abs(value))}</td>
       <td className="w-20 text-right text-xs text-stone-500">{pct((value / rl) * 100)}</td>
     </tr>

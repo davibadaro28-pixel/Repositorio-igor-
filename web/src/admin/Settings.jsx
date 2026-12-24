@@ -52,14 +52,21 @@ function useSave(key, onSaved) {
 
 function Store({ value, onSaved }) {
   const [s, setS] = useState(value);
-  useEffect(() => setS(value), [value]);
+  // quando as configurações recarregam (ex.: chave "Recebendo pedidos" do topo), não apaga o que está sendo editado
+  const last = useRef(value);
+  useEffect(() => {
+    setS((cur) => (JSON.stringify(cur) === JSON.stringify(last.current) ? value : { ...cur, accepting_orders: value.accepting_orders }));
+    last.current = value;
+  }, [value]);
+  const dirty = JSON.stringify(s) !== JSON.stringify(value);
   const { save, err, saving } = useSave('store', onSaved);
   const set = (k) => (e) => setS({ ...s, [k]: e.target.value });
   const setDay = (d, patch) => setS({ ...s, hours: { ...s.hours, [d]: { ...s.hours[d], ...patch } } });
   return (
+    <>
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
       <div className="space-y-4">
-      <Card className="space-y-3 p-5">
+      <Card className="space-y-3 p-4 sm:p-5">
         <h3 className="font-semibold">Dados da loja</h3>
         <div className="flex items-center gap-4">
           <BrandLogo store={s} className="size-16 shrink-0 text-xl ring-2 ring-brand-100" />
@@ -91,7 +98,7 @@ function Store({ value, onSaved }) {
       <Appearance s={s} setS={setS} saved={value} />
       </div>
       <div className="space-y-4">
-        <Card className="space-y-3 p-5">
+        <Card className="space-y-3 p-4 sm:p-5">
           <h3 className="font-semibold">Pedidos online</h3>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <Toggle checked={s.accepting_orders} onChange={(v) => setS({ ...s, accepting_orders: v })} label="Recebendo pedidos" />
@@ -106,16 +113,20 @@ function Store({ value, onSaved }) {
             <Field label="Tempo de entrega (min)"><Input type="number" value={s.delivery_time_min} onChange={set('delivery_time_min')} /></Field>
           </div>
         </Card>
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <h3 className="mb-3 font-semibold">Horário de funcionamento</h3>
-          <div className="space-y-2">
+          <div className="space-y-3 sm:space-y-2">
             {DAYS.map(([k, label]) => (
-              <div key={k} className="flex flex-wrap items-center gap-3">
-                <span className="w-20 text-sm">{label}</span>
-                <Toggle checked={s.hours[k].active} onChange={(v) => setDay(k, { active: v })} />
-                <Input type="time" className="w-28" value={s.hours[k].open} disabled={!s.hours[k].active} onChange={(e) => setDay(k, { open: e.target.value })} />
-                <span className="text-sm text-stone-400">às</span>
-                <Input type="time" className="w-28" value={s.hours[k].close} disabled={!s.hours[k].active} onChange={(e) => setDay(k, { close: e.target.value })} />
+              <div key={k} className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span className="w-16 text-sm">{label}</span>
+                <Toggle checked={s.hours[k].active} onChange={(v) => setDay(k, { active: v })} label={<span className="inline-block w-14 text-xs text-stone-500">{s.hours[k].active ? 'aberto' : 'fechado'}</span>} />
+                {s.hours[k].active && (
+                  <div className="flex min-w-[13rem] flex-1 items-center gap-2">
+                    <Input type="time" className="min-w-0 flex-1 sm:max-w-32" value={s.hours[k].open} onChange={(e) => setDay(k, { open: e.target.value })} aria-label={`${label}: abre`} />
+                    <span className="text-sm text-stone-400">às</span>
+                    <Input type="time" className="min-w-0 flex-1 sm:max-w-32" value={s.hours[k].close} onChange={(e) => setDay(k, { close: e.target.value })} aria-label={`${label}: fecha`} />
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -124,6 +135,13 @@ function Store({ value, onSaved }) {
         <Button size="lg" icon={Save} loading={saving} onClick={() => save(s)} className="w-full">Salvar</Button>
       </div>
     </div>
+    {/* celular e tablet: salvar sempre à mão enquanto houver mudança (fica acima das abas) */}
+    {dirty && (
+      <div className="sticky bottom-[calc(var(--nav-h,0px)+0.75rem)] z-20 mt-4 xl:hidden">
+        <Button size="lg" icon={Save} loading={saving} onClick={() => save(s)} className="w-full shadow-lg">Salvar alterações</Button>
+      </div>
+    )}
+    </>
   );
 }
 
@@ -143,7 +161,7 @@ function Appearance({ s, setS, saved }) {
     onda: { backgroundImage: 'radial-gradient(ellipse 22px 9px at 22px 12px, white 98%, transparent 100%)', backgroundSize: '44px 12px', backgroundRepeat: 'repeat-x' },
   }[theme.style];
   return (
-    <Card className="space-y-3 p-5">
+    <Card className="space-y-3 p-4 sm:p-5">
       <h3 className="font-semibold">Aparência</h3>
       <div className="relative overflow-hidden rounded-2xl bg-brand-700 px-4 pb-6 pt-4 text-white">
         <div className="flex items-center gap-3">
@@ -195,21 +213,29 @@ function Appearance({ s, setS, saved }) {
 
 function Payments({ value, onSaved }) {
   const [list, setList] = useState(value);
-  const { save, err, saving } = useSave('payment_methods', onSaved);
+  const { save: send, err, saving } = useSave('payment_methods', onSaved);
+  const [why, setWhy] = useState('');
+  const save = (l) => {
+    if (l.some((m) => !m.label.trim())) return setWhy('Dê um nome para cada forma de pagamento.');
+    const ids = l.map((m) => m.id);
+    if (new Set(ids).size < ids.length) return setWhy('Há duas formas de pagamento com o mesmo nome.');
+    setWhy('');
+    return send(l);
+  };
   const set = (i, patch) => setList(list.map((m, k) => (k === i ? { ...m, ...patch } : m)));
   return (
     <Card>
       <p className="border-b border-stone-100 px-4 py-3 text-sm text-stone-600">A <b>taxa (%)</b> da maquininha ou app é descontada no fluxo de caixa e na DRE para mostrar o lucro real.</p>
-      <Table>
-        <thead><tr><th>Forma de pagamento</th><th>Taxa (%)</th><th>Ativa</th><th>No cardápio online</th><th /></tr></thead>
+      <Table cards={3}>
+        <thead><tr><th>Forma de pagamento</th><th>Taxa (%)</th><th>Ativa</th><th>No cardápio</th><th /></tr></thead>
         <tbody>
           {list.map((m, i) => (
             <tr key={i}>
-              <td><Input value={m.label} onChange={(e) => set(i, { label: e.target.value, ...(m._new ? { id: e.target.value.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20) } : {}) })} /></td>
-              <td className="w-28"><Input type="number" step="0.01" min="0" value={m.fee_pct} onChange={(e) => set(i, { fee_pct: e.target.value })} /></td>
+              <td><Input value={m.label} placeholder="Ex.: Vale-refeição" onChange={(e) => set(i, { label: e.target.value, ...(m._new ? { id: e.target.value.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20) } : {}) })} aria-label="Forma de pagamento" /></td>
+              <td className="sm:w-28"><Input type="number" step="0.01" min="0" inputMode="decimal" value={m.fee_pct} onChange={(e) => set(i, { fee_pct: e.target.value })} aria-label="Taxa (%)" /></td>
               <td><Toggle checked={m.active} onChange={(v) => set(i, { active: v })} /></td>
               <td><Toggle checked={m.online} onChange={(v) => set(i, { online: v })} /></td>
-              <td>{!['pix', 'dinheiro'].includes(m.id) && <button className="text-stone-400 hover:text-red-600" onClick={() => setList(list.filter((_, k) => k !== i))} aria-label="Remover"><Trash2 className="size-4" /></button>}</td>
+              <td className="max-sm:!top-3">{!['pix', 'dinheiro'].includes(m.id) && <button type="button" className="grid size-9 place-items-center rounded-lg text-stone-400 hover:bg-stone-100 hover:text-red-600 cursor-pointer" onClick={() => setList(list.filter((_, k) => k !== i))} aria-label={`Remover ${m.label}`}><Trash2 className="size-4" /></button>}</td>
             </tr>
           ))}
         </tbody>
@@ -218,7 +244,7 @@ function Payments({ value, onSaved }) {
         <Button variant="secondary" icon={Plus} onClick={() => setList([...list, { id: '', label: '', fee_pct: 0, active: true, online: false, _new: true }])}>Forma de pagamento</Button>
         <Button icon={Save} loading={saving} onClick={() => save(list)}>Salvar</Button>
       </div>
-      <div className="px-4 pb-3"><ErrorBox>{err}</ErrorBox></div>
+      {(why || err) && <div className="px-4 pb-3"><ErrorBox>{why || err}</ErrorBox></div>}
     </Card>
   );
 }
@@ -227,7 +253,7 @@ function Loyalty({ value, onSaved }) {
   const [l, setL] = useState(value);
   const { save, err, saving } = useSave('loyalty', onSaved);
   return (
-    <Card className="max-w-xl space-y-4 p-5">
+    <Card className="max-w-xl space-y-4 p-4 sm:p-5">
       <h3 className="font-semibold">Programa de fidelidade</h3>
       <p className="text-sm text-stone-600">O cliente ganha pontos a cada pedido concluído e troca por desconto no balcão (PDV).</p>
       <Toggle checked={l.enabled} onChange={(v) => setL({ ...l, enabled: v })} label="Programa ativo" />
@@ -291,8 +317,8 @@ function Share() {
       <Card className="space-y-3 p-5">
         <h3 className="font-semibold">Link do cardápio digital</h3>
         <div className="flex gap-2">
-          <Input readOnly value={url} />
-          <Button variant="secondary" icon={Copy} onClick={() => { navigator.clipboard?.writeText(url); toast('Link copiado'); }}>Copiar</Button>
+          <Input readOnly value={url} className="min-w-0 flex-1" onFocus={(e) => e.target.select()} aria-label="Link do cardápio" />
+          <Button variant="secondary" icon={Copy} onClick={async () => { try { await navigator.clipboard.writeText(url); toast('Link copiado'); } catch { toast('Toque no link e copie'); } }}>Copiar</Button>
         </div>
         <ul className="list-disc space-y-1 pl-5 text-sm text-stone-600">
           <li>Coloque na bio do Instagram (no lugar do link atual do OlaClick).</li>
