@@ -55,7 +55,7 @@ export function OrderCard({ o, onOpen, onAdvance, compact, busy }) {
       tabIndex={0}
       onClick={onOpen}
       onKeyDown={(e) => e.key === 'Enter' && e.target === e.currentTarget && onOpen?.()}
-      className={cx('cursor-pointer rounded-xl bg-white p-3 shadow-sm ring-1 transition hover:shadow-md active:bg-stone-50', o.status === 'novo' ? 'ring-amber-300' : 'ring-stone-200', late && 'ring-2 ring-red-300')}
+      className={cx('min-w-0 cursor-pointer rounded-xl bg-white p-3 shadow-sm ring-1 [contain:inline-size] transition hover:shadow-md active:bg-stone-50', o.status === 'novo' ? 'ring-amber-300' : 'ring-stone-200', late && 'ring-2 ring-red-300')}
     >
       <div className="flex items-start justify-between gap-2">
         <p className="flex min-w-0 flex-wrap items-center gap-1.5 font-semibold text-stone-900"><TypeIcon type={o.type} /> #{o.id} <PlatformBadge order={o} /></p>
