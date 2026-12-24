@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
 import { asset } from '../lib/env.js';
 import { applyTheme } from '../lib/theme.js';
+import { segmentCopy } from '../lib/segment.js';
 import { cx } from './ui.jsx';
 
 // Nome, logo e cores da loja vêm das configurações; assim o mesmo sistema serve para qualquer loja.
@@ -21,17 +22,18 @@ export function useStoreBrand() {
   return store;
 }
 
-/** Logo cadastrado; sem logo, as iniciais do nome. Lojas antigas (sem o campo) usam o arquivo padrão. */
+/** Logo cadastrado; sem logo (ou se a imagem não carregar), as iniciais do nome. Lojas antigas (sem o campo) usam o arquivo padrão. */
 export function BrandLogo({ store, className }) {
-  if (!store) return <span aria-hidden="true" className={cx('block rounded-full bg-white/30', className)} />;
   const logo = store?.logo === undefined ? '/img/logo.jpg' : store.logo;
-  if (logo) return <img src={asset(logo)} alt="" className={cx('rounded-full bg-white object-cover', className)} />;
+  const [broken, setBroken] = useState('');
+  if (!store) return <span aria-hidden="true" className={cx('block rounded-full bg-white/30', className)} />;
+  if (logo && broken !== logo) return <img src={asset(logo)} alt="" onError={() => setBroken(logo)} className={cx('rounded-full bg-white object-cover', className)} />;
   const initials = String(store?.name || '')
     .split(/\s+/)
     .filter((w) => w.length > 2)
     .slice(0, 2)
     .map((w) => w[0].toUpperCase())
-    .join('') || '🎂';
+    .join('') || segmentCopy(store).emoji;
   return (
     <span aria-hidden="true" className={cx('grid place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 font-semibold leading-none text-white', className)}>
       {initials}
