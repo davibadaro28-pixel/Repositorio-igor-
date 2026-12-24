@@ -84,7 +84,7 @@ r.post('/orders', rateLimit(40, 10 * 60e3), (req, res) => {
 
 r.get('/orders/:code', (req, res) => {
   const o = hydrate(get(
-    `SELECT id, code, type, status, customer_name, address, scheduled_for, subtotal_cents, discount_cents, delivery_fee_cents,
+    `SELECT id, code, type, status, customer_name, address, zone_id, scheduled_for, subtotal_cents, discount_cents, delivery_fee_cents,
             total_cents, payment_method, change_for_cents, paid, notes, created_at, confirmed_at, ready_at, dispatched_at,
             completed_at, cancel_reason
      FROM orders WHERE code = ?`,

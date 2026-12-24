@@ -93,7 +93,8 @@ export default function Track() {
   const done = o.status === 'concluido';
   const [title, subtitle] = headline(o);
   const payLabel = s?.payment_methods?.find((m) => m.id === o.payment_method)?.label || PAYMENT[o.payment_method] || o.payment_method;
-  const zone = o.type === 'entrega' && s?.zones?.find((z) => z.name === o.address?.neighborhood);
+  // bairro da lista de entrega = taxa definida (grátis se zero); fora da lista = taxa a combinar
+  const zone = o.type === 'entrega' && (o.zone_id ? true : s?.zones?.find((z) => z.name === o.address?.neighborhood));
   // previsão: hora do pedido + tempo médio de entrega (ou de preparo, na retirada)
   const minutes = o.type === 'entrega' ? s?.delivery_time_min : s?.prep_time_min;
   const eta = !o.scheduled_for && !cancelled && !done && minutes > 0 && parseSP(o.created_at)

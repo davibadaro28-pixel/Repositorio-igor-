@@ -413,6 +413,8 @@ function insertOrder(input, { user = null, publicMenu = false } = {}) {
       complement: text(a.complement, 100),
       neighborhood: text(a.neighborhood, 100),
       reference: text(a.reference, 200),
+      // CEP (opcional, preenchido pelo cardápio): entra na rota do entregador
+      cep: String(a.cep ?? '').replace(/\D/g, '').slice(0, 8) || null,
     };
     if (publicMenu && (!address.street || !address.number)) fail(400, 'Informe o endereço de entrega');
     if (input.zone_id) {

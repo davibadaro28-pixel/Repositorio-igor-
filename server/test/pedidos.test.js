@@ -144,6 +144,16 @@ test('cupom de frete grátis não é gasto em pedido sem taxa de entrega', async
   assert.equal(get(`SELECT uses FROM coupons WHERE code = 'FRETEX'`).uses, 1);
 });
 
+test('CEP do endereço fica salvo e o acompanhamento diz o bairro da lista', async () => {
+  const zone = (await api('/public/store')).data.zones[0];
+  const r = await pub({ type: 'entrega', zone_id: zone.id, address: { street: 'Rua A', number: '1', cep: '36.770-000' }, customer: { name: 'Cliente do CEP', phone: '11977770001' } });
+  assert.equal(r.status, 201, JSON.stringify(r.data));
+  const o = (await api(`/orders/${r.data.id}`, { token: admin })).data;
+  assert.equal(o.address.cep, '36770000');
+  const t = (await api(`/public/orders/${r.data.code}`)).data;
+  assert.equal(t.zone_id, zone.id);
+});
+
 test('aniversário em formato inválido não vai para o cadastro', async () => {
   const r = await pub({ customer: { name: 'Bia', phone: '11955554444', birthday: '<b>x</b>' } });
   assert.equal(r.status, 201);

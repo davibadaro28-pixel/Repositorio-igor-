@@ -31,6 +31,8 @@ body {
   -webkit-tap-highlight-color: transparent;
   /* nada passa da borda do celular (o navegador não afasta a página) */
   overflow-x: clip;
+  /* sem o "puxar para atualizar" e o efeito elástico: rola como um app */
+  overscroll-behavior-y: none;
 }
 
 /* altura das abas de app embaixo no painel (celular e tablet); 0 no computador */
