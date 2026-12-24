@@ -23,7 +23,10 @@ import fiscalRoutes from './fiscal/routes.js';
 seedIfEmpty();
 
 export const app = express();
-app.set('trust proxy', 1);
+// IP do cliente (limites de tentativas): 1 proxy na frente por padrão (Railway, Render, Fly). Com mais camadas
+// (ex.: Cloudflare + plataforma) use TRUST_PROXY=2; servidor exposto direto, TRUST_PROXY=false.
+const trustProxy = String(process.env.TRUST_PROXY ?? '1');
+app.set('trust proxy', /^\d+$/.test(trustProxy) ? Number(trustProxy) : trustProxy === 'true' ? true : trustProxy === 'false' ? false : trustProxy);
 app.disable('x-powered-by');
 // guarda o corpo original: os webhooks dos apps de delivery são assinados sobre ele
 app.use(express.json({ limit: '5mb', verify: (req, _res, buf) => { if (req.url.startsWith('/api/hooks/')) req.rawBody = buf.toString('utf8'); } }));
