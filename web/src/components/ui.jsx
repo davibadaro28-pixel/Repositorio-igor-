@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { X, Loader2, Inbox } from 'lucide-react';
+import { X, Loader2, Inbox, Trash2 } from 'lucide-react';
 import { STATUS, moneyInput, parseMoney } from '../lib/format.js';
 
 export const cx = (...c) => c.filter(Boolean).join(' ');
@@ -28,6 +28,37 @@ export function Button({ variant = 'primary', size = 'md', className, loading, c
       {loading ? <Loader2 className="size-4 animate-spin" /> : Icon ? <Icon className="size-4" /> : null}
       {children}
     </button>
+  );
+}
+
+/**
+ * Botão de excluir em dois toques: o 1º pede confirmação (volta sozinho em 4 s), o 2º executa.
+ * onConfirm cuida dos próprios erros.
+ */
+export function ConfirmButton({ onConfirm, children = 'Excluir', confirmLabel = 'Confirmar exclusão', icon = Trash2, className, size, ...props }) {
+  const [armed, setArmed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!armed) return undefined;
+    const t = setTimeout(() => setArmed(false), 4000);
+    return () => clearTimeout(t);
+  }, [armed]);
+  const click = async () => {
+    if (!armed) return setArmed(true);
+    setBusy(true);
+    try {
+      await onConfirm();
+    } catch {
+      /* a tela mostra o erro */
+    } finally {
+      setBusy(false);
+      setArmed(false);
+    }
+  };
+  return (
+    <Button type="button" size={size} variant={armed ? 'danger' : 'ghost'} className={cx(!armed && 'text-red-600 hover:bg-red-50', className)} icon={icon} loading={busy} onClick={click} {...props}>
+      {armed ? confirmLabel : children}
+    </Button>
   );
 }
 
@@ -64,7 +95,7 @@ export function MoneyInput({ value, onChange, className, ...props }) {
       <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-stone-400">R$</span>
       <input
         inputMode="decimal"
-        className={cx(inputCls, 'pl-9')}
+        className={cx(inputCls, 'pl-8 pr-2 tabular-nums')}
         value={text}
         onFocus={(e) => { setFocused(true); e.target.select(); }}
         onBlur={() => { setFocused(false); setText(moneyInput(parseMoney(text))); }}
