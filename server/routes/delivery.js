@@ -20,6 +20,7 @@ r.post('/zones', requireModule('entregas', 'configuracoes'), (req, res) => {
 });
 
 r.put('/zones/:id', requireModule('entregas', 'configuracoes'), (req, res) => {
+  if (!get('SELECT 1 FROM delivery_zones WHERE id = ?', int(req.params.id))) fail(404, 'Bairro não encontrado');
   run('UPDATE delivery_zones SET name = ?, fee_cents = ?, min_order_cents = ?, active = ? WHERE id = ?', ...zoneFields(req.body), int(req.params.id));
   res.json(get('SELECT * FROM delivery_zones WHERE id = ?', int(req.params.id)));
 });
@@ -69,6 +70,8 @@ r.post('/courier/orders/:id/status', courierOnly, (req, res) => {
   const o = get('SELECT * FROM orders WHERE id = ?', id);
   if (!o || (o.courier_id !== req.user.id && req.user.role === 'entregador')) fail(404, 'Entrega não encontrada');
   const status = req.body.status === 'concluido' ? 'concluido' : 'entrega';
+  // o entregador só pega pedido pronto e só conclui o que está com ele (pronto ou em entrega)
+  if (req.user.role === 'entregador' && !['pronto', 'entrega'].includes(o.status) && o.status !== status) fail(400, 'Este pedido ainda não está pronto para entrega');
   res.json(setStatus(id, status, req.user, { note: status === 'concluido' ? 'Entregue pelo entregador' : 'Saiu para entrega' }));
 });
 

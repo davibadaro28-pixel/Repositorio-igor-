@@ -1,0 +1,430 @@
+{
+  "_fonte": "Cardápio, preços, complementos, fotos, logo, nota e tempo de entrega tirados dos prints do iFood da Recanto do Açaí (Cataguases-MG, bairro Recanto das Palmeiras) enviados em 24/12/2026; as fotos foram ampliadas a partir das fotos do iFood. Confirmar com a loja: nome da categoria do Pote açaí 2 litros (não aparece no print), texto completo do 3 copos 300 ml (cortado no print) e se ele tem caldas e complementos; se os copos de 400 e 500 ml têm os mesmos complementos do de 700 ml (só o de 700 ml foi aberto); se há mais adicionais além de Bombom, Kiwi e Bis e mais complementos entre Banana e Granulado. WhatsApp, Instagram, endereço completo, horários, bairros e taxas de entrega (no iFood a entrega está grátis), insumos e custos são exemplos.",
+  "segment": "acaiteria",
+  "store": {
+    "name": "Recanto do Açaí",
+    "tagline": "Delivery express",
+    "slogan": "Açaí cremoso com caldas e complementos grátis. Monte o seu do seu jeito!",
+    "whatsapp": "",
+    "phone": "",
+    "instagram": "",
+    "logo": "/img/logo.webp",
+    "address": "Recanto das Palmeiras, Cataguases – MG",
+    "hours": {
+      "sunday": {
+        "active": true,
+        "open": "14:00",
+        "close": "23:00"
+      },
+      "monday": {
+        "active": true,
+        "open": "14:00",
+        "close": "23:00"
+      },
+      "tuesday": {
+        "active": true,
+        "open": "14:00",
+        "close": "23:00"
+      },
+      "wednesday": {
+        "active": true,
+        "open": "14:00",
+        "close": "23:00"
+      },
+      "thursday": {
+        "active": true,
+        "open": "14:00",
+        "close": "23:00"
+      },
+      "friday": {
+        "active": true,
+        "open": "14:00",
+        "close": "23:00"
+      },
+      "saturday": {
+        "active": true,
+        "open": "14:00",
+        "close": "23:00"
+      }
+    },
+    "scheduling_enabled": false,
+    "prep_time_min": 15,
+    "delivery_time_min": 55,
+    "theme": {
+      "color": "#5a1680",
+      "font": "impacto",
+      "style": "onda",
+      "bg": "#f7f1fa"
+    }
+  },
+  "payment_methods_off": [
+    "va"
+  ],
+  "fiscal": {
+    "razao_social": "Recanto do Açaí",
+    "cnpj": ""
+  },
+  "zones": [
+    [
+      "Recanto das Palmeiras",
+      0
+    ],
+    [
+      "Centro",
+      0
+    ],
+    [
+      "Granjaria",
+      0
+    ],
+    [
+      "Vila Reis",
+      0
+    ],
+    [
+      "Paraíso",
+      0
+    ],
+    [
+      "Thomé",
+      0
+    ],
+    [
+      "Leonardo",
+      0
+    ],
+    [
+      "Taquara Preta",
+      0
+    ],
+    [
+      "Santa Clara",
+      0
+    ],
+    [
+      "Bandeirantes",
+      0
+    ]
+  ],
+  "fin_categories": [
+    [
+      "Vendas",
+      "receita"
+    ],
+    [
+      "Eventos e aniversários",
+      "receita"
+    ],
+    [
+      "Outras receitas",
+      "receita"
+    ],
+    [
+      "Insumos e matéria-prima",
+      "despesa"
+    ],
+    [
+      "Embalagens",
+      "despesa"
+    ],
+    [
+      "Aluguel",
+      "despesa"
+    ],
+    [
+      "Energia elétrica",
+      "despesa"
+    ],
+    [
+      "Água",
+      "despesa"
+    ],
+    [
+      "Gás",
+      "despesa"
+    ],
+    [
+      "Internet e telefone",
+      "despesa"
+    ],
+    [
+      "Salários e encargos",
+      "despesa"
+    ],
+    [
+      "Pró-labore",
+      "despesa"
+    ],
+    [
+      "Impostos (DAS)",
+      "despesa"
+    ],
+    [
+      "Taxas de cartão e apps",
+      "despesa"
+    ],
+    [
+      "Marketing",
+      "despesa"
+    ],
+    [
+      "Manutenção e equipamentos",
+      "despesa"
+    ],
+    [
+      "Entregadores",
+      "despesa"
+    ],
+    [
+      "Outras despesas",
+      "despesa"
+    ]
+  ],
+  "ingredients": [
+    [
+      "Açaí cremoso",
+      "g",
+      2.6
+    ],
+    [
+      "Copo 300 ml",
+      "un",
+      45
+    ],
+    [
+      "Copo 400 ml",
+      "un",
+      52
+    ],
+    [
+      "Copo 500 ml",
+      "un",
+      58
+    ],
+    [
+      "Copo 700 ml",
+      "un",
+      75
+    ],
+    [
+      "Pote 2 litros",
+      "un",
+      260
+    ],
+    [
+      "Colher",
+      "un",
+      6
+    ],
+    [
+      "Tampa",
+      "un",
+      12
+    ],
+    [
+      "Calda de chocolate",
+      "g",
+      3.2
+    ],
+    [
+      "Calda de leite condensado",
+      "g",
+      2.8
+    ],
+    [
+      "Calda de morango",
+      "g",
+      3.0
+    ],
+    [
+      "Jujuba",
+      "g",
+      4.0
+    ],
+    [
+      "Granola",
+      "g",
+      3.0
+    ],
+    [
+      "Leite em pó",
+      "g",
+      5.0
+    ],
+    [
+      "Banana",
+      "g",
+      0.8
+    ],
+    [
+      "Granulado",
+      "g",
+      3.5
+    ],
+    [
+      "Gotas de chocolate",
+      "g",
+      6.0
+    ],
+    [
+      "Confete",
+      "g",
+      6.0
+    ],
+    [
+      "Amendoim",
+      "g",
+      3.0
+    ],
+    [
+      "Chocoball",
+      "g",
+      5.5
+    ],
+    [
+      "Canudinho de wafer",
+      "un",
+      25
+    ],
+    [
+      "Bombom",
+      "un",
+      110
+    ],
+    [
+      "Kiwi",
+      "g",
+      4.5
+    ],
+    [
+      "Bis",
+      "un",
+      45
+    ]
+  ],
+  "recipes": {
+    "Pote açaí 2 litros": [
+      [
+        "Açaí cremoso",
+        1600
+      ],
+      [
+        "Pote 2 litros",
+        1
+      ]
+    ],
+    "3 copos 300 ml": [
+      [
+        "Açaí cremoso",
+        720
+      ],
+      [
+        "Copo 300 ml",
+        3
+      ],
+      [
+        "Tampa",
+        3
+      ],
+      [
+        "Colher",
+        3
+      ]
+    ],
+    "Açaí 400 ml": [
+      [
+        "Açaí cremoso",
+        320
+      ],
+      [
+        "Copo 400 ml",
+        1
+      ],
+      [
+        "Tampa",
+        1
+      ],
+      [
+        "Colher",
+        1
+      ]
+    ],
+    "Açaí 500 ml": [
+      [
+        "Açaí cremoso",
+        400
+      ],
+      [
+        "Copo 500 ml",
+        1
+      ],
+      [
+        "Tampa",
+        1
+      ],
+      [
+        "Colher",
+        1
+      ]
+    ],
+    "Açaí 700 ml": [
+      [
+        "Açaí cremoso",
+        560
+      ],
+      [
+        "Copo 700 ml",
+        1
+      ],
+      [
+        "Tampa",
+        1
+      ],
+      [
+        "Colher",
+        1
+      ]
+    ]
+  },
+  "low_stock": [
+    "Açaí cremoso",
+    "Copo 500 ml",
+    "Copo 700 ml"
+  ],
+  "ncm": {
+    "byName": [
+      [
+        "açaí|açai|copos|pote",
+        "21050010"
+      ]
+    ],
+    "byCategory": {
+      "Potes": "21050010",
+      "Nossos Açaí's": "21050010"
+    }
+  },
+  "demo": {
+    "razao_social": "Recanto do Açaí",
+    "streets": [
+      "Rua das Palmeiras",
+      "Rua dos Ipês",
+      "Av. Astolfo Dutra",
+      "Rua Coronel Vieira",
+      "Rua Major Vieira",
+      "Rua do Rosário",
+      "Rua Alferes Henrique",
+      "Rua Santa Rita",
+      "Rua São José",
+      "Rua Bela Vista"
+    ],
+    "notas": [
+      "Calda à parte, por favor",
+      "Caprichar no leite em pó",
+      "Mandar colher a mais",
+      "Sem canudinho",
+      "Banana bem madura",
+      "Tocar o interfone"
+    ],
+    "apps": false
+  }
+}

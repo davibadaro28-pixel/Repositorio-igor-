@@ -5,7 +5,8 @@ import { hydrate, normalizePhone } from '../services/orders.js';
 import { addDays, int, required, str } from '../util.js';
 
 const r = Router();
-r.use('/customers', requireModule('clientes', 'pdv', 'pedidos'));
+// cadastro de clientes (telefone, endereço, aniversário): tela de clientes e PDV; a cozinha não vê
+r.use('/customers', requireModule('clientes', 'pdv'));
 
 const STATS = `
   SELECT c.*, COUNT(o.id) AS orders, COALESCE(SUM(o.total_cents), 0) AS spent_cents, MAX(o.created_at) AS last_order_at
@@ -36,7 +37,7 @@ r.get('/customers', (req, res) => {
   const order = segment === 'top' || segment === 'fieis' ? 'spent_cents DESC' : 'last_order_at DESC NULLS LAST, c.name';
   res.json(all(
     `${STATS} ${where.length ? 'WHERE ' + where.join(' AND ') : ''} GROUP BY c.id ${having} ORDER BY ${order} LIMIT ?`,
-    ...params, ...havingParams, Math.min(int(req.query.limit, 300), 2000),
+    ...params, ...havingParams, Math.min(Math.max(int(req.query.limit, 300), 1), 2000),
   ));
 });
 
@@ -77,6 +78,7 @@ r.post('/customers', (req, res) => {
 
 r.put('/customers/:id', (req, res) => {
   const id = int(req.params.id);
+  if (!get('SELECT 1 FROM customers WHERE id = ?', id)) fail(404, 'Cliente não encontrado');
   const f = fields(req.body);
   if (f[1] && get('SELECT 1 FROM customers WHERE phone = ? AND id != ?', f[1], id)) fail(400, 'Já existe um cliente com este telefone');
   run(

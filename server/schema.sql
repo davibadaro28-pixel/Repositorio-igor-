@@ -201,6 +201,7 @@ CREATE TABLE IF NOT EXISTS orders (
   courier_id      INTEGER REFERENCES users(id) ON DELETE SET NULL,
   stock_applied   INTEGER NOT NULL DEFAULT 0,
   points_awarded  INTEGER NOT NULL DEFAULT 0,
+  points_redeemed INTEGER NOT NULL DEFAULT 0,     -- pontos de fidelidade usados como desconto (voltam se cancelar)
   cancel_reason   TEXT,
   external_platform TEXT,                        -- 'ifood' ou '99food' quando veio de app de delivery
   external_id     TEXT,                          -- id do pedido na plataforma (texto: ids de 64 bits)

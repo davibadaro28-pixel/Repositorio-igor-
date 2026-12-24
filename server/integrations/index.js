@@ -93,7 +93,12 @@ hooks.post('/hooks/ifood', (req, res) => {
   if (!ifood.verifyWebhook(raw, req.headers['x-ifood-signature'])) return res.status(401).end();
   runtime.ifood.last_webhook_at = new Date().toISOString();
   const cfg = getSetting('integrations', {}).ifood || {};
-  const events = [].concat(JSON.parse(raw || '[]'));
+  let events;
+  try {
+    events = [].concat(JSON.parse(raw || '[]')).filter((ev) => ev && typeof ev === 'object');
+  } catch {
+    return res.status(400).end();
+  }
   res.status(202).end(); // responde logo; o pedido é buscado em seguida
   for (const ev of events) {
     ifood.handleEvent(cfg, ev).catch((e) => {

@@ -13,8 +13,13 @@ function fields(b) {
   const value = type === 'percent' ? Math.min(Math.max(int(b.value, 0), 1), 100) : type === 'fixed' ? cents(b.value) : 0;
   const code = required(b.code, 'o código', 30).toUpperCase().replace(/\s+/g, '');
   if (!/^[A-Z0-9_-]+$/.test(code)) fail(400, 'Use apenas letras e números no código');
-  return [code, type, value, cents(b.min_order_cents || 0), date(b.starts_at), date(b.ends_at),
-    int(b.max_uses) || null, bool(b.first_order_only), bool(b.active ?? 1)];
+  if (type === 'fixed' && !value) fail(400, 'Informe o valor do desconto');
+  const starts = date(b.starts_at);
+  const ends = date(b.ends_at);
+  if (starts && ends && starts > ends) fail(400, 'A data de início é depois do fim da validade');
+  const maxUses = int(b.max_uses);
+  if (maxUses != null && maxUses < 1) fail(400, 'Limite de usos inválido (deixe vazio para ilimitado)');
+  return [code, type, value, cents(b.min_order_cents || 0), starts, ends, maxUses || null, bool(b.first_order_only), bool(b.active ?? 1)];
 }
 
 r.post('/coupons', (req, res) => {
@@ -28,6 +33,7 @@ r.post('/coupons', (req, res) => {
 });
 
 r.put('/coupons/:id', (req, res) => {
+  if (!get('SELECT 1 FROM coupons WHERE id = ?', int(req.params.id))) fail(404, 'Cupom não encontrado');
   const f = fields(req.body);
   if (get('SELECT 1 FROM coupons WHERE code = ? AND id != ?', f[0], int(req.params.id))) fail(400, 'Já existe um cupom com este código');
   run(

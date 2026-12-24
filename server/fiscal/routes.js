@@ -10,7 +10,8 @@ import { makeZip } from './zip.js';
 
 const r = Router();
 const manage = requireModule('fiscal');
-const operate = requireModule('pedidos', 'pdv', 'caixa', 'fiscal');
+// emitir e consultar a nota de um pedido: quem recebe (PDV, caixa) e o fiscal; a cozinha não
+const operate = requireModule('pdv', 'caixa', 'fiscal');
 const MASK = '********';
 const TOKENS = ['token_homologacao', 'token_producao'];
 const PAY_CODES = ['01', '02', '03', '04', '05', '10', '11', '12', '13', '15', '16', '17', '18', '19', '20', '99'];

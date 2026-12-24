@@ -1,0 +1,338 @@
+[
+ {
+  "name": "Potes",
+  "section": "Potes",
+  "products": [
+   {
+    "name": "Pote açaí 2 litros",
+    "description": "Saboroso e feito pra família e amigos comerem",
+    "image": "/img/produtos/pote-2-litros.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 33.9
+     }
+    ],
+    "featured": true
+   }
+  ]
+ },
+ {
+  "name": "Nossos Açaí's",
+  "section": "Açaí",
+  "products": [
+   {
+    "name": "3 copos 300 ml",
+    "description": "Promoção Tripla do Recanto! Atenção, amantes de açaí! Essa oferta é pra aproveitar de verdade! São 3 copos de açaí de 300 ml.",
+    "image": "/img/produtos/3-copos-300.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 33.0
+     }
+    ],
+    "featured": true
+   },
+   {
+    "name": "Açaí 400 ml",
+    "description": "Escolha até 2 Caldas Gratuitas + 3 Complementos Gratuitos + (Caso Queira Adicionais)",
+    "image": "/img/produtos/acai-400.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 14.9
+     }
+    ],
+    "featured": false,
+    "option_groups": [
+     {
+      "name": "Deseja adicionais?",
+      "min": 0,
+      "max": 9,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Bombom",
+        "price": 2.5
+       },
+       {
+        "name": "Kiwi",
+        "price": 3.0
+       },
+       {
+        "name": "Bis",
+        "price": 1.0
+       }
+      ]
+     },
+     {
+      "name": "Escolha até 2 caldas",
+      "min": 1,
+      "max": 2,
+      "options": [
+       {
+        "name": "Calda Chocolate",
+        "price": 0
+       },
+       {
+        "name": "Calda Leite Condensado",
+        "price": 0
+       },
+       {
+        "name": "Calda Morango",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Escolha até 3 complementos",
+      "min": 1,
+      "max": 3,
+      "options": [
+       {
+        "name": "Jujuba",
+        "price": 0
+       },
+       {
+        "name": "Granola",
+        "price": 0
+       },
+       {
+        "name": "Leite em Pó",
+        "price": 0
+       },
+       {
+        "name": "Banana",
+        "price": 0
+       },
+       {
+        "name": "Granulado",
+        "price": 0
+       },
+       {
+        "name": "Gotas de Chocolate",
+        "price": 0
+       },
+       {
+        "name": "Confete",
+        "price": 0
+       },
+       {
+        "name": "Amendoim",
+        "price": 0
+       },
+       {
+        "name": "Chocoball",
+        "price": 0
+       },
+       {
+        "name": "Canudinho",
+        "price": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Açaí 500 ml",
+    "description": "Escolha até 2 Caldas Gratuitas + 3 Complementos Gratuitos + (Caso Queira Adicionais)",
+    "image": "/img/produtos/acai-500.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 16.9
+     }
+    ],
+    "featured": true,
+    "option_groups": [
+     {
+      "name": "Deseja adicionais?",
+      "min": 0,
+      "max": 9,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Bombom",
+        "price": 2.5
+       },
+       {
+        "name": "Kiwi",
+        "price": 3.0
+       },
+       {
+        "name": "Bis",
+        "price": 1.0
+       }
+      ]
+     },
+     {
+      "name": "Escolha até 2 caldas",
+      "min": 1,
+      "max": 2,
+      "options": [
+       {
+        "name": "Calda Chocolate",
+        "price": 0
+       },
+       {
+        "name": "Calda Leite Condensado",
+        "price": 0
+       },
+       {
+        "name": "Calda Morango",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Escolha até 3 complementos",
+      "min": 1,
+      "max": 3,
+      "options": [
+       {
+        "name": "Jujuba",
+        "price": 0
+       },
+       {
+        "name": "Granola",
+        "price": 0
+       },
+       {
+        "name": "Leite em Pó",
+        "price": 0
+       },
+       {
+        "name": "Banana",
+        "price": 0
+       },
+       {
+        "name": "Granulado",
+        "price": 0
+       },
+       {
+        "name": "Gotas de Chocolate",
+        "price": 0
+       },
+       {
+        "name": "Confete",
+        "price": 0
+       },
+       {
+        "name": "Amendoim",
+        "price": 0
+       },
+       {
+        "name": "Chocoball",
+        "price": 0
+       },
+       {
+        "name": "Canudinho",
+        "price": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Açaí 700 ml",
+    "description": "Escolha até 2 Caldas Gratuitas + 3 Complementos Gratuitos + (Caso Queira Adicionais)",
+    "image": "/img/produtos/acai-700.webp",
+    "variants": [
+     {
+      "name": null,
+      "price": 21.9
+     }
+    ],
+    "featured": true,
+    "option_groups": [
+     {
+      "name": "Deseja adicionais?",
+      "min": 0,
+      "max": 9,
+      "repeat": true,
+      "options": [
+       {
+        "name": "Bombom",
+        "price": 2.5
+       },
+       {
+        "name": "Kiwi",
+        "price": 3.0
+       },
+       {
+        "name": "Bis",
+        "price": 1.0
+       }
+      ]
+     },
+     {
+      "name": "Escolha até 2 caldas",
+      "min": 1,
+      "max": 2,
+      "options": [
+       {
+        "name": "Calda Chocolate",
+        "price": 0
+       },
+       {
+        "name": "Calda Leite Condensado",
+        "price": 0
+       },
+       {
+        "name": "Calda Morango",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "name": "Escolha até 3 complementos",
+      "min": 1,
+      "max": 3,
+      "options": [
+       {
+        "name": "Jujuba",
+        "price": 0
+       },
+       {
+        "name": "Granola",
+        "price": 0
+       },
+       {
+        "name": "Leite em Pó",
+        "price": 0
+       },
+       {
+        "name": "Banana",
+        "price": 0
+       },
+       {
+        "name": "Granulado",
+        "price": 0
+       },
+       {
+        "name": "Gotas de Chocolate",
+        "price": 0
+       },
+       {
+        "name": "Confete",
+        "price": 0
+       },
+       {
+        "name": "Amendoim",
+        "price": 0
+       },
+       {
+        "name": "Chocoball",
+        "price": 0
+       },
+       {
+        "name": "Canudinho",
+        "price": 0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
