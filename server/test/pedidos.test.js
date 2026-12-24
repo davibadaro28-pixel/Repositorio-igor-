@@ -176,6 +176,15 @@ test('alterar pedido: forma de pagamento inválida não salva nada', async () =>
   assert.equal((await api(`/orders/${o.id}`, { token: admin })).data.notes, 'antes');
 });
 
+test('PDV confere cupom pela rota do painel, sem login não', async () => {
+  await api('/coupons', { method: 'POST', token: admin, body: { code: 'BALCAO5', type: 'fixed', value: 500 } });
+  const ok = await api('/coupons/check', { method: 'POST', token: admin, body: { code: 'balcao5', subtotal_cents: 3000 } });
+  assert.equal(ok.status, 200, JSON.stringify(ok.data));
+  assert.equal(ok.data.discount_cents, 500);
+  assert.equal((await api('/coupons/check', { method: 'POST', body: { code: 'BALCAO5', subtotal_cents: 3000 } })).status, 401);
+  assert.equal((await api('/coupons/check', { method: 'POST', token: admin, body: {} })).status, 400);
+});
+
 test('etapas só andam para a frente', async () => {
   const o = (await pdv({ type: 'entrega' })).data;
   const step = (status, token = admin) => api(`/orders/${o.id}/status`, { method: 'POST', token, body: { status } });
@@ -242,6 +251,11 @@ test('cancelar venda paga estorna no caixa, devolve o uso do cupom e os pontos u
   const c = await api(`/orders/${sale.data.id}/status`, { method: 'POST', token: admin, body: { status: 'cancelado', reason: 'cliente devolveu' } });
   assert.equal(c.status, 200);
   assert.equal((await api('/cash/current', { token: admin })).data.expected.dinheiro, 10000, 'estorno sai da gaveta');
+  const caixa = (await api('/cash/current', { token: admin })).data;
+  const din = caixa.by_method.find((m) => m.method === 'dinheiro');
+  assert.equal(din.count, 1, 'estorno não conta como pagamento');
+  assert.equal(din.refunds_cents, total);
+  assert.equal(caixa.refunds_cents, total);
   assert.equal(c.data.payments.at(-1).amount_cents, -total);
   assert.equal(c.data.paid, 0, 'estornado: não aparece mais como pago');
   assert.equal(await vendasHoje(), vendasAntes, 'venda cancelada não fica no fluxo de caixa');

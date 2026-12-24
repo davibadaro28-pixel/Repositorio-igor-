@@ -133,8 +133,9 @@ function DemoBar() {
 
   return (
     <div className="relative z-[45] bg-stone-900 text-stone-100">
-      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-3 gap-y-1.5 py-1.5 pl-[max(12px,env(safe-area-inset-left,0px))] pr-[max(12px,env(safe-area-inset-right,0px))] text-xs">
-        <span className="font-semibold uppercase tracking-wider text-brand-200"><span className="min-[400px]:hidden">Demo</span><span className="hidden min-[400px]:inline">Demonstração</span></span>
+      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-2 gap-y-1.5 py-1.5 sm:gap-x-3 pl-[max(12px,env(safe-area-inset-left,0px))] pr-[max(12px,env(safe-area-inset-right,0px))] text-xs">
+        {/* no celular a barra fica numa linha só: o rótulo aparece quando cabe */}
+        <span className="hidden font-semibold uppercase tracking-wider text-brand-200 min-[430px]:inline">Demonstração</span>
         <div className="flex rounded-lg bg-stone-800 p-0.5">
           {VIEWS.map((v) => (
             <button

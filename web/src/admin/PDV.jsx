@@ -179,7 +179,7 @@ export default function PDV() {
     if (!couponCode) return 0;
     if (couponCheck?.sig === couponSig) return couponCheck.error ? null : couponCheck.discount_cents;
     try {
-      const r = await api.post('/public/coupon', { code: couponCode, subtotal_cents: subtotal, delivery_fee_cents: fee, phone: sale.customer.phone });
+      const r = await api.post('/coupons/check', { code: couponCode, subtotal_cents: subtotal, delivery_fee_cents: fee, phone: sale.customer.phone });
       setCouponCheck({ sig: couponSig, discount_cents: r.discount_cents });
       return r.discount_cents;
     } catch (e) {

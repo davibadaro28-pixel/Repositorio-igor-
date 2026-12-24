@@ -11,7 +11,7 @@ function SessionSummary({ s }) {
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <Stat label="Fundo de troco" value={brl(s.opening_cents)} icon={Wallet} />
-        <Stat label="Vendas no caixa" value={brl(s.sales_cents)} sub={`${s.orders} pedidos`} icon={Banknote} tone="green" />
+        <Stat label="Vendas no caixa" value={brl(s.sales_cents)} sub={`${s.orders} pedidos${s.refunds_cents > 0 ? ` · estornos ${brl(s.refunds_cents)}` : ''}`} icon={Banknote} tone="green" />
         <Stat label="Sangrias" value={brl(s.sangrias_cents)} sub={s.suprimentos_cents ? `Suprimentos: ${brl(s.suprimentos_cents)}` : undefined} icon={ArrowUpCircle} tone="red" />
         <Stat label="Dinheiro esperado na gaveta" value={brl(s.expected.dinheiro)} icon={Wallet} tone="amber" />
       </div>
@@ -23,7 +23,7 @@ function SessionSummary({ s }) {
               <thead><tr><th>Forma</th><th className="text-right">Qtd</th><th className="text-right">Taxas</th><th className="text-right">Valor</th></tr></thead>
               <tbody>
                 {s.by_method.map((m) => (
-                  <tr key={m.method}><td>{methodLabel(methods, m.method)}</td><td className="text-right">{m.count}</td><td className="whitespace-nowrap text-right text-stone-500 tabular-nums">{brl(m.fee_cents)}</td><td className="whitespace-nowrap text-right font-medium tabular-nums">{brl(m.amount_cents)}</td></tr>
+                  <tr key={m.method}><td>{methodLabel(methods, m.method)}</td><td className="text-right">{m.count}</td><td className="whitespace-nowrap text-right text-stone-500 tabular-nums">{brl(m.fee_cents)}</td><td className="whitespace-nowrap text-right font-medium tabular-nums">{brl(m.amount_cents)}{m.refunds_cents > 0 && <span className="block text-xs font-normal text-red-600">estorno −{brl(m.refunds_cents)}</span>}</td></tr>
                 ))}
               </tbody>
             </Table>

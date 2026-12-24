@@ -2,8 +2,16 @@ import { Router } from 'express';
 import { all, get, run, now } from '../db.js';
 import { fail, requireModule } from '../auth.js';
 import { bool, cents, date, int, required } from '../util.js';
+import { evaluateCoupon } from '../services/orders.js';
 
 const r = Router();
+// PDV e caixa conferem o cupom antes de cobrar (a rota do cardápio tem limite por IP, feito para o público)
+r.post('/coupons/check', requireModule('pdv', 'caixa'), (req, res) => {
+  if (!String(req.body.code ?? '').trim()) fail(400, 'Informe o código do cupom');
+  const { discount, coupon } = evaluateCoupon(req.body.code, int(req.body.subtotal_cents, 0), int(req.body.delivery_fee_cents, 0), req.body.phone);
+  res.json({ code: coupon.code, type: coupon.type, discount_cents: discount });
+});
+
 r.use('/coupons', requireModule('cupons'));
 
 r.get('/coupons', (_req, res) => res.json(all('SELECT * FROM coupons ORDER BY active DESC, id DESC')));

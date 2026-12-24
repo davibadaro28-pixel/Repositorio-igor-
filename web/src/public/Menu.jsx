@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, ShoppingBag, Plus, MapPin, Clock, Instagram, MessageCircle, Star, X, CalendarClock, Bike, Store, Info, Cake, Hamburger, IceCreamBowl, UtensilsCrossed, Users, Heart, RotateCw } from 'lucide-react';
 import { useApi } from '../lib/api.js';
 import { BrandLogo } from '../components/Brand.jsx';
-import OptionGroups, { missingGroup } from '../components/OptionGroups.jsx';
+import OptionGroups, { missingGroup, sortPicks } from '../components/OptionGroups.jsx';
 import { brl, todayISO, weekdayOf, waLink, waPhone, instagram } from '../lib/format.js';
 import { applyTheme } from '../lib/theme.js';
 import { segmentCopy, isParty, unitsOf } from '../lib/segment.js';
@@ -538,7 +538,7 @@ function ProductModal({ product: p, onClose, onAdd, notePlaceholder, whatsapp, p
       // leva até o grupo que falta e destaca, em vez de só avisar lá embaixo
       const what = /^escolh/i.test(missing.name) ? missing.name : `Escolha: ${missing.name}`;
       setErr(`${what}${missing.min > 1 ? ` (pelo menos ${missing.min})` : ''}`);
-      const el = groupsRef.current?.children[p.option_groups.indexOf(missing)];
+      const el = groupsRef.current?.querySelector(`[data-grupo="${CSS.escape(missing.name)}"]`) || groupsRef.current?.children[p.option_groups.indexOf(missing)];
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
         el.classList.add('rounded-xl', 'bg-red-50', 'ring-2', 'ring-red-300', 'ring-offset-4');
@@ -548,7 +548,7 @@ function ProductModal({ product: p, onClose, onAdd, notePlaceholder, whatsapp, p
     }
     onAdd({
       product_id: p.id, variant_id: variant.id, name: p.name, variant_name: variant.name, image: p.image,
-      options: opts, qty, notes: notes.trim(), unit_price_cents: unit, lead_time_hours: p.lead_time_hours,
+      options: sortPicks(p.option_groups, opts), qty, notes: notes.trim(), unit_price_cents: unit, lead_time_hours: p.lead_time_hours,
     });
   };
 

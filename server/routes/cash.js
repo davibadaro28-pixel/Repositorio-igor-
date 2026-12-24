@@ -10,7 +10,10 @@ r.use('/cash', requireModule('caixa', 'pdv'));
 // Resumo de uma sessão de caixa: vendas por forma de pagamento, sangrias, suprimentos e o esperado na gaveta
 function summary(session) {
   const byMethod = all(
-    `SELECT method, SUM(amount_cents) AS amount_cents, SUM(fee_cents) AS fee_cents, COUNT(*) AS count
+    // estornos (linhas negativas, de pedido pago e cancelado) descontam do valor, mas não contam como pagamento
+    `SELECT method, SUM(amount_cents) AS amount_cents, SUM(fee_cents) AS fee_cents,
+            SUM(CASE WHEN amount_cents > 0 THEN 1 ELSE 0 END) AS count,
+            SUM(CASE WHEN amount_cents < 0 THEN -amount_cents ELSE 0 END) AS refunds_cents
      FROM order_payments WHERE cash_session_id = ? GROUP BY method`, session.id,
   );
   const movements = all(
@@ -34,6 +37,7 @@ function summary(session) {
     sangrias_cents: sum('sangria'),
     suprimentos_cents: sum('suprimento'),
     sales_cents: byMethod.reduce((s, m) => s + m.amount_cents, 0),
+    refunds_cents: byMethod.reduce((s, m) => s + m.refunds_cents, 0),
     orders,
     expected,
     methods: paymentMethods(),
