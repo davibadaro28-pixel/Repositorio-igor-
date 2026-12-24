@@ -54,7 +54,7 @@ export default function OptionGroups({ groups, value, onChange, compact = false,
     const full = g.max > 0 && total >= g.max;
     const missing = highlight === g.name && total < (g.min || 0);
     return (
-      <div key={g.name} data-option-group={g.name} className={cx('mt-4 scroll-mt-4 first:mt-0', missing && '-mx-2 rounded-2xl bg-red-50/70 px-2 py-2 ring-1 ring-red-300')}>
+      <div key={g.name} data-option-group={g.name} data-grupo={g.name} className={cx('mt-4 scroll-mt-4 first:mt-0', missing && '-mx-2 rounded-2xl bg-red-50/70 px-2 py-2 ring-1 ring-red-300')}>
         <p className="mb-2 flex flex-wrap items-center gap-2 text-sm font-semibold text-stone-800">
           {g.name}
           <span className={cx('rounded-full px-2 py-0.5 text-xs font-normal', missing ? 'bg-red-100 text-red-700' : g.min > 0 && total < g.min ? 'bg-brand-50 text-brand-800' : 'bg-stone-100 text-stone-500')}>{groupHint(g)}</span>

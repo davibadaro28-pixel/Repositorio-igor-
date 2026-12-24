@@ -5,7 +5,7 @@ import PlatformBadge from './PlatformBadge.jsx';
 import FiscalBox from './FiscalBox.jsx';
 import { Printer, MessageCircle, XCircle, Phone, MapPin, CreditCard, Bike, CalendarClock, AlertTriangle } from 'lucide-react';
 import { api, useApi } from '../lib/api.js';
-import { brl, dateTimeBR, phone, addressLine, waLink, methodLabel, TYPE, CHANNEL, STATUS, optionsText } from '../lib/format.js';
+import { brl, dateTimeBR, phone, addressLine, routeLinks, waLink, methodLabel, TYPE, CHANNEL, STATUS, optionsText } from '../lib/format.js';
 import { Button, Field, Modal, Select, StatusBadge, Textarea, MoneyInput, cx, useToast, ErrorBox } from '../components/ui.jsx';
 import { useAuth, useSettings, canAccess } from './AdminApp.jsx';
 import { segmentCopy } from '../lib/segment.js';
@@ -38,12 +38,6 @@ export function customerMessage(o, storeName = 'nossa loja', t = segmentCopy()) 
     cancelado: `${hi}, infelizmente seu pedido #${o.id} foi cancelado.${o.cancel_reason ? ` Motivo: ${o.cancel_reason}` : ''}`,
   };
   return `${msgs[o.status] || ''}\nAcompanhe: ${link}`;
-}
-
-/** Cidade da loja tirada do endereço ("…, Cataguases – MG"), para o mapa não procurar a rua em outra cidade */
-export function storeCity(address) {
-  const m = [...String(address || '').matchAll(/([A-Za-zÀ-ÿ' .]+?)\s*[–—/-]\s*([A-Z]{2})\b/g)].pop();
-  return m ? `${m[1].trim()} - ${m[2]}` : '';
 }
 
 /** Botão de ação do rodapé: ícone em cima e nome embaixo no celular, botão comum no computador */
@@ -118,7 +112,6 @@ export default function OrderDrawer({ id, onClose, onChange }) {
   const canFiscal = canManage || canAccess(user, 'fiscal');
   const canCancel = o && o.status !== 'cancelado' && (o.status !== 'concluido' || ['admin', 'gerente'].includes(user.role)) && user.role !== 'cozinha';
   const canAdvance = next && (user.role !== 'cozinha' || ['confirmado', 'preparo', 'pronto'].includes(next.status));
-  const city = storeCity(settings?.store?.address);
   // troco: só mostra quanto levar quando a nota é maior que o total
   const changeInfo = o?.change_for_cents ? (o.change_for_cents > o.total_cents ? ` · troco p/ ${brl(o.change_for_cents)} (levar ${brl(o.change_for_cents - o.total_cents)})` : ` · troco p/ ${brl(o.change_for_cents)} (confira: menor que o total)`) : '';
 
@@ -157,7 +150,7 @@ export default function OrderDrawer({ id, onClose, onChange }) {
             <div className="min-w-0 space-y-1">
               {o.scheduled_for && <p className="flex items-center gap-1.5 rounded-lg bg-brand-50 px-2 py-1 font-medium text-brand-800"><CalendarClock className="size-4" /> Encomenda: {dateTimeBR(o.scheduled_for)}</p>}
               {o.type === 'entrega' && (
-                <a className="flex items-start gap-1.5 text-stone-700 hover:text-brand-700" target="_blank" rel="noreferrer" href={`https://maps.google.com/?q=${encodeURIComponent([addressLine(o.address), city].filter(Boolean).join(', '))}`}>
+                <a className="flex items-start gap-1.5 text-stone-700 hover:text-brand-700" target="_blank" rel="noreferrer" href={routeLinks(o.address, settings?.store?.address).maps}>
                   <MapPin className="mt-0.5 size-4 shrink-0" /> <span className="min-w-0 break-words">{addressLine(o.address) || 'Endereço não informado'}{o.address?.reference && <span className="block text-xs text-stone-500">Ref.: {o.address.reference}</span>}</span>
                 </a>
               )}
