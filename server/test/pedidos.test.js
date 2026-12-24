@@ -124,13 +124,24 @@ test('grupo sem repetição: cada opção uma vez só', async () => {
 
 test('cupom de frete grátis não é gasto em pedido sem taxa de entrega', async () => {
   await api('/coupons', { method: 'POST', token: admin, body: { code: 'FRETEX', type: 'frete', max_uses: 1 } });
+  // retirada com o cupom de frete aplicado: o pedido entra, sem desconto e sem gastar o cupom
   const r = await pub({ coupon_code: 'FRETEX' });
-  assert.equal(r.status, 400);
-  assert.match(r.data.error, /frete grátis/);
+  assert.equal(r.status, 201, JSON.stringify(r.data));
+  const o = (await api(`/orders/${r.data.id}`, { token: admin })).data;
+  assert.equal(o.discount_cents, 0);
+  assert.equal(o.coupon_code, null);
   assert.equal(get(`SELECT uses FROM coupons WHERE code = 'FRETEX'`).uses, 0);
+  // conferir o cupom antes de escolher o bairro: vale, com desconto zero por enquanto
   const preview = await api('/public/coupon', { method: 'POST', body: { code: 'FRETEX', subtotal_cents: 5000, delivery_fee_cents: 0 } });
-  assert.equal(preview.status, 400);
+  assert.equal(preview.status, 200);
+  assert.deepEqual(preview.data, { code: 'FRETEX', type: 'frete', discount_cents: 0 });
   assert.equal((await api('/public/coupon', { method: 'POST', body: {} })).status, 400, 'sem código (antes: erro interno)');
+  // na entrega com taxa o cupom é usado
+  const zone = (await api('/public/store')).data.zones.find((z) => z.fee_cents > 0);
+  const e = await pub({ type: 'entrega', zone_id: zone.id, address: { street: 'Rua A', number: '1' }, coupon_code: 'FRETEX' });
+  assert.equal(e.status, 201, JSON.stringify(e.data));
+  assert.equal(e.data.total_cents, simple.price_cents);
+  assert.equal(get(`SELECT uses FROM coupons WHERE code = 'FRETEX'`).uses, 1);
 });
 
 test('aniversário em formato inválido não vai para o cadastro', async () => {

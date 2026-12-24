@@ -171,8 +171,6 @@ export function evaluateCoupon(code, subtotal, deliveryFee, phone) {
   if (c.ends_at && t > c.ends_at) fail(400, 'Cupom expirado');
   if (c.max_uses && c.uses >= c.max_uses) fail(400, 'Cupom esgotado');
   if (subtotal < c.min_order_cents) fail(400, `Cupom válido para pedidos a partir de ${brl(c.min_order_cents)}`);
-  // frete grátis num pedido sem taxa de entrega (retirada, bairro sem taxa) gastaria o cupom sem desconto nenhum
-  if (c.type === 'frete' && !(deliveryFee > 0)) fail(400, 'Cupom de frete grátis: vale só para entrega com taxa');
   if (c.first_order_only) {
     const p = normalizePhone(phone);
     const prev = p && get(`SELECT 1 FROM orders WHERE customer_phone = ? AND status != 'cancelado' LIMIT 1`, p);
@@ -439,8 +437,10 @@ function insertOrder(input, { user = null, publicMenu = false } = {}) {
   const manualDiscount = publicMenu ? 0 : moneyIn(input.discount_cents, 'Desconto');
 
   return tx(() => {
-    const { discount: couponDiscount, coupon } = evaluateCoupon(input.coupon_code, subtotal, deliveryFee, phone);
-    let discount = couponDiscount + manualDiscount;
+    const evaluated = evaluateCoupon(input.coupon_code, subtotal, deliveryFee, phone);
+    // frete grátis em pedido sem taxa de entrega (retirada, bairro sem taxa) não dá desconto: o cupom não é gasto
+    const coupon = evaluated.coupon?.type === 'frete' && !(deliveryFee > 0) ? null : evaluated.coupon;
+    let discount = (coupon ? evaluated.discount : 0) + manualDiscount;
 
     const customerId = phone ? upsertCustomer({ name: customerName, phone, address, birthday: customer.birthday }) : null;
 
