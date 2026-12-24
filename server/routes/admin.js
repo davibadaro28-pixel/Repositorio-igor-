@@ -48,7 +48,7 @@ r.get('/stream', requireAuth, subscribe);
 // ---------- Configurações ----------
 
 const SETTING_KEYS = ['store', 'payment_methods', 'loyalty'];
-const SEGMENTS = ['doceria', 'festas', 'hamburgueria', 'outro'];
+const SEGMENTS = ['doceria', 'festas', 'hamburgueria', 'acaiteria', 'outro'];
 const FONTS = ['script', 'classica', 'pixel', 'impacto', 'moderna', 'retro'];
 const HEX = /^#[0-9a-f]{6}$/i;
 /** Aparência do cardápio e do painel: cor principal, fonte do nome e borda do topo */
