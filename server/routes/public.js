@@ -1,12 +1,12 @@
 import { Router } from 'express';
-import { all, get, getSetting } from '../db.js';
+import { all, get, getSetting, now } from '../db.js';
 import { fail } from '../auth.js';
-import { createOrder, deliveryAvailable, evaluateCoupon, hydrate, storeStatus } from '../services/orders.js';
+import { createOrder, deliveryAvailable, evaluateCoupon, hydrate, normalizePhone, storeStatus } from '../services/orders.js';
 import { int } from '../util.js';
 
 const r = Router();
 
-// Limite simples por IP para evitar spam de pedidos
+// Limite simples de tentativas por IP para evitar spam de pedidos
 const hits = new Map();
 const sweep = setInterval(() => {
   const t = Date.now();
@@ -67,7 +67,16 @@ r.post('/coupon', rateLimit(20, 10 * 60e3), (req, res) => {
   res.json({ code: coupon.code, type: coupon.type, discount_cents: discount });
 });
 
-r.post('/orders', rateLimit(8, 10 * 60e3), (req, res) => {
+// Muitos clientes saem pelo mesmo IP na internet móvel (NAT da operadora): 8 pedidos por IP recusava clientes de
+// verdade na hora do movimento. O limite por IP só segura enxurrada; o apertado é de pedidos feitos por telefone.
+const PHONE_ORDERS = 5;
+r.post('/orders', rateLimit(40, 10 * 60e3), (req, res) => {
+  const phone = normalizePhone(typeof req.body?.customer?.phone === 'string' ? req.body.customer.phone : '');
+  const recent = phone && get(
+    `SELECT COUNT(*) AS n FROM orders WHERE customer_phone = ? AND channel = 'cardapio' AND created_at >= ?`,
+    phone, now(new Date(Date.now() - 10 * 60e3)),
+  ).n;
+  if (recent >= PHONE_ORDERS) fail(429, 'Muitos pedidos seguidos deste telefone. Aguarde alguns minutos ou fale com a loja pelo WhatsApp.');
   const order = createOrder(req.body, { publicMenu: true });
   res.status(201).json({ code: order.code, id: order.id, total_cents: order.total_cents });
 });

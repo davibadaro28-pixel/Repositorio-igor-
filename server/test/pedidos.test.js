@@ -240,3 +240,18 @@ test('produto de categoria desligada não entra em pedido do cardápio', async (
   assert.equal((await pdv({})).status, 201, 'no balcão continua vendendo');
   await api(`/categories/${cat.id}`, { method: 'PUT', token: admin, body: { ...cat, active: 1 } });
 });
+
+test('limite de pedidos do cardápio: por telefone, sem barrar vários clientes no mesmo IP', async () => {
+  const mesmoIp = (phone) => fetch(`${base}/public/orders`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': '10.200.0.1' },
+    body: JSON.stringify({ type: 'retirada', customer: { name: 'Cliente', phone }, payment_method: 'pix', items: [item()] }),
+  });
+  // 12 clientes diferentes saindo pelo mesmo IP (NAT da operadora)
+  for (let i = 0; i < 12; i++) assert.equal((await mesmoIp(`119700000${String(i).padStart(2, '0')}`)).status, 201);
+  // o mesmo telefone fazendo pedido atrás de pedido é barrado no 6º
+  for (let i = 0; i < 5; i++) assert.equal((await mesmoIp('11960000000')).status, 201);
+  const r = await mesmoIp('11960000000');
+  assert.equal(r.status, 429);
+  assert.match((await r.json()).error, /deste telefone/);
+});
