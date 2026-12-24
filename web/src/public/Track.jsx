@@ -47,7 +47,10 @@ export default function Track() {
   const store = useApi('/public/store');
   useEffect(() => applyTheme(store.data), [store.data]);
   // abre sempre do topo (vindo do cardápio, a página estava rolada)
-  useEffect(() => window.scrollTo(0, 0), [code]);
+  // (com chaves: no Chrome novo o scrollTo devolve uma promessa, e o React chamaria isso como limpeza do efeito)
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [code]);
 
   // atualiza sozinho até o pedido terminar; com a tela apagada espera e atualiza ao voltar
   const status = order.data?.status;
