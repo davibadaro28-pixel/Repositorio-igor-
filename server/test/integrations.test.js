@@ -153,6 +153,8 @@ test('99Food: cancelamento pelo app cancela na loja e devolve o estoque', async 
   await api('/hooks/99food', { method: 'POST', raw, token: null, headers: { 'didi-header-sign': sign(raw) } });
   const [o] = (await api('/orders?channel=99food')).data;
   assert.equal(o.status, 'cancelado');
+  const detail = (await api(`/orders/${o.id}`)).data;
+  assert.equal(detail.payments.reduce((s, p) => s + p.amount_cents, 0), 0, 'pago na 99Food e cancelado: estorno zera o recebido');
   await new Promise((r) => setTimeout(r, 100));
   assert.ok(!food99Api.calls.some((c) => c.url === '/v1/order/order/cancel'), 'não avisa de volta quem cancelou');
 });
