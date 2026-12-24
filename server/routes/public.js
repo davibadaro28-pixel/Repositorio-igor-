@@ -63,6 +63,7 @@ r.get('/menu', (_req, res) => {
 });
 
 r.post('/coupon', rateLimit(20, 10 * 60e3), (req, res) => {
+  if (!String(req.body.code ?? '').trim()) fail(400, 'Informe o código do cupom');
   const { discount, coupon } = evaluateCoupon(req.body.code, int(req.body.subtotal_cents, 0), int(req.body.delivery_fee_cents, 0), req.body.phone);
   res.json({ code: coupon.code, type: coupon.type, discount_cents: discount });
 });

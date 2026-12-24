@@ -130,6 +130,7 @@ test('cupom de frete grátis não é gasto em pedido sem taxa de entrega', async
   assert.equal(get(`SELECT uses FROM coupons WHERE code = 'FRETEX'`).uses, 0);
   const preview = await api('/public/coupon', { method: 'POST', body: { code: 'FRETEX', subtotal_cents: 5000, delivery_fee_cents: 0 } });
   assert.equal(preview.status, 400);
+  assert.equal((await api('/public/coupon', { method: 'POST', body: {} })).status, 400, 'sem código (antes: erro interno)');
 });
 
 test('aniversário em formato inválido não vai para o cadastro', async () => {
