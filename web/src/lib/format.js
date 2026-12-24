@@ -72,11 +72,29 @@ export function methodLabel(methods, id) {
   return methods?.find((m) => m.id === id)?.label || id || '—';
 }
 
-export function waLink(phoneDigits, text) {
-  let d = String(phoneDigits || '').replace(/\D/g, '');
-  if (d && !d.startsWith('55')) d = '55' + d;
-  return `https://wa.me/${d}?text=${encodeURIComponent(text)}`;
+/** Número de WhatsApp com o 55 do Brasil (aceita com ou sem o 55; DDD 55 também funciona) */
+export function waNumber(p) {
+  const d = String(p || '').replace(/\D/g, '');
+  return d.length === 10 || d.length === 11 ? `55${d}` : d;
 }
+/** Telefone para mostrar, a partir do número do WhatsApp: (11) 96340-6419 */
+export const waPhone = (p) => phone(waNumber(p).replace(/^55(?=\d{10,11}$)/, ''));
+
+export function waLink(phoneDigits, text) {
+  const d = waNumber(phoneDigits);
+  return `https://wa.me/${d}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+}
+
+/** Instagram cadastrado como "loja", "@loja" ou o link do perfil → { handle, url } */
+export function instagram(value) {
+  const handle = String(value || '').trim()
+    .replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '')
+    .replace(/^@/, '')
+    .replace(/[/?#].*$/, '');
+  return handle ? { handle, url: `https://instagram.com/${handle}` } : null;
+}
+
+export const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 export function addressLine(a) {
   if (!a) return '';
@@ -85,6 +103,21 @@ export function addressLine(a) {
     a.complement,
     a.neighborhood,
   ].filter(Boolean).join(' – ');
+}
+
+/** Cidade do endereço da loja ("Av. Tâmara, 76 – Centro, Carapicuíba – SP, 06320-020" → "Carapicuíba - SP") */
+export function cityOf(storeAddress) {
+  const found = [...String(storeAddress || '').matchAll(/([^,–\-\d][^,–\-]*?)\s*[–-]\s*([A-Z]{2})(?=\s*(?:,|$))/g)].at(-1);
+  return found ? `${found[1].trim()} - ${found[2]}` : '';
+}
+
+/** Rota até o endereço de entrega no Google Maps e no Waze (cidade tirada do endereço da loja) */
+export function routeLinks(a, storeAddress) {
+  const q = [[a?.street, a?.number].filter(Boolean).join(', '), a?.neighborhood, cityOf(storeAddress), a?.cep].filter(Boolean).join(', ');
+  return {
+    maps: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`,
+    waze: `https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes`,
+  };
 }
 
 /** Escolhas de um item, juntando as repetidas: ["2x Bacon", "Ao Ponto"] */
