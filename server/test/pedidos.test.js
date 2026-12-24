@@ -193,3 +193,38 @@ test('entregador só pega pedido pronto', async () => {
   assert.equal((await api(`/courier/orders/${o.id}/status`, { method: 'POST', token: moto, body: { status: 'entrega' } })).data.status, 'entrega');
   assert.equal((await api(`/courier/orders/${o.id}/status`, { method: 'POST', token: moto, body: { status: 'concluido' } })).data.status, 'concluido');
 });
+
+test('cancelar venda paga estorna no caixa, devolve o uso do cupom e os pontos usados', async () => {
+  await api('/cash/open', { method: 'POST', token: admin, body: { opening_cents: 10000 } });
+  await api('/coupons', { method: 'POST', token: admin, body: { code: 'UMAVEZ', type: 'fixed', value: 100, max_uses: 1 } });
+  const loyalty = getSetting('loyalty');
+  setSetting('loyalty', { ...loyalty, enabled: true, redeem_points: 100, redeem_value_cents: 500 });
+  const phone = '11944443333';
+  await api('/customers', { method: 'POST', token: admin, body: { name: 'Fiel', phone } });
+  const cid = get('SELECT id FROM customers WHERE phone = ?', phone).id;
+  await api(`/customers/${cid}`, { method: 'PUT', token: admin, body: { name: 'Fiel', phone, points: 250 } });
+
+  const vendasHoje = async () => (await api('/finance/cashflow', { token: admin })).data.days.at(-1).vendas;
+  const vendasAntes = await vendasHoje();
+  const total = simple.price_cents - 100 - 1000; // cupom de R$ 1 + 200 pontos (2 × R$ 5)
+  const sale = await pdv({
+    status: 'concluido', customer: { name: 'Fiel', phone }, coupon_code: 'UMAVEZ', redeem_points: 200,
+    payments: [{ method: 'dinheiro', amount_cents: total }],
+  });
+  assert.equal(sale.status, 201, JSON.stringify(sale.data));
+  assert.equal(sale.data.total_cents, total);
+  assert.equal(sale.data.points_redeemed, 200);
+  const pontosDepoisDaVenda = get('SELECT points FROM customers WHERE id = ?', cid).points;
+  assert.equal((await api('/cash/current', { token: admin })).data.expected.dinheiro, 10000 + total);
+
+  const c = await api(`/orders/${sale.data.id}/status`, { method: 'POST', token: admin, body: { status: 'cancelado', reason: 'cliente devolveu' } });
+  assert.equal(c.status, 200);
+  assert.equal((await api('/cash/current', { token: admin })).data.expected.dinheiro, 10000, 'estorno sai da gaveta');
+  assert.equal(c.data.payments.at(-1).amount_cents, -total);
+  assert.equal(await vendasHoje(), vendasAntes, 'venda cancelada não fica no fluxo de caixa');
+  assert.equal(get(`SELECT uses FROM coupons WHERE code = 'UMAVEZ'`).uses, 0, 'cupom pode ser usado de novo');
+  // pontos: voltam os 200 usados e saem os ganhos na venda
+  assert.equal(get('SELECT points FROM customers WHERE id = ?', cid).points, pontosDepoisDaVenda - sale.data.points_awarded + 200);
+  await api('/cash/close', { method: 'POST', token: admin, body: { counted: { dinheiro: 10000 } } });
+  setSetting('loyalty', loyalty);
+});

@@ -313,6 +313,33 @@ function awardPoints(order, direction) {
   }
 }
 
+// ---------- Cancelamento ----------
+
+/**
+ * Pedido cancelado: o que foi recebido volta como estorno (lançamento negativo no caixa aberto agora, para a
+ * gaveta e o fluxo de caixa fecharem), o cupom volta a ter o uso e os pontos usados voltam para o cliente.
+ */
+function undoOnCancel(order, userId) {
+  const session = openCashSession();
+  const t = now();
+  const paid = all(
+    `SELECT method, SUM(amount_cents) AS amount, SUM(fee_cents) AS fee FROM order_payments WHERE order_id = ?
+     GROUP BY method HAVING SUM(amount_cents) > 0`, order.id,
+  );
+  for (const p of paid) {
+    run(
+      `INSERT INTO order_payments (order_id, method, amount_cents, fee_cents, cash_session_id, user_id, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      order.id, p.method, -p.amount, -p.fee, session?.id || null, userId || null, t,
+    );
+  }
+  if (order.coupon_code) run('UPDATE coupons SET uses = MAX(0, uses - 1) WHERE code = ?', order.coupon_code);
+  if (order.points_redeemed && order.customer_id) {
+    run('UPDATE customers SET points = points + ? WHERE id = ?', order.points_redeemed, order.customer_id);
+    run('UPDATE orders SET points_redeemed = 0 WHERE id = ?', order.id);
+  }
+}
+
 // ---------- Criação de pedido ----------
 
 /**
@@ -415,13 +442,15 @@ function insertOrder(input, { user = null, publicMenu = false } = {}) {
     const customerId = phone ? upsertCustomer({ name: customerName, phone, address, birthday: customer.birthday }) : null;
 
     // resgate de pontos (somente painel)
+    let pointsRedeemed = 0;
     if (!publicMenu && input.redeem_points && customerId) {
       const loyalty = getSetting('loyalty', {});
       const c = get('SELECT points FROM customers WHERE id = ?', customerId);
       const blocks = Math.floor(Math.min(Number(input.redeem_points), c.points) / (loyalty.redeem_points || Infinity));
       if (loyalty.enabled && blocks > 0) {
         discount += blocks * loyalty.redeem_value_cents;
-        run('UPDATE customers SET points = points - ? WHERE id = ?', blocks * loyalty.redeem_points, customerId);
+        pointsRedeemed = blocks * loyalty.redeem_points;
+        run('UPDATE customers SET points = points - ? WHERE id = ?', pointsRedeemed, customerId);
       }
     }
 
@@ -447,6 +476,7 @@ function insertOrder(input, { user = null, publicMenu = false } = {}) {
       customerDoc, user?.id || null, t, t,
     );
     const orderId = Number(r.lastInsertRowid);
+    if (pointsRedeemed) run('UPDATE orders SET points_redeemed = ? WHERE id = ?', pointsRedeemed, orderId);
     for (const l of lines) {
       run(
         `INSERT INTO order_items (order_id, product_id, variant_id, name, variant_name, options, qty, unit_price_cents, unit_cost_cents, total_cents, notes)
@@ -520,6 +550,7 @@ function changeStatus(orderId, status, user, { note, reason } = {}) {
     if (status === 'cancelado') {
       if (order.stock_applied) applyStock(order, 1, user?.id);
       awardPoints(order, -1);
+      undoOnCancel(order, user?.id);
     } else {
       if (!order.stock_applied) applyStock(order, -1, user?.id);
       if (status === 'concluido') {
