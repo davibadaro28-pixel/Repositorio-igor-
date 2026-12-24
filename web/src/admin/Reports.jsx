@@ -3,7 +3,7 @@ import { Download, DollarSign, ShoppingBag, Receipt, Users, XCircle } from 'luci
 import { useApi, getToken } from '../lib/api.js';
 import { IS_PREVIEW } from '../lib/env.js';
 import { brl, dateBR, todayISO, addDaysISO, pct, qty, methodLabel, CHANNEL, TYPE } from '../lib/format.js';
-import { Button, Card, Input, PageHeader, Spinner, Stat, Table, useToast } from '../components/ui.jsx';
+import { Button, Card, DateRange, ErrorBox, PageHeader, Spinner, Stat, Table, useToast } from '../components/ui.jsx';
 import { ColumnChart, BarList } from '../components/charts.jsx';
 import { useSettings } from './AdminApp.jsx';
 
@@ -12,7 +12,7 @@ const WEEK = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 export default function Reports() {
   const [from, setFrom] = useState(addDaysISO(todayISO(), -29));
   const [to, setTo] = useState(todayISO());
-  const { data } = useApi(`/reports/summary?from=${from}&to=${to}`);
+  const { data, error } = useApi(`/reports/summary?from=${from}&to=${to}`);
   const { settings } = useSettings();
   const toast = useToast();
   const methods = settings?.payment_methods || [];
@@ -25,14 +25,12 @@ export default function Reports() {
           ? <Button variant="secondary" icon={Download} onClick={() => toast('Na prévia não dá para baixar arquivos. No sistema instalado, o Excel é baixado aqui.')}>Exportar pedidos (Excel)</Button>
           : <a href={`/api/reports/orders.csv?from=${from}&to=${to}&token=${encodeURIComponent(getToken() || '')}`}><Button variant="secondary" icon={Download}>Exportar pedidos (Excel)</Button></a>}
       </PageHeader>
-      <Card className="mb-4 flex flex-wrap items-end gap-2 p-3">
-        <label className="text-xs text-stone-500">De<Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
-        <label className="text-xs text-stone-500">Até<Input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
-        {presets.map(([l, f, t]) => <Button key={l} size="sm" variant="ghost" onClick={() => { setFrom(f); setTo(t); }}>{l}</Button>)}
+      <Card className="mb-4 p-3">
+        <DateRange from={from} to={to} onChange={(f, t) => { setFrom(f); setTo(t); }} presets={presets} />
       </Card>
-      {!data ? <Spinner /> : (
+      {error ? <ErrorBox>{error}</ErrorBox> : !data ? <Spinner /> : (
         <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-5">
             <Stat label="Faturamento" value={brl(data.revenue_cents)} sub={`descontos ${brl(data.discount_cents)}`} icon={DollarSign} />
             <Stat label="Pedidos" value={data.orders} icon={ShoppingBag} tone="blue" />
             <Stat label="Ticket médio" value={brl(data.avg_ticket_cents)} icon={Receipt} tone="green" />
@@ -45,7 +43,7 @@ export default function Reports() {
               <h3 className="font-semibold">Faturamento por canal</h3>
               <p className="text-xs text-stone-500">Loja, cardápio digital e apps de delivery juntos. Líquido = bruto − comissão dos apps − taxas de cartão.</p>
             </div>
-            <Table>
+            <Table cards={2}>
               <thead><tr><th>Canal</th><th className="text-right">Pedidos</th><th className="text-right">Ticket médio</th><th className="text-right">Bruto</th><th className="text-right">Comissão apps</th><th className="text-right">Taxas</th><th className="text-right">Líquido</th></tr></thead>
               <tbody>
                 {data.byChannel.map((c) => (
@@ -79,7 +77,7 @@ export default function Reports() {
             <ColumnChart data={data.byDay.map((d) => ({ label: dateBR(d.day).slice(0, 5), value: d.revenue_cents, tip: dateBR(d.day), extra: `${d.orders} pedidos` }))} />
           </Card>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card className="p-4">
               <h3 className="font-semibold">Pedidos por horário</h3>
               <p className="mb-2 text-xs text-stone-500">Ajuda a escalar equipe e produção</p>
@@ -101,7 +99,7 @@ export default function Reports() {
             </Card>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <Card className="p-4"><h3 className="mb-3 font-semibold">Por categoria</h3><BarList data={data.categories.map((c) => ({ label: c.name, value: c.revenue_cents, sub: `${qty(c.qty)} un` }))} /></Card>
             <Card className="p-4"><h3 className="mb-3 font-semibold">Por forma de pagamento</h3><BarList data={data.byPayment.map((p) => ({ label: methodLabel(methods, p.method), value: p.amount_cents, sub: p.fee_cents ? `taxa ${brl(p.fee_cents)}` : '' }))} /></Card>
             <Card className="p-4 space-y-5">
@@ -110,10 +108,26 @@ export default function Reports() {
             </Card>
           </div>
 
-          <div className="grid gap-4 xl:grid-cols-[2fr_1fr]">
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <Card>
               <h3 className="border-b border-stone-100 px-4 py-3 font-semibold">Produtos vendidos</h3>
-              <Table>
+              {!data.products.length && <p className="px-4 py-6 text-sm text-stone-400">Nenhuma venda no período.</p>}
+              {/* celular: lista compacta (nome e quantidade à esquerda, valor à direita) */}
+              <ul className="divide-y divide-stone-100 sm:hidden">
+                {data.products.map((p) => (
+                  <li key={p.name} className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
+                    <span className="min-w-0">
+                      <span className="block break-words">{p.name}</span>
+                      <span className="text-xs text-stone-500">{qty(p.qty)} un{p.cost_cents ? ` · custo ${brl(p.cost_cents)}` : ''}</span>
+                    </span>
+                    <span className="shrink-0 text-right">
+                      <b className="block font-medium">{brl(p.revenue_cents)}</b>
+                      {p.cost_cents && p.revenue_cents ? <span className="text-xs text-stone-500">margem {pct(((p.revenue_cents - p.cost_cents) / p.revenue_cents) * 100)}</span> : null}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <Table className="hidden sm:block">
                 <thead><tr><th>Produto</th><th className="text-right">Qtd</th><th className="text-right">Faturamento</th><th className="text-right">Custo</th><th className="text-right">Margem</th></tr></thead>
                 <tbody>
                   {data.products.map((p) => (
@@ -122,7 +136,7 @@ export default function Reports() {
                       <td className="text-right">{qty(p.qty)}</td>
                       <td className="text-right font-medium">{brl(p.revenue_cents)}</td>
                       <td className="text-right text-stone-500">{p.cost_cents ? brl(p.cost_cents) : '—'}</td>
-                      <td className="text-right">{p.cost_cents ? pct(((p.revenue_cents - p.cost_cents) / p.revenue_cents) * 100) : '—'}</td>
+                      <td className="text-right">{p.cost_cents && p.revenue_cents ? pct(((p.revenue_cents - p.cost_cents) / p.revenue_cents) * 100) : '—'}</td>
                     </tr>
                   ))}
                 </tbody>
