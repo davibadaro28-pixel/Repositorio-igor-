@@ -19,7 +19,7 @@ const emptySale = () => ({
 const itemsLabel = (n) => `${n} ${n === 1 ? 'item' : 'itens'}`;
 const itemKey = (variantId, options, notes) => `${variantId}|${options.map((o) => o.name).join(',')}|${notes}`;
 // lojas que preparam na hora: a venda de balcão vai para a cozinha mesmo já paga
-const MADE_TO_ORDER = ['hamburgueria', 'outro'];
+const MADE_TO_ORDER = ['hamburgueria', 'acaiteria', 'outro'];
 
 /** O PDV ocupa a altura que sobra da tela: abaixo do cabeçalho e acima das abas do celular */
 function useFillHeight() {
@@ -484,7 +484,7 @@ function PickModal({ product: p, initial, onClose, onAdd, notePlaceholder }) {
   return (
     <Modal open onClose={onClose} title={p.name} footer={
       <div className="w-full space-y-2">
-        {missing && <p className="text-sm font-medium text-red-600">Escolha: {missing.name}{missing.min > 1 ? ` (${missing.min})` : ''}</p>}
+        {missing && <p className="text-sm font-medium text-red-600">Falta escolher: {missing.name}{missing.min > 1 ? ` (pelo menos ${missing.min})` : ''}</p>}
         <div className="flex items-center gap-3">
           <Qty value={qty} onChange={setQty} min={1} size="lg" />
           <Button className="flex-1" size="lg" onClick={confirm}>{initial ? 'Salvar' : 'Adicionar'} · {brl(unit * qty)}</Button>

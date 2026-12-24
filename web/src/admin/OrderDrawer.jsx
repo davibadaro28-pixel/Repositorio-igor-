@@ -60,7 +60,7 @@ export default function OrderDrawer({ id, onClose, onChange }) {
   const { settings } = useSettings();
   const { user } = useAuth();
   const toast = useToast();
-  const couriers = useApi(canAccess(user, 'pedidos') ? '/couriers' : null);
+  const couriers = useApi(canAccess(user, 'pdv') || canAccess(user, 'caixa') ? '/couriers' : null);
   const [busy, setBusy] = useState(false);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [payOpen, setPayOpen] = useState(false);
@@ -113,6 +113,10 @@ export default function OrderDrawer({ id, onClose, onChange }) {
 
   const next = o && nextAction(o);
   const paid = o?.payments.reduce((s, p) => s + p.amount_cents, 0) || 0;
+  const refunded = -(o?.payments.filter((p) => p.amount_cents < 0).reduce((s, p) => s + p.amount_cents, 0) || 0);
+  // receber pagamento e trocar entregador: só quem tem PDV ou caixa (a cozinha só acompanha e muda o preparo)
+  const canManage = canAccess(user, 'pdv') || canAccess(user, 'caixa');
+  const canFiscal = canManage || canAccess(user, 'fiscal');
   const canCancel = o && o.status !== 'cancelado' && (o.status !== 'concluido' || ['admin', 'gerente'].includes(user.role)) && user.role !== 'cozinha';
   const canAdvance = next && (user.role !== 'cozinha' || ['confirmado', 'preparo', 'pronto'].includes(next.status));
   const city = storeCity(settings?.store?.address);
@@ -160,7 +164,9 @@ export default function OrderDrawer({ id, onClose, onChange }) {
                 </a>
               )}
               <p className="flex items-start gap-1.5 text-stone-700"><CreditCard className="mt-0.5 size-4 shrink-0" /> <span>{methodLabel(methods, o.payment_method)}{changeInfo}</span></p>
-              <p className={o.paid ? 'font-medium text-emerald-700' : 'font-medium text-amber-700'}>{o.paid ? 'Pago' : paid > 0 ? `Pago parcial: ${brl(paid)} · falta ${brl(o.total_cents - paid)}` : 'A receber'}</p>
+              {o.status === 'cancelado'
+                ? <p className="font-medium text-stone-600">{refunded > 0 ? `Cancelado · ${brl(refunded)} estornado` : o.paid ? 'Cancelado · pago' : 'Cancelado · nada foi cobrado'}</p>
+                : <p className={o.paid ? 'font-medium text-emerald-700' : 'font-medium text-amber-700'}>{o.paid ? 'Pago' : paid > 0 ? `Pago parcial: ${brl(paid)} · falta ${brl(o.total_cents - paid)}` : 'A receber'}</p>}
             </div>
           </div>
 
@@ -180,18 +186,18 @@ export default function OrderDrawer({ id, onClose, onChange }) {
             <div className="space-y-0.5 border-t border-stone-100 px-3 py-2">
               <div className="flex justify-between text-stone-600"><span>Subtotal</span><span className="tabular-nums">{brl(o.subtotal_cents)}</span></div>
               {o.delivery_fee_cents > 0 && <div className="flex justify-between text-stone-600"><span>Entrega</span><span className="tabular-nums">{brl(o.delivery_fee_cents)}</span></div>}
-              {o.discount_cents > 0 && <div className="flex justify-between text-emerald-700"><span>Desconto{o.coupon_code ? ` (${o.coupon_code})` : ''}</span><span className="tabular-nums">− {brl(o.discount_cents)}</span></div>}
+              {o.discount_cents > 0 && <div className="flex justify-between text-emerald-700"><span>Desconto{o.coupon_code ? ` (${o.coupon_code})` : ''}{o.points_redeemed > 0 ? ` · ${o.points_redeemed} pontos usados` : ''}</span><span className="tabular-nums">− {brl(o.discount_cents)}</span></div>}
               <div className="flex justify-between text-base font-semibold"><span>Total</span><span className="tabular-nums">{brl(o.total_cents)}</span></div>
               {canAccess(user, 'financeiro') && o.cost_cents > 0 && <div className="flex justify-between text-xs text-stone-400"><span>Custo estimado (CMV)</span><span className="tabular-nums">{brl(o.cost_cents)}</span></div>}
             </div>
           </div>
 
-          {user.role !== 'cozinha' && <FiscalBox orderId={o.id} />}
+          {canFiscal && <FiscalBox orderId={o.id} />}
 
           {o.notes && <p className="rounded-xl bg-amber-50 px-3 py-2 text-amber-900"><b>Obs. do pedido:</b> {o.notes}</p>}
           {o.cancel_reason && <p className="rounded-xl bg-red-50 px-3 py-2 text-red-800"><b>Cancelado:</b> {o.cancel_reason}</p>}
 
-          {user.role !== 'cozinha' && o.status !== 'cancelado' && (
+          {canManage && o.status !== 'cancelado' && (
             <div className="grid gap-3 sm:grid-cols-2">
               {o.type === 'entrega' && o.external_delivered_by !== 'platform' && (
                 <Field label={<span className="flex items-center gap-1"><Bike className="size-4" /> Entregador</span>}>
@@ -213,7 +219,9 @@ export default function OrderDrawer({ id, onClose, onChange }) {
             <div>
               <p className="mb-1 font-medium text-stone-700">Pagamentos</p>
               {o.payments.map((p) => (
-                <p key={p.id} className="flex justify-between gap-3 text-stone-600"><span>{methodLabel(methods, p.method)} · {dateTimeBR(p.created_at)}</span><span className="tabular-nums">{brl(p.amount_cents)}</span></p>
+                p.amount_cents < 0
+                  ? <p key={p.id} className="flex justify-between gap-3 text-red-700"><span>Estorno · {methodLabel(methods, p.method)} · {dateTimeBR(p.created_at)}</span><span className="tabular-nums">− {brl(-p.amount_cents)}</span></p>
+                  : <p key={p.id} className="flex justify-between gap-3 text-stone-600"><span>{methodLabel(methods, p.method)} · {dateTimeBR(p.created_at)}</span><span className="tabular-nums">{brl(p.amount_cents)}</span></p>
               ))}
             </div>
           )}

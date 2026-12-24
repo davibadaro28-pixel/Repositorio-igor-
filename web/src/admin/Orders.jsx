@@ -4,7 +4,7 @@ import { Bike, Store, ShoppingBag, CalendarClock, Plus, Search, Clock, AlertTria
 import { api, useApi } from '../lib/api.js';
 import { brl, minutesSince, timeBR, dateTimeBR, dateBR, phone, todayISO, addDaysISO, TYPE, CHANNEL, STATUS } from '../lib/format.js';
 import { Badge, Button, Card, Input, PageHeader, Select, Spinner, StatusBadge, Table, Tabs, cx, useToast, Empty, ErrorBox } from '../components/ui.jsx';
-import { useLive, useSettings } from './AdminApp.jsx';
+import { useAuth, useLive, useSettings, canAccess } from './AdminApp.jsx';
 import OrderDrawer, { nextAction } from './OrderDrawer.jsx';
 import PlatformBadge from './PlatformBadge.jsx';
 import { FISCAL_STATUS } from './FiscalBox.jsx';
@@ -112,6 +112,9 @@ function DoneRow({ o, onOpen }) {
 function Board({ focusNew }) {
   const { tick } = useLive();
   const { settings } = useSettings();
+  const { user } = useAuth();
+  // a cozinha só muda as etapas do preparo
+  const canMove = (o) => user.role !== 'cozinha' || ['confirmado', 'preparo', 'pronto'].includes(nextAction(o)?.status);
   const board = useApi('/orders/board', [tick]);
   const [open, setOpen] = useState(null);
   const [busy, setBusy] = useState(null);
@@ -225,7 +228,7 @@ function Board({ focusNew }) {
         >
           <div className="space-y-2">
             {col
-              ? list.map((o) => <OrderCard key={o.id} o={o} busy={busy === o.id} onOpen={() => setOpen(o.id)} onAdvance={advance} />)
+              ? list.map((o) => <OrderCard key={o.id} o={o} busy={busy === o.id} onOpen={() => setOpen(o.id)} onAdvance={canMove(o) ? advance : undefined} />)
               : list.map((o) => <DoneRow key={o.id} o={o} onOpen={() => setOpen(o.id)} />)}
             {col && laterLink(col)}
           </div>
@@ -252,7 +255,7 @@ function Board({ focusNew }) {
               {c.title} <span className="rounded-full bg-white px-2 text-xs">{c.list.length}</span>
             </h2>
             <div className="space-y-2">
-              {c.list.map((o) => <OrderCard key={o.id} o={o} busy={busy === o.id} onOpen={() => setOpen(o.id)} onAdvance={advance} />)}
+              {c.list.map((o) => <OrderCard key={o.id} o={o} busy={busy === o.id} onOpen={() => setOpen(o.id)} onAdvance={canMove(o) ? advance : undefined} />)}
               {!c.list.length && <p className="py-6 text-center text-xs text-stone-400">Nenhum pedido</p>}
               {laterLink(c)}
             </div>
@@ -361,6 +364,7 @@ function History() {
 }
 
 export default function Orders() {
+  const { user } = useAuth();
   const [tab, setTab] = useState('board');
   const location = useLocation();
   const firstKey = useRef(location.key);
@@ -375,7 +379,7 @@ export default function Orders() {
     <>
       <PageHeader title="Pedidos" subtitle="Acompanhe e avance os pedidos em tempo real">
         <Tabs value={tab} onChange={setTab} tabs={[{ value: 'board', label: 'Quadro' }, { value: 'history', label: 'Histórico' }]} />
-        <Link to="/admin/pdv"><Button icon={Plus}>Novo pedido</Button></Link>
+        {canAccess(user, 'pdv') && <Link to="/admin/pdv"><Button icon={Plus}>Novo pedido</Button></Link>}
       </PageHeader>
       {tab === 'board' ? <Board focusNew={focusNew} /> : <History />}
     </>

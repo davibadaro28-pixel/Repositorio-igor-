@@ -72,7 +72,9 @@ export default function FiscalBox({ orderId, compact }) {
     return <p className="text-xs text-stone-400">Nota fiscal desligada. <Link to="/admin/fiscal" className="underline">Ativar NFC-e</Link></p>;
   }
   if (!o) return null;
-  const canEmit = o.status !== 'cancelado' && user.role !== 'cozinha' && user.role !== 'entregador';
+  // emitir e consultar a nota: PDV, caixa ou notas fiscais
+  const canOperate = canAccess(user, 'pdv') || canAccess(user, 'caixa') || canAccess(user, 'fiscal');
+  const canEmit = o.status !== 'cancelado' && canOperate;
 
   const sync = async () => {
     setBusy(true);
@@ -99,7 +101,7 @@ export default function FiscalBox({ orderId, compact }) {
         <div className="flex flex-wrap gap-1.5">
           {!doc && canEmit && <Button size="sm" icon={Receipt} onClick={() => setEmitOpen(true)}>Emitir NFC-e</Button>}
           {doc?.status === 'autorizado' && <DanfeButton doc={doc} />}
-          {doc?.status === 'processando' && <Button size="sm" variant="secondary" icon={RefreshCw} loading={busy} onClick={sync}>Consultar</Button>}
+          {doc?.status === 'processando' && canOperate && <Button size="sm" variant="secondary" icon={RefreshCw} loading={busy} onClick={sync}>Consultar</Button>}
           {['rejeitado', 'cancelado', 'denegado'].includes(doc?.status) && canEmit && doc.status !== 'denegado' && (
             <Button size="sm" variant={doc.status === 'rejeitado' ? 'primary' : 'secondary'} icon={Receipt} onClick={() => setEmitOpen(true)}>{doc.status === 'rejeitado' ? 'Emitir de novo' : 'Emitir nova nota'}</Button>
           )}
