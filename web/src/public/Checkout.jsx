@@ -518,7 +518,7 @@ export default function Checkout({ open, onClose, cart, setCart, store, party, g
           {coupon ? (
             <div className="flex items-center gap-3 rounded-xl bg-emerald-50 py-2 pl-3 pr-1 ring-1 ring-emerald-200">
               <CircleCheck className="size-5 shrink-0 text-emerald-600" />
-              <p className="min-w-0 flex-1 text-sm text-emerald-900"><b>{coupon.code}</b> {coupon.type === 'frete' ? (type === 'entrega' ? (fee ? '· entrega grátis' : '· entrega grátis (escolha o bairro)') : '· vale só para entrega') : `· − ${brl(discount)}`}</p>
+              <p className="min-w-0 flex-1 text-sm text-emerald-900"><b>{coupon.code}</b> {coupon.type === 'frete' ? (type !== 'entrega' ? '· vale só para entrega' : zone ? (fee ? '· entrega grátis' : '· a entrega já é grátis') : outOfZone ? '· não vale para bairro fora da lista' : '· entrega grátis (escolha o bairro)') : `· − ${brl(discount)}`}</p>
               <button type="button" onClick={removeCoupon} className="grid size-10 shrink-0 place-items-center rounded-full text-emerald-800 hover:bg-emerald-100 cursor-pointer" aria-label="Tirar cupom"><X className="size-4" /></button>
             </div>
           ) : (
