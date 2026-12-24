@@ -9,7 +9,7 @@ function SessionSummary({ s }) {
   const methods = s.methods || [];
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <Stat label="Fundo de troco" value={brl(s.opening_cents)} icon={Wallet} />
         <Stat label="Vendas no caixa" value={brl(s.sales_cents)} sub={`${s.orders} pedidos`} icon={Banknote} tone="green" />
         <Stat label="Sangrias" value={brl(s.sangrias_cents)} sub={s.suprimentos_cents ? `Suprimentos: ${brl(s.suprimentos_cents)}` : undefined} icon={ArrowUpCircle} tone="red" />
@@ -23,7 +23,7 @@ function SessionSummary({ s }) {
               <thead><tr><th>Forma</th><th className="text-right">Qtd</th><th className="text-right">Taxas</th><th className="text-right">Valor</th></tr></thead>
               <tbody>
                 {s.by_method.map((m) => (
-                  <tr key={m.method}><td>{methodLabel(methods, m.method)}</td><td className="text-right">{m.count}</td><td className="text-right text-stone-500">{brl(m.fee_cents)}</td><td className="text-right font-medium">{brl(m.amount_cents)}</td></tr>
+                  <tr key={m.method}><td>{methodLabel(methods, m.method)}</td><td className="text-right">{m.count}</td><td className="whitespace-nowrap text-right text-stone-500 tabular-nums">{brl(m.fee_cents)}</td><td className="whitespace-nowrap text-right font-medium tabular-nums">{brl(m.amount_cents)}</td></tr>
                 ))}
               </tbody>
             </Table>
@@ -36,7 +36,7 @@ function SessionSummary({ s }) {
               <thead><tr><th>Hora</th><th>Tipo</th><th>Motivo</th><th className="text-right">Valor</th></tr></thead>
               <tbody>
                 {s.movements.map((m) => (
-                  <tr key={m.id}><td className="whitespace-nowrap">{timeBR(m.created_at)}</td><td className="capitalize">{m.type}</td><td>{m.note}<span className="block text-xs text-stone-400">{m.user_name}</span></td><td className={cx('text-right font-medium', m.type === 'sangria' ? 'text-red-600' : 'text-emerald-600')}>{m.type === 'sangria' ? '−' : '+'} {brl(m.amount_cents)}</td></tr>
+                  <tr key={m.id}><td className="whitespace-nowrap">{timeBR(m.created_at)}</td><td className="capitalize">{m.type}</td><td>{m.note}<span className="block text-xs text-stone-400">{m.user_name}</span></td><td className={cx('whitespace-nowrap text-right font-medium tabular-nums', m.type === 'sangria' ? 'text-red-600' : 'text-emerald-600')}>{m.type === 'sangria' ? '−' : '+'} {brl(m.amount_cents)}</td></tr>
                 ))}
               </tbody>
             </Table>
@@ -180,11 +180,10 @@ function MovementModal({ type, drawer, onClose, onDone }) {
     return undefined;
   };
   return (
-    <Modal open onClose={onClose} size="sm" title={sangria ? 'Sangria (retirada de dinheiro)' : 'Suprimento (entrada de dinheiro)'} footer={<Button size="lg" className="w-full sm:w-auto" loading={loading} onClick={save}>Confirmar {brl(amount)}</Button>}>
+    <Modal open onClose={onClose} size="sm" error={err} title={sangria ? 'Sangria (retirada de dinheiro)' : 'Suprimento (entrada de dinheiro)'} footer={<Button size="lg" className="w-full sm:w-auto" loading={loading} onClick={save}>Confirmar {brl(amount)}</Button>}>
       <div className="space-y-3">
         <Field label="Valor" hint={sangria ? `Dinheiro esperado na gaveta: ${brl(drawer)}` : undefined}><MoneyInput value={amount} onChange={(v) => { setErr(''); setWarned(false); setAmount(v); }} autoFocus /></Field>
         <Field label="Motivo"><Input value={note} onChange={(e) => setNote(e.target.value)} placeholder={sangria ? 'Ex.: pagamento de fornecedor, depósito' : 'Ex.: troco extra'} maxLength={200} /></Field>
-        <ErrorBox>{err}</ErrorBox>
       </div>
     </Modal>
   );
@@ -212,7 +211,7 @@ function CloseModal({ s, onClose, onDone }) {
     return undefined;
   };
   return (
-    <Modal open onClose={onClose} title="Fechar caixa" footer={<Button variant="dark" size="lg" className="w-full sm:w-auto" icon={Lock} loading={loading} onClick={save}>Confirmar fechamento</Button>}>
+    <Modal open onClose={onClose} title="Fechar caixa" error={err} footer={<Button variant="dark" size="lg" className="w-full sm:w-auto" icon={Lock} loading={loading} onClick={save}>Confirmar fechamento</Button>}>
       <p className="mb-3 text-sm text-stone-600">Conte o dinheiro da gaveta e confira os comprovantes de cartão e Pix. Ajuste o que for diferente.</p>
       <div className="divide-y divide-stone-100">
         {methods.map((m) => {
@@ -240,7 +239,6 @@ function CloseModal({ s, onClose, onDone }) {
         </p>
       )}
       <Field label="Observações" className="mt-4"><Textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={cashDiffNow ? 'Explique a diferença, se souber o motivo' : ''} /></Field>
-      <div className="mt-3"><ErrorBox>{err}</ErrorBox></div>
     </Modal>
   );
 }

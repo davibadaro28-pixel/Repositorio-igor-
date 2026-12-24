@@ -35,6 +35,24 @@ function useFillHeight() {
   }, []);
 }
 
+/** Área visível da tela no celular (encolhe quando o teclado abre): a venda em tela cheia acompanha */
+function useVisibleArea(active) {
+  const [area, setArea] = useState(null);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!active || !vv) return undefined;
+    const update = () => setArea({ top: vv.offsetTop, height: vv.height });
+    update();
+    vv.addEventListener('resize', update);
+    vv.addEventListener('scroll', update);
+    return () => {
+      vv.removeEventListener('resize', update);
+      vv.removeEventListener('scroll', update);
+    };
+  }, [active]);
+  return area;
+}
+
 /** Botões − quantidade + (com lixeira quando chega a 1) */
 function Qty({ value, onChange, min = 0, size = 'md' }) {
   const btn = size === 'lg' ? 'size-11' : 'size-9';
@@ -67,6 +85,7 @@ export default function PDV() {
   const [couponCheck, setCouponCheck] = useState(null); // { sig, discount_cents } ou { sig, error }
   const [checking, setChecking] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
+  const sheetArea = useVisibleArea(mobileCart);
 
   useEffect(() => {
     if (!confirmClear) return undefined;
@@ -400,7 +419,7 @@ export default function PDV() {
         <span className="font-semibold tabular-nums">{brl(total)}</span>
       </button>
       {mobileCart && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-white md:hidden" role="dialog" aria-modal="true" aria-label="Venda atual">
+        <div className="fixed inset-0 z-50 flex flex-col bg-white md:hidden" style={sheetArea ? { top: sheetArea.top, height: sheetArea.height, bottom: 'auto' } : undefined} role="dialog" aria-modal="true" aria-label="Venda atual">
           <div className="flex shrink-0 items-center gap-3 border-b border-stone-200 px-3 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))]">
             <button type="button" onClick={() => setMobileCart(false)} className="grid size-10 place-items-center rounded-full bg-stone-100 text-stone-700 cursor-pointer" aria-label="Voltar aos produtos"><ArrowLeft className="size-5" /></button>
             <div className="min-w-0 flex-1">
@@ -482,13 +501,10 @@ function PickModal({ product: p, initial, onClose, onAdd, notePlaceholder }) {
     onAdd(v, sortPicks(p.option_groups, opts), notes.trim(), qty);
   };
   return (
-    <Modal open onClose={onClose} title={p.name} footer={
-      <div className="w-full space-y-2">
-        {missing && <p className="text-sm font-medium text-red-600">Falta escolher: {missing.name}{missing.min > 1 ? ` (pelo menos ${missing.min})` : ''}</p>}
-        <div className="flex items-center gap-3">
-          <Qty value={qty} onChange={setQty} min={1} size="lg" />
-          <Button className="flex-1" size="lg" onClick={confirm}>{initial ? 'Salvar' : 'Adicionar'} · {brl(unit * qty)}</Button>
-        </div>
+    <Modal open onClose={onClose} title={p.name} error={missing && `Falta escolher: ${missing.name}${missing.min > 1 ? ` (pelo menos ${missing.min})` : ''}`} footer={
+      <div className="flex w-full items-center gap-3">
+        <Qty value={qty} onChange={setQty} min={1} size="lg" />
+        <Button className="flex-1" size="lg" onClick={confirm}>{initial ? 'Salvar' : 'Adicionar'} · {brl(unit * qty)}</Button>
       </div>
     }>
       <div className="space-y-4">
@@ -552,7 +568,7 @@ function PayModal({ total, type, scheduled, fiscal, cashOpen, kitchenDefault, me
   };
 
   return (
-    <Modal open onClose={onClose} title={`Pagamento · ${brl(total)}`} footer={
+    <Modal open onClose={onClose} title={`Pagamento · ${brl(total)}`} error={err} footer={
       <Button size="lg" className="w-full sm:w-auto" loading={loading} onClick={submit}>{later ? 'Registrar pedido' : 'Concluir venda'}</Button>
     }>
       <div className="space-y-4">
@@ -611,7 +627,6 @@ function PayModal({ total, type, scheduled, fiscal, cashOpen, kitchenDefault, me
           <p className="flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800"><AlertTriangle className="mt-px size-4 shrink-0" /> O caixa está fechado: este dinheiro não vai entrar na conferência de nenhum caixa.</p>
         )}
         {fiscal && <Field label="CPF ou CNPJ na nota (opcional)"><Input value={doc} inputMode="numeric" placeholder="000.000.000-00" onChange={(e) => setDoc(maskDoc(e.target.value))} /></Field>}
-        <ErrorBox>{err}</ErrorBox>
       </div>
     </Modal>
   );

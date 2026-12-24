@@ -80,7 +80,6 @@ export default function OrderDrawer({ id, onClose, onChange }) {
       toast(`Pedido #${id}: ${STATUS[status].label}`);
     } catch (e) {
       setErr(e.message);
-      toast(e.message, 'error');
     } finally {
       setBusy(false);
     }
@@ -124,7 +123,7 @@ export default function OrderDrawer({ id, onClose, onChange }) {
   const changeInfo = o?.change_for_cents ? (o.change_for_cents > o.total_cents ? ` · troco p/ ${brl(o.change_for_cents)} (levar ${brl(o.change_for_cents - o.total_cents)})` : ` · troco p/ ${brl(o.change_for_cents)} (confira: menor que o total)`) : '';
 
   return (
-    <Modal open onClose={onClose} size="lg" title={o ? <span className="flex flex-wrap items-center gap-2">Pedido #{o.id} <PlatformBadge order={o} /> <StatusBadge status={o.status} /></span> : 'Pedido'}
+    <Modal open onClose={onClose} size="lg" error={err} title={o ? <span className="flex flex-wrap items-center gap-2">Pedido #{o.id} <PlatformBadge order={o} /> <StatusBadge status={o.status} /></span> : 'Pedido'}
       footer={o && (
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
           <div className={cx('grid gap-2 sm:flex', [o.customer_phone, canCancel].filter(Boolean).length === 2 ? 'grid-cols-3' : [o.customer_phone, canCancel].some(Boolean) ? 'grid-cols-2' : 'grid-cols-1')}>
@@ -140,7 +139,6 @@ export default function OrderDrawer({ id, onClose, onChange }) {
     >
       {!o ? (error ? <ErrorBox>{error}</ErrorBox> : <p className="py-10 text-center text-stone-400">Carregando…</p>) : (
         <div className="space-y-4 text-sm">
-          <ErrorBox>{err}</ErrorBox>
           {o.external_sync_error && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-red-50 px-3 py-2 text-red-800 ring-1 ring-red-200">
               <span className="flex items-start gap-2"><AlertTriangle className="mt-0.5 size-4 shrink-0" /> {o.external_sync_error}</span>
@@ -289,12 +287,11 @@ export function PaymentModal({ order, methods, onClose, onDone }) {
     return undefined;
   };
   return (
-    <Modal open onClose={onClose} size="sm" title="Registrar pagamento" footer={<Button size="lg" className="w-full sm:w-auto" loading={loading} onClick={save}>Confirmar {brl(Math.min(amount, remaining))}</Button>}>
+    <Modal open onClose={onClose} size="sm" title="Registrar pagamento" error={err} footer={<Button size="lg" className="w-full sm:w-auto" loading={loading} onClick={save}>Confirmar {brl(Math.min(amount, remaining))}</Button>}>
       <div className="space-y-3">
         <Field label="Forma"><Select value={method} onChange={(e) => { setErr(''); setMethod(e.target.value); }}>{active.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}</Select></Field>
         <Field label={cash ? 'Valor recebido' : 'Valor'} hint={`Falta receber ${brl(remaining)}`}><MoneyInput value={amount} onChange={(v) => { setErr(''); setAmount(v); }} /></Field>
         {change > 0 && <p className="flex items-center justify-between rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800"><span>Troco</span><span className="text-lg tabular-nums">{brl(change)}</span></p>}
-        <ErrorBox>{err}</ErrorBox>
       </div>
     </Modal>
   );

@@ -146,12 +146,11 @@ function EmitModal({ order, onClose, onDone }) {
     }
   };
   return (
-    <Modal open onClose={onClose} size="sm" title={`NFC-e do pedido #${order.id}`} footer={<Button loading={loading} icon={Receipt} onClick={submit}>Emitir {brl(order.total_cents)}</Button>}>
+    <Modal open onClose={onClose} size="sm" error={err} title={`NFC-e do pedido #${order.id}`} footer={<Button loading={loading} icon={Receipt} onClick={submit}>Emitir {brl(order.total_cents)}</Button>}>
       <div className="space-y-3">
         <Field label="CPF ou CNPJ na nota (opcional)" hint="Deixe em branco se o cliente não quiser.">
           <Input value={doc} inputMode="numeric" placeholder="000.000.000-00" onChange={(e) => setDoc(maskDoc(e.target.value))} autoFocus />
         </Field>
-        <ErrorBox>{err}</ErrorBox>
       </div>
     </Modal>
   );
@@ -173,7 +172,7 @@ export function CancelNoteModal({ doc, onClose, onDone }) {
     }
   };
   return (
-    <Modal open onClose={onClose} size="sm" title={`Cancelar NFC-e${doc.number ? ` nº ${doc.number}` : ''}`} footer={
+    <Modal open onClose={onClose} size="sm" error={err} title={`Cancelar NFC-e${doc.number ? ` nº ${doc.number}` : ''}`} footer={
       <>
         <Button variant="ghost" onClick={onClose}>Voltar</Button>
         <Button variant="danger" loading={loading} disabled={reason.trim().length < 15} onClick={submit}>Cancelar nota</Button>
@@ -184,7 +183,6 @@ export function CancelNoteModal({ doc, onClose, onDone }) {
         <Field label="Motivo (mínimo 15 letras)" hint={`${reason.trim().length}/15`}>
           <Textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Ex.: Cliente desistiu da compra antes de receber" />
         </Field>
-        <ErrorBox>{err}</ErrorBox>
       </div>
     </Modal>
   );
