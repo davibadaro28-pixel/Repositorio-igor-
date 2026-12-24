@@ -36,9 +36,11 @@ function fields(b) {
   const due = date(b.due_date);
   if (!due) fail(400, 'Informe o vencimento');
   const paid = b.status === 'pago';
+  const categoryId = int(b.category_id);
+  if (categoryId && !get('SELECT 1 FROM fin_categories WHERE id = ?', categoryId)) fail(400, 'Categoria inválida');
   return {
     type, amount, due, paid,
-    values: [type, int(b.category_id), required(b.description, 'a descrição'), amount, due, paid ? date(b.paid_at, today()) : null,
+    values: [type, categoryId || null, required(b.description, 'a descrição'), amount, due, paid ? date(b.paid_at, today()) : null,
       paid ? 'pago' : 'pendente', str(b.method, 30), str(b.supplier, 120), str(b.notes, 500)],
   };
 }
@@ -64,7 +66,10 @@ r.post('/finance/entries', (req, res) => {
   res.status(201).json({ ids });
 });
 
+const exists = (id) => get('SELECT 1 FROM fin_entries WHERE id = ?', id) || fail(404, 'Lançamento não encontrado');
+
 r.put('/finance/entries/:id', (req, res) => {
+  exists(int(req.params.id));
   const f = fields(req.body);
   run(
     `UPDATE fin_entries SET type = ?, category_id = ?, description = ?, amount_cents = ?, due_date = ?, paid_at = ?, status = ?,
@@ -74,6 +79,7 @@ r.put('/finance/entries/:id', (req, res) => {
 });
 
 r.post('/finance/entries/:id/pay', (req, res) => {
+  exists(int(req.params.id));
   const paid = req.body.paid !== false;
   run('UPDATE fin_entries SET status = ?, paid_at = ? WHERE id = ?', paid ? 'pago' : 'pendente', paid ? date(req.body.paid_at, today()) : null, int(req.params.id));
   res.json(get('SELECT * FROM fin_entries WHERE id = ?', int(req.params.id)));

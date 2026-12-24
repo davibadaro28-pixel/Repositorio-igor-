@@ -70,20 +70,34 @@ r.get('/products/:id', read, (req, res) => {
   res.json(p);
 });
 
+const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/** Grupos de adicionais/escolhas: nomes únicos e mínimo/máximo que dê para cumprir (senão o produto não vende) */
 function parseGroups(groups) {
   if (!Array.isArray(groups)) return '[]';
   const clean = groups
-    .map((g) => ({
-      name: str(g.name, 80),
-      min: Math.max(0, int(g.min, 0)),
-      max: Math.max(0, int(g.max, 1)),
-      // a mesma opção pode ser escolhida mais de uma vez (ex.: 2x bacon, 4 lanches no combo família)
-      ...(g.repeat ? { repeat: true } : {}),
-      options: (Array.isArray(g.options) ? g.options : [])
-        .map((o) => ({ name: str(o.name, 80), price_cents: Math.max(0, int(o.price_cents, 0)) }))
-        .filter((o) => o.name),
-    }))
+    .filter(isObj)
+    .map((g) => {
+      const options = [];
+      for (const o of Array.isArray(g.options) ? g.options.filter(isObj) : []) {
+        const name = str(o.name, 80);
+        if (name && !options.some((x) => x.name === name)) options.push({ name, price_cents: Math.max(0, int(o.price_cents, 0)) });
+      }
+      return {
+        name: str(g.name, 80),
+        min: Math.max(0, int(g.min, 0)),
+        max: Math.max(0, int(g.max, 1)),
+        // a mesma opção pode ser escolhida mais de uma vez (ex.: 2x bacon, 4 lanches no combo família)
+        ...(g.repeat ? { repeat: true } : {}),
+        options,
+      };
+    })
     .filter((g) => g.name && g.options.length);
+  clean.forEach((g, i) => {
+    if (clean.findIndex((x) => x.name === g.name) !== i) fail(400, `Há dois grupos de opções chamados "${g.name}"`);
+    if (g.max && g.min > g.max) fail(400, `"${g.name}": o mínimo (${g.min}) é maior que o máximo (${g.max})`);
+    if (!g.repeat && g.min > g.options.length) fail(400, `"${g.name}": o mínimo (${g.min}) é maior que o número de opções`);
+  });
   return JSON.stringify(clean);
 }
 
@@ -91,6 +105,7 @@ function saveVariants(productId, variants) {
   if (!Array.isArray(variants) || !variants.length) fail(400, 'Informe pelo menos um preço');
   const keep = [];
   variants.forEach((v, i) => {
+    if (!isObj(v)) fail(400, 'Preço inválido');
     const price = cents(v.price_cents);
     const name = str(v.name, 80);
     if (v.id && get('SELECT 1 FROM product_variants WHERE id = ? AND product_id = ?', int(v.id), productId)) {
