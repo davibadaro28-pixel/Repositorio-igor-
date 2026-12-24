@@ -128,8 +128,8 @@ export default function Track() {
             <p className="font-semibold text-emerald-800">Pedido enviado com sucesso! {segmentCopy(s).confirmEmoji}</p>
             <p className="mt-1 text-sm text-stone-600">A loja já recebeu seu pedido e esta tela atualiza sozinha.{s?.whatsapp ? ' Se quiser, envie também o resumo no WhatsApp.' : ''}</p>
             {s?.whatsapp && (
-              <a href={waLink(s.whatsapp, message)} target="_blank" rel="noreferrer" className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 font-medium text-white shadow-sm transition hover:bg-emerald-700">
-                <MessageCircle className="size-5" /> Enviar resumo no WhatsApp
+              <a href={waLink(s.whatsapp, message)} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-center font-medium leading-tight text-white shadow-sm transition hover:bg-emerald-700">
+                <MessageCircle className="size-5 shrink-0" /> Enviar resumo no WhatsApp
               </a>
             )}
           </Card>
@@ -151,9 +151,9 @@ export default function Track() {
                 <p className="text-xl font-semibold text-stone-900">{title}</p>
                 {subtitle && <p className="text-sm text-stone-500">{subtitle}</p>}
                 {o.scheduled_for ? (
-                  <p className="mt-3 flex items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-800"><CalendarClock className="size-4 shrink-0" /> {o.type === 'entrega' ? 'Entrega' : 'Retirada'} agendada para <b>{dateTimeBR(o.scheduled_for)}</b></p>
+                  <p className="mt-3 flex items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-800"><CalendarClock className="size-4 shrink-0" /> <span>{o.type === 'entrega' ? 'Entrega' : 'Retirada'} agendada para <b>{dateTimeBR(o.scheduled_for)}</b></span></p>
                 ) : eta && (
-                  <p className="mt-3 flex items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-800"><Clock className="size-4 shrink-0" /> Previsão: {o.type === 'entrega' ? 'chega' : 'pronto'} por volta das <b>{eta}</b></p>
+                  <p className="mt-3 flex items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-800"><Clock className="size-4 shrink-0" /> <span>Previsão: {o.type === 'entrega' ? 'chega' : 'fica pronto'} por volta das <b>{eta}</b></span></p>
                 )}
               </div>
               <ol>

@@ -96,10 +96,10 @@ function slotsFor(store, ymd, minDate) {
 
 function dayLabel(ymd) {
   const today = todayISO();
-  const short = new Date(ymd + 'T12:00:00Z').toLocaleDateString('pt-BR', { timeZone: 'UTC', weekday: 'short', day: '2-digit', month: '2-digit' });
-  if (ymd === today) return `Hoje (${short.split(', ')[1] || short})`;
-  if (ymd === addDaysISO(today, 1)) return `Amanhã (${short.split(', ')[1] || short})`;
-  return short;
+  const date = `${ymd.slice(8, 10)}/${ymd.slice(5, 7)}`;
+  if (ymd === today) return `Hoje, ${date}`;
+  if (ymd === addDaysISO(today, 1)) return `Amanhã, ${date}`;
+  return `${new Date(ymd + 'T12:00:00Z').toLocaleDateString('pt-BR', { timeZone: 'UTC', weekday: 'short' })} ${date}`;
 }
 
 const maskCpf = (v) => String(v || '').replace(/\D/g, '').slice(0, 11)
@@ -390,7 +390,8 @@ export default function Checkout({ open, onClose, cart, setCart, store, party, g
             {!party && canSchedule && (
               <div className="flex gap-2">
                 <button type="button" className={pill(when === 'agora')} disabled={mustSchedule} onClick={() => setWhen('agora')}>
-                  <Clock className="size-4 shrink-0" /> {store.status.open ? `Agora (~${eta} min)` : 'Fechado agora'}
+                  <Clock className="size-4 shrink-0" />
+                  {store.status.open ? <span className="leading-tight">Agora<span className="block text-xs font-normal opacity-80">cerca de {eta} min</span></span> : 'Fechado agora'}
                 </button>
                 <button type="button" className={pill(when === 'agendar')} onClick={() => setWhen('agendar')}><CalendarClock className="size-4 shrink-0" /> Agendar</button>
               </div>
@@ -400,7 +401,7 @@ export default function Checkout({ open, onClose, cart, setCart, store, party, g
             )}
             {lead > 0 && <p className="mt-2 text-xs text-brand-700">{party ? `Os doces são feitos para a sua festa: as datas abaixo já contam ${lead % 24 === 0 ? `${lead / 24} dias` : `${lead}h`} de preparo.` : `Sua sacola tem item feito sob encomenda (${lead}h de antecedência).`}</p>}
             {when === 'agendar' && (
-              <div className="mt-3 grid grid-cols-2 gap-2">
+              <div className="mt-3 grid grid-cols-[3fr_2fr] gap-2">
                 <Field label="Data">
                   <Select value={day} onChange={(e) => setDay(e.target.value)}>
                     {days.map((d) => <option key={d} value={d}>{dayLabel(d)}</option>)}

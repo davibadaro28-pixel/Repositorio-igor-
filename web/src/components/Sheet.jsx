@@ -128,7 +128,7 @@ export function Sheet({ open, onClose, title, children, footer, size = 'md', her
 
   return (
     <div
-      className="fixed inset-x-0 z-50 flex items-end justify-center bg-stone-900/45 sm:items-center sm:p-4"
+      className="fixed inset-x-0 z-50 flex items-end justify-center bg-stone-900/45 sm:items-center sm:p-4 [@media(max-height:480px)]:p-2"
       style={keyboard ? { top: keyboard.top, height: keyboard.height } : { top: 0, bottom: 0 }}
       onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}
     >
@@ -140,14 +140,14 @@ export function Sheet({ open, onClose, title, children, footer, size = 'md', her
         tabIndex={-1}
         className={cx(
           'flex w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-xl outline-none sm:rounded-3xl',
-          keyboard ? 'max-h-full' : 'max-h-[calc(100%-1.5rem)] sm:max-h-[calc(100%-2rem)]',
+          keyboard ? 'max-h-full' : 'max-h-[calc(100%-1.5rem)] sm:max-h-[calc(100%-2rem)] [@media(max-height:480px)]:max-h-full',
           widths[size], className,
         )}
         style={dy ? { transform: `translateY(${dy}px)`, transition: 'none' } : { transition: 'transform .2s' }}
       >
         <div className="relative shrink-0 touch-none border-b border-stone-100 sm:touch-auto" onTouchStart={start} onTouchMove={move} onTouchEnd={end} onTouchCancel={end}>
           <span aria-hidden="true" className="absolute left-1/2 top-1.5 h-1 w-10 -translate-x-1/2 rounded-full bg-stone-200 sm:hidden" />
-          <div className="flex items-center justify-between gap-3 py-3 pl-5 pr-3 sm:py-4">
+          <div className="flex items-center justify-between gap-3 py-3 pl-5 pr-3 sm:py-4 [@media(max-height:480px)]:py-1">
             <h2 className="min-w-0 text-lg font-semibold leading-snug text-stone-900">{title}</h2>
             <button type="button" onClick={onClose} className="grid size-10 shrink-0 place-items-center rounded-full text-stone-500 hover:bg-stone-100 hover:text-stone-800 cursor-pointer" aria-label="Fechar"><X className="size-5" /></button>
           </div>
@@ -157,7 +157,7 @@ export function Sheet({ open, onClose, title, children, footer, size = 'md', her
           <div className="px-5 py-4">{children}</div>
         </div>
         {footer && (
-          <div className={cx('shrink-0 border-t border-stone-100 bg-white px-5 pt-3', keyboard ? 'pb-3' : 'pb-[max(0.75rem,env(safe-area-inset-bottom))]')}>
+          <div className={cx('shrink-0 border-t border-stone-100 bg-white px-5 pt-3 [@media(max-height:480px)]:pt-2', keyboard ? 'pb-3' : 'pb-[max(0.75rem,env(safe-area-inset-bottom))] [@media(max-height:480px)]:pb-[max(0.5rem,env(safe-area-inset-bottom))]')}>
             {footer}
           </div>
         )}

@@ -492,7 +492,7 @@ function ConsultModal({ product: p, whatsapp, onClose }) {
   const link = whatsapp && waLink(whatsapp, `Olá! Vi no cardápio e quero saber o preço de: ${displayName(p.name)}`);
   return (
     <Sheet open onClose={onClose} title={displayName(p.name)} hero={p.image && <img src={p.image} alt="" className="aspect-[4/3] max-h-[45dvh] w-full object-cover" />} footer={link
-      ? <a href={link} target="_blank" rel="noreferrer" className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 text-base font-medium text-white shadow-sm transition hover:bg-emerald-700"><MessageCircle className="size-5" /> Consultar preço no WhatsApp</a>
+      ? <a href={link} target="_blank" rel="noreferrer" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-center text-base font-medium leading-tight text-white shadow-sm transition hover:bg-emerald-700"><MessageCircle className="size-5 shrink-0" /> Consultar preço no WhatsApp</a>
       : <Button className="w-full" size="lg" variant="secondary" onClick={onClose}>Fechar</Button>}>
       {cleanDesc(p.description, p.name) && <p className="text-sm leading-relaxed text-stone-600">{cleanDesc(p.description, p.name)}</p>}
       <p className="mt-3 rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-800">
