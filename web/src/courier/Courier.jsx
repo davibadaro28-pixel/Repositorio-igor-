@@ -4,9 +4,11 @@ import { api, getToken, setToken, useApi, useLiveEvents } from '../lib/api.js';
 import { brl, phone, addressLine, timeBR } from '../lib/format.js';
 import { Button, Card, Field, Input, Spinner, ErrorBox, useToast, cx } from '../components/ui.jsx';
 import { useStoreBrand } from '../components/Brand.jsx';
+import { useAppManifest } from '../components/InstallApp.jsx';
 
 /** App do entregador: lista de entregas atribuídas, rota no Maps e confirmação */
 export default function Courier() {
+  useAppManifest('entregador');
   const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(!!getToken());
   useEffect(() => {

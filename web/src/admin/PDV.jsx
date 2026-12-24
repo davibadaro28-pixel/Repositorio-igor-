@@ -209,7 +209,7 @@ export default function PDV() {
   );
 
   return (
-    <div className="-m-4 flex h-[calc(100dvh-57px)] sm:-m-6">
+    <div className="-m-4 flex h-[calc(100dvh-57px-var(--nav-h,0px))] sm:-m-6">
       <div className="flex min-w-0 flex-1 flex-col">
         {!cash.loading && !cash.data && (
           <div className="flex items-center gap-2 bg-amber-50 px-4 py-2 text-sm text-amber-800">
@@ -242,7 +242,7 @@ export default function PDV() {
       <aside className="hidden w-[380px] shrink-0 border-l border-stone-200 bg-white lg:block xl:w-[420px]">{cartPanel}</aside>
 
       {/* celular/tablet em pé */}
-      <button onClick={() => setMobileCart(true)} className="fixed inset-x-3 bottom-3 z-30 flex items-center justify-between rounded-2xl bg-brand-600 px-5 py-3 text-white shadow-xl lg:hidden cursor-pointer">
+      <button onClick={() => setMobileCart(true)} className="fixed inset-x-3 bottom-[calc(var(--nav-h,0px)+0.75rem)] z-30 flex items-center justify-between rounded-2xl bg-brand-600 px-5 py-3 text-white shadow-xl lg:hidden cursor-pointer">
         <span>Venda · {count} itens</span><span className="font-semibold">{brl(total)}</span>
       </button>
       {mobileCart && (

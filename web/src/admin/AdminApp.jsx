@@ -9,6 +9,7 @@ import { newTab } from '../lib/env.js';
 import { BrandLogo, useStoreBrand } from '../components/Brand.jsx';
 import { applyTheme } from '../lib/theme.js';
 import { Button, Field, Input, Modal, Spinner, Toggle, cx, useToast, ErrorBox } from '../components/ui.jsx';
+import { InstallApp, useAppManifest } from '../components/InstallApp.jsx';
 import Dashboard from './Dashboard.jsx';
 import Orders from './Orders.jsx';
 import PDV from './PDV.jsx';
@@ -43,14 +44,14 @@ export const useSettings = () => useContext(SettingsCtx);
 
 export const NAV = [
   { group: 'Operação' },
-  { to: '/admin', label: 'Início', icon: LayoutDashboard, module: 'dashboard', end: true },
-  { to: '/admin/pedidos', label: 'Pedidos', icon: ClipboardList, module: 'pedidos', badge: true },
-  { to: '/admin/pdv', label: 'PDV (balcão)', icon: ShoppingCart, module: 'pdv' },
-  { to: '/admin/cozinha', label: 'Cozinha (KDS)', icon: ChefHat, module: 'cozinha' },
+  { to: '/admin', label: 'Início', icon: LayoutDashboard, module: 'dashboard', short: 'Início', end: true },
+  { to: '/admin/pedidos', label: 'Pedidos', icon: ClipboardList, module: 'pedidos', short: 'Pedidos', badge: true },
+  { to: '/admin/pdv', label: 'PDV (balcão)', icon: ShoppingCart, module: 'pdv', short: 'PDV' },
+  { to: '/admin/cozinha', label: 'Cozinha (KDS)', icon: ChefHat, module: 'cozinha', short: 'Cozinha' },
   { to: '/admin/encomendas', label: 'Encomendas', icon: CalendarDays, module: 'encomendas' },
-  { to: '/admin/caixa', label: 'Caixa', icon: Wallet, module: 'caixa' },
+  { to: '/admin/caixa', label: 'Caixa', icon: Wallet, module: 'caixa', short: 'Caixa' },
   { group: 'Gestão' },
-  { to: '/admin/produtos', label: 'Cardápio e produtos', icon: Cake, module: 'produtos' },
+  { to: '/admin/produtos', label: 'Cardápio e produtos', icon: Cake, module: 'produtos', short: 'Cardápio' },
   { to: '/admin/estoque', label: 'Estoque e CMV', icon: Package, module: 'estoque' },
   { to: '/admin/financeiro', label: 'Financeiro', icon: Landmark, module: 'financeiro' },
   { to: '/admin/fiscal', label: 'Notas fiscais', icon: Receipt, module: 'fiscal' },
@@ -63,6 +64,9 @@ export const NAV = [
   { to: '/admin/configuracoes', label: 'Configurações', icon: Settings, module: 'configuracoes' },
   { to: '/admin/usuarios', label: 'Usuários', icon: UserCog, module: 'usuarios' },
 ];
+
+// abas do celular, na ordem de preferência (entram as 4 primeiras que o usuário pode ver)
+const TAB_MODULES = ['dashboard', 'pedidos', 'pdv', 'cozinha', 'caixa', 'produtos'];
 
 export const canAccess = (user, module) => user?.permissions?.includes('*') || user?.permissions?.includes(module);
 
@@ -156,6 +160,8 @@ function Layout({ children }) {
   const items = NAV.filter((n) => n.group || (canAccess(user, n.module) && !(noOrdersAhead && n.module === 'encomendas')))
     .map((n) => (n.module === 'produtos' && settings?.store?.segment && settings.store.segment !== 'doceria' ? { ...n, icon: UtensilsCrossed } : n));
   const groups = items.filter((n, i) => !n.group || (items[i + 1] && !items[i + 1].group));
+  const tabs = TAB_MODULES.map((m) => items.find((n) => n.module === m)).filter(Boolean).slice(0, 4);
+  useAppManifest('admin');
 
   const nav = (
     <nav className="space-y-0.5 px-3 pb-6">
@@ -199,15 +205,23 @@ function Layout({ children }) {
         <div className="fixed inset-0 z-40 lg:hidden" onClick={() => setOpen(false)}>
           <div className="absolute inset-0 bg-black/40" />
           <aside className="absolute inset-y-0 left-0 w-72 overflow-y-auto bg-gradient-to-b from-brand-800 to-brand-700" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between pr-3">{brand}<button onClick={() => setOpen(false)} className="text-white" aria-label="Fechar menu"><X /></button></div>
+            <div className="flex items-center justify-between pr-3 pt-[env(safe-area-inset-top)]">{brand}<button onClick={() => setOpen(false)} className="text-white" aria-label="Fechar menu"><X /></button></div>
+            <div className="mx-3 space-y-2 rounded-2xl bg-white/10 p-3 text-white md:hidden">
+              <div className="[&_*]:!text-white"><StoreToggle /></div>
+              <button onClick={() => { setOpen(false); setPwOpen(true); }} className="block text-left text-sm text-white/85 underline-offset-2 hover:underline">Trocar minha senha ({user.name})</button>
+            </div>
             {nav}
+            <div className="px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]"><InstallApp className="w-full" /></div>
           </aside>
         </div>
       )}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-stone-200/70 bg-white/90 px-4 py-2.5 backdrop-blur">
-          <button className="rounded-lg p-1.5 text-stone-600 hover:bg-stone-100 lg:hidden" onClick={() => setOpen(true)} aria-label="Abrir menu"><MenuIcon /></button>
-          <div className="hidden sm:block"><StoreToggle /></div>
+        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-stone-200/70 bg-white/90 px-4 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] backdrop-blur">
+          <Link to="/admin" className="flex min-w-0 items-center gap-2 lg:hidden">
+            <BrandLogo store={settings?.store} className="size-8 shrink-0 text-xs" />
+            <span className="truncate text-sm font-semibold text-stone-800">{settings?.store?.name}</span>
+          </Link>
+          <div className="hidden md:block"><StoreToggle /></div>
           <div className="flex-1" />
           {pending > 0 && canAccess(user, 'pedidos') && (
             <Link to="/admin/pedidos" className="flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-800">
@@ -218,8 +232,30 @@ function Layout({ children }) {
           <button onClick={() => setPwOpen(true)} className="hidden text-sm text-stone-600 hover:text-brand-700 sm:inline" title="Trocar minha senha">{user.name}</button>
           <button onClick={logout} className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100" title="Sair" aria-label="Sair"><LogOut className="size-5" /></button>
         </header>
-        <main className="mx-auto w-full max-w-[1600px] flex-1 p-4 sm:p-6">{children}</main>
+        <main className="mx-auto w-full max-w-[1600px] flex-1 p-4 pb-[calc(var(--nav-h,0px)+1rem)] sm:p-6 sm:pb-[calc(var(--nav-h,0px)+1.5rem)]">{children}</main>
       </div>
+      {/* celular e tablet: abas de app embaixo; "Mais" abre o menu completo */}
+      <nav aria-label="Navegação principal" className="app-tabbar fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+        <div className="mx-auto flex h-14 max-w-lg">
+          {tabs.map((n) => (
+            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cx('flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition', isActive ? 'text-brand-700' : 'text-stone-500')}>
+              {({ isActive }) => (
+                <>
+                  <span className={cx('relative grid h-7 w-12 place-items-center rounded-full transition', isActive && 'bg-brand-50')}>
+                    <n.icon className="size-5" />
+                    {n.badge && pending > 0 && <span className="absolute -right-0.5 -top-1 min-w-4 rounded-full bg-red-500 px-1 text-center text-[10px] font-bold leading-4 text-white">{pending > 99 ? '99+' : pending}</span>}
+                  </span>
+                  <span className="truncate">{n.short || n.label}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
+          <button type="button" onClick={() => setOpen(true)} className={cx('flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer', open ? 'text-brand-700' : 'text-stone-500')}>
+            <span className="grid h-7 w-12 place-items-center"><MenuIcon className="size-5" /></span>
+            Mais
+          </button>
+        </div>
+      </nav>
       {pwOpen && <PasswordModal onClose={() => setPwOpen(false)} />}
     </div>
   );

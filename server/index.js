@@ -45,21 +45,33 @@ app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '30d', immutable: true 
 
 // Logo, ícones e fotos do cardápio da loja (lojas/<loja>/public)
 app.use(express.static(LOJA_PUBLIC, { maxAge: '1d', index: false }));
-app.get('/manifest.webmanifest', (_req, res) => {
+// Manifestos de app (instalar na tela do celular): o cardápio abre no cardápio, o painel no painel
+// e o app do entregador nas entregas.
+function manifest(kind) {
   const s = getSetting('store', {});
-  res.type('application/manifest+json').json({
-    name: [s.name, s.tagline].filter(Boolean).join(' – '),
-    short_name: s.name,
-    start_url: '/',
+  const k = {
+    cardapio: { name: [s.name, s.tagline].filter(Boolean).join(' – '), short: s.name, start: '/' },
+    admin: { name: `${s.name || 'Loja'} – Gestão`, short: s.name ? `${s.name}` : 'Gestão', start: '/admin' },
+    entregador: { name: `${s.name || 'Loja'} – Entregas`, short: 'Entregas', start: '/entregador' },
+  }[kind];
+  return {
+    id: k.start,
+    name: k.name,
+    short_name: k.short,
+    start_url: k.start,
+    scope: kind === 'cardapio' ? '/' : k.start,
     display: 'standalone',
-    background_color: '#ffffff',
+    background_color: s.theme?.bg || '#ffffff',
     theme_color: themeColor(s.theme),
     icons: [
-      { src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/img/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
     ],
-  });
-});
+  };
+}
+app.get('/manifest.webmanifest', (_req, res) => res.type('application/manifest+json').json(manifest('cardapio')));
+app.get('/admin.webmanifest', (_req, res) => res.type('application/manifest+json').json(manifest('admin')));
+app.get('/entregador.webmanifest', (_req, res) => res.type('application/manifest+json').json(manifest('entregador')));
 
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /** index.html com nome, cores e fonte da loja (o cardápio já abre com a cara da loja) */
@@ -70,6 +82,7 @@ export function renderIndex(html) {
   const head = [
     `<meta name="description" content="${esc(`Peça online: cardápio digital da ${s.name || 'loja'}, com delivery e retirada.`)}" />`,
     `<meta name="theme-color" content="${esc(themeColor(s.theme))}" />`,
+    `<meta name="apple-mobile-web-app-title" content="${esc(s.name || 'Cardápio')}" />`,
     font ? `<link href="${esc(font)}" rel="stylesheet" />` : '',
     `<style id="loja-theme">${themeCss(s.theme)}</style>`,
   ].join('\n    ');

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import { Store, LayoutDashboard, Bike, RotateCcw, KeyRound, HelpCircle, MessageCircle } from 'lucide-react';
 import '../index.css';
+import '../lib/install.js';
 import { Button, Modal, ToastProvider, useToast, cx } from '../components/ui.jsx';
 import { api, setToken } from '../lib/api.js';
 import { todayISO } from '../lib/format.js';

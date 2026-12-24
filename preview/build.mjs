@@ -126,6 +126,9 @@ const page = `<meta charset="utf-8">
 <title>${generica ? 'Sistema para Docerias' : soCardapio ? esc(`Cardápio ${store.name}`) : esc(`Sistema ${store.name}`)}</title>${soCardapio ? '\n<meta name="robots" content="noindex, nofollow">\n<link rel="icon" href="img/favicon.png">\n<link rel="apple-touch-icon" href="img/icon-192.png">' : ''}
 <meta name="description" content="${generica ? 'Demonstração: cardápio digital, pedidos, PDV, delivery, iFood, 99Food e nota fiscal para docerias' : soCardapio ? esc(`Cardápio digital da ${[store.name, store.tagline].filter(Boolean).join(' – ')}`) : esc(`Prévia do sistema de gestão da ${[store.name, store.tagline].filter(Boolean).join(' – ')}`)}">
 <meta name="theme-color" content="${themeColor(theme)}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="${esc(store.name || 'Cardápio')}">${soCardapio ? '\n<link rel="manifest" href="manifest.webmanifest">' : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -149,6 +152,14 @@ body{font-family:var(--font-sans);font-size:16px;line-height:1.5;background:${bg
 `;
 writeFileSync(join(out, 'index.html'), page);
 // publicado como página estática (Vercel): fora das buscas
+// cardápio publicado: instala na tela do celular como app
+if (soCardapio) {
+  writeFileSync(join(out, 'manifest.webmanifest'), JSON.stringify({
+    id: './', name: [store.name, store.tagline].filter(Boolean).join(' – '), short_name: store.name, start_url: './', scope: './', display: 'standalone',
+    background_color: bg, theme_color: themeColor(theme),
+    icons: [{ src: 'img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'img/icon-512.png', sizes: '512x512', type: 'image/png' }],
+  }, null, 2));
+}
 if (soCardapio) writeFileSync(join(out, 'vercel.json'), JSON.stringify({ headers: [{ source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] }, null, 2));
 
 // fotos dos produtos, logo e ícones da loja

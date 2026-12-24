@@ -29,6 +29,27 @@ body {
   background: var(--color-cream);
   color: #2b1d22;
   -webkit-tap-highlight-color: transparent;
+  /* nada passa da borda do celular (o navegador não afasta a página) */
+  overflow-x: clip;
+}
+
+/* altura das abas de app embaixo no painel (celular e tablet); 0 no computador */
+:root {
+  --nav-h: 0px;
+}
+@media (max-width: 1023.98px) {
+  :root:has(.app-tabbar) {
+    --nav-h: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* celular: campos com 16 px para o iPhone não dar zoom ao tocar */
+@media (max-width: 639.98px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {
