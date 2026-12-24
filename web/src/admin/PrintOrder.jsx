@@ -50,7 +50,7 @@ export default function PrintOrder() {
         {o.items.map((i) => (
           <div key={i.id} className="mb-1">
             <div className="flex justify-between gap-2">
-              <span><b>{i.qty}x</b> {i.name}{i.variant_name ? ` (${i.variant_name})` : ''}</span>
+              <span><b>{i.qty}x</b> {i.name}{i.variant_name ? ` – ${i.variant_name}` : ''}</span>
               <span className="shrink-0">{brl(i.total_cents)}</span>
             </div>
             {optionsList(i.options).map((x) => <p key={x} className="pl-3">+ {x}</p>)}

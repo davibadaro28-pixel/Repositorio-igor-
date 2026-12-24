@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Bike, Store, ShoppingBag, CalendarClock, Plus, Search, Clock, AlertTriangle, Loader2, Inbox, RefreshCw } from 'lucide-react';
 import { api, useApi } from '../lib/api.js';
 import { brl, minutesSince, timeBR, dateTimeBR, dateBR, phone, todayISO, addDaysISO, TYPE, CHANNEL, STATUS } from '../lib/format.js';
@@ -109,7 +109,7 @@ function DoneRow({ o, onOpen }) {
   );
 }
 
-function Board() {
+function Board({ focusNew }) {
   const { tick } = useLive();
   const { settings } = useSettings();
   const board = useApi('/orders/board', [tick]);
@@ -134,6 +134,11 @@ function Board() {
       setBusy(null);
     }
   };
+
+  // tocar em "N novos" no topo estando nesta tela abre a aba Novos
+  useEffect(() => {
+    if (focusNew) setTab('novo');
+  }, [focusNew]);
 
   // no celular, a aba escolhida fica visível na barra de abas
   useEffect(() => {
@@ -357,13 +362,22 @@ function History() {
 
 export default function Orders() {
   const [tab, setTab] = useState('board');
+  const location = useLocation();
+  const firstKey = useRef(location.key);
+  const [focusNew, setFocusNew] = useState(0);
+  // voltou para Pedidos por um link (ex.: "3 novos" no topo): mostra o quadro na aba Novos
+  useEffect(() => {
+    if (location.key === firstKey.current) return;
+    setTab('board');
+    setFocusNew((n) => n + 1);
+  }, [location.key]);
   return (
     <>
       <PageHeader title="Pedidos" subtitle="Acompanhe e avance os pedidos em tempo real">
         <Tabs value={tab} onChange={setTab} tabs={[{ value: 'board', label: 'Quadro' }, { value: 'history', label: 'Histórico' }]} />
         <Link to="/admin/pdv"><Button icon={Plus}>Novo pedido</Button></Link>
       </PageHeader>
-      {tab === 'board' ? <Board /> : <History />}
+      {tab === 'board' ? <Board focusNew={focusNew} /> : <History />}
     </>
   );
 }
