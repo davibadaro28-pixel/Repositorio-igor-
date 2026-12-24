@@ -87,13 +87,14 @@ export default function FiscalBox({ orderId, compact }) {
     }
   };
 
-  const tone = !doc ? 'bg-stone-50 ring-stone-200' : FISCAL_STATUS[doc.status].color;
+  const info = doc && (FISCAL_STATUS[doc.status] || { label: `NFC-e: ${doc.status}`, color: 'bg-stone-50 text-stone-700 ring-stone-200' });
+  const tone = !doc ? 'bg-stone-50 ring-stone-200' : info.color;
   return (
     <div className={cx('space-y-2 rounded-2xl px-3 py-2.5 text-sm ring-1', tone)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-2 font-medium">
           {!doc ? <Receipt className="size-4" /> : doc.status === 'processando' ? <Loader2 className="size-4 animate-spin" /> : doc.status === 'autorizado' ? <CheckCircle2 className="size-4" /> : doc.status === 'cancelado' ? <XCircle className="size-4" /> : <AlertTriangle className="size-4" />}
-          {!doc ? 'Nota fiscal (NFC-e)' : `${FISCAL_STATUS[doc.status].label}${doc.number ? ` nº ${doc.number}` : ''}${doc.series ? ` · série ${doc.series}` : ''}`}
+          {!doc ? 'Nota fiscal (NFC-e)' : `${info.label}${doc.number ? ` nº ${doc.number}` : ''}${doc.series ? ` · série ${doc.series}` : ''}`}
         </p>
         <div className="flex flex-wrap gap-1.5">
           {!doc && canEmit && <Button size="sm" icon={Receipt} onClick={() => setEmitOpen(true)}>Emitir NFC-e</Button>}

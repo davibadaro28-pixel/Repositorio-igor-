@@ -277,7 +277,7 @@ export default function PDV() {
       )}
       <div className="flex items-center gap-3 text-sm">
         <Select value={sale.channel} onChange={(e) => setSale((s) => ({ ...s, channel: e.target.value }))} className="min-w-0 flex-1" aria-label="Canal da venda">
-          <option value="pdv">Venda no balcão</option>
+          <option value="pdv">Pedido na loja (PDV)</option>
           <option value="whatsapp">Pedido por WhatsApp</option>
           <option value="telefone">Pedido por telefone</option>
           <option value="ifood">iFood (lançado à mão)</option>
@@ -359,8 +359,10 @@ export default function PDV() {
     <div ref={fillRef} className="-m-4 flex h-[calc(100dvh-57px-var(--nav-h,0px))] min-h-[24rem] sm:-m-6">
       <div className="flex min-w-0 flex-1 flex-col">
         {!cash.loading && !cash.data && (
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 bg-amber-50 px-4 py-2 text-sm text-amber-800">
-            <AlertTriangle className="size-4 shrink-0" /> Caixa fechado. <Link to="/admin/caixa" className="font-medium underline">Abrir caixa</Link> para controlar dinheiro e fechamento.
+          <div className="flex items-center gap-2 bg-amber-50 px-3 py-1.5 text-sm text-amber-800">
+            <AlertTriangle className="size-4 shrink-0" />
+            <span className="min-w-0 flex-1">Caixa fechado<span className="hidden sm:inline">: o dinheiro das vendas não entra na conferência de nenhum caixa</span></span>
+            <Link to="/admin/caixa" className="shrink-0 rounded-lg bg-amber-100 px-2.5 py-1 font-medium hover:bg-amber-200">Abrir caixa</Link>
           </div>
         )}
         <div className="space-y-2 border-b border-stone-200/70 bg-white p-3">
@@ -375,7 +377,7 @@ export default function PDV() {
             ))}
           </div>
         </div>
-        <div className="grid flex-1 auto-rows-min grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2 overflow-y-auto overscroll-contain p-3 pb-24 md:pb-3">
+        <div className="grid flex-1 auto-rows-min grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2 md:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] overflow-y-auto overscroll-contain p-3 pb-24 md:pb-3">
           {list.map((p) => (
             <button key={p.id} type="button" onClick={() => tap(p)} className={cx('relative flex flex-col overflow-hidden rounded-xl bg-white text-left shadow-sm ring-1 transition hover:ring-brand-300 active:scale-[0.97] cursor-pointer', inCart[p.id] ? 'ring-2 ring-brand-500' : 'ring-stone-200', !p.available && 'opacity-50')}>
               {inCart[p.id] > 0 && <span className="absolute right-1.5 top-1.5 z-10 grid h-7 min-w-7 place-items-center rounded-full bg-brand-600 px-1.5 text-sm font-bold text-white shadow ring-2 ring-white">{inCart[p.id]}</span>}
