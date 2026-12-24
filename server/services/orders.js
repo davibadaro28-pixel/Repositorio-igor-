@@ -334,6 +334,7 @@ function undoOnCancel(order, userId) {
       order.id, p.method, -p.amount, -p.fee, session?.id || null, userId || null, t,
     );
   }
+  if (paid.length) run('UPDATE orders SET paid = 0, paid_at = NULL WHERE id = ?', order.id); // dinheiro devolvido
   if (order.coupon_code) run('UPDATE coupons SET uses = MAX(0, uses - 1) WHERE code = ?', order.coupon_code);
   if (order.points_redeemed && order.customer_id) {
     run('UPDATE customers SET points = points + ? WHERE id = ?', order.points_redeemed, order.customer_id);

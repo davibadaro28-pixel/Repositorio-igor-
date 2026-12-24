@@ -233,6 +233,7 @@ test('cancelar venda paga estorna no caixa, devolve o uso do cupom e os pontos u
   assert.equal(c.status, 200);
   assert.equal((await api('/cash/current', { token: admin })).data.expected.dinheiro, 10000, 'estorno sai da gaveta');
   assert.equal(c.data.payments.at(-1).amount_cents, -total);
+  assert.equal(c.data.paid, 0, 'estornado: não aparece mais como pago');
   assert.equal(await vendasHoje(), vendasAntes, 'venda cancelada não fica no fluxo de caixa');
   assert.equal(get(`SELECT uses FROM coupons WHERE code = 'UMAVEZ'`).uses, 0, 'cupom pode ser usado de novo');
   // pontos: voltam os 200 usados e saem os ganhos na venda
