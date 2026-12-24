@@ -377,7 +377,7 @@ export default function PDV() {
             ))}
           </div>
         </div>
-        <div className="grid flex-1 auto-rows-min grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2 md:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] overflow-y-auto overscroll-contain p-3 pb-24 md:pb-3">
+        <div className="grid flex-1 auto-rows-min grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2 md:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] overflow-y-auto overscroll-contain p-3 pb-24 md:pb-3">
           {list.map((p) => (
             <button key={p.id} type="button" onClick={() => tap(p)} className={cx('relative flex flex-col overflow-hidden rounded-xl bg-white text-left shadow-sm ring-1 transition hover:ring-brand-300 active:scale-[0.97] cursor-pointer', inCart[p.id] ? 'ring-2 ring-brand-500' : 'ring-stone-200', !p.available && 'opacity-50')}>
               {inCart[p.id] > 0 && <span className="absolute right-1.5 top-1.5 z-10 grid h-7 min-w-7 place-items-center rounded-full bg-brand-600 px-1.5 text-sm font-bold text-white shadow ring-2 ring-white">{inCart[p.id]}</span>}
