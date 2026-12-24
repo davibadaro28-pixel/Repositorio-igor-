@@ -221,14 +221,14 @@ function Layout({ children }) {
             <BrandLogo store={settings?.store} className="size-8 shrink-0 text-xs" />
             <span className="truncate text-sm font-semibold text-stone-800">{settings?.store?.name}</span>
           </Link>
-          <div className="hidden md:block"><StoreToggle /></div>
+          <div className="hidden whitespace-nowrap md:block"><StoreToggle /></div>
           <div className="flex-1" />
           {pending > 0 && canAccess(user, 'pedidos') && (
-            <Link to="/admin/pedidos" className="flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-800">
+            <Link to="/admin/pedidos" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-800">
               <Bell className="size-4" /> {pending} novo{pending > 1 ? 's' : ''}
             </Link>
           )}
-          <Link to="/" {...newTab} className="hidden items-center gap-1 text-sm text-stone-500 hover:text-brand-700 md:flex"><ExternalLink className="size-4" /> Ver cardápio</Link>
+          <Link to="/" {...newTab} className="hidden shrink-0 items-center gap-1 whitespace-nowrap text-sm text-stone-500 hover:text-brand-700 md:flex"><ExternalLink className="size-4" /> Ver cardápio</Link>
           <button onClick={() => setPwOpen(true)} className="hidden text-sm text-stone-600 hover:text-brand-700 sm:inline" title="Trocar minha senha">{user.name}</button>
           <button onClick={logout} className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100" title="Sair" aria-label="Sair"><LogOut className="size-5" /></button>
         </header>
