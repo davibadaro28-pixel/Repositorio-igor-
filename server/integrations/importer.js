@@ -67,6 +67,8 @@ export function importExternalOrder(n) {
   const result = tx(() => {
     const existing = get('SELECT id FROM orders WHERE external_platform = ? AND external_id = ?', n.platform, String(n.external_id));
     if (existing) return { id: existing.id, created: false };
+    // pedido sem itens (dados incompletos da plataforma) não entra: a plataforma reenvia ou o polling busca de novo
+    if (!Array.isArray(n.items) || !n.items.length) throw new Error(`Pedido ${n.external_id} do ${PLATFORMS[n.platform].label} chegou sem itens`);
 
     const lines = n.items.map((it) => {
       const qty = Math.max(1, Math.round(Number(it.qty) || 1));

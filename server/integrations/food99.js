@@ -1,7 +1,7 @@
 // Conector 99Food (Open Platform): os pedidos chegam por webhook assinado (MD5 do corpo + app_secret),
 // e a loja avisa a 99Food de cada etapa (confirmar em até 5 minutos, pronto, saiu, entregue, cancelar).
 // Endereço da API configurável por FOOD99_API_URL (testes usam um servidor simulado).
-import { createHash } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { now } from '../db.js';
 import { addPlatformNote, applyPlatformStatus, importExternalOrder, parseBigJson, platformConfig } from './importer.js';
 
@@ -109,7 +109,10 @@ const DELIVERY_STATUS = { 400: 'entrega', 500: 'entrega', 600: 'concluido' };
 
 export function verifyWebhook(raw, signature) {
   const cfg = platformConfig('99food');
-  return !!cfg.app_secret && !!signature && md5(raw + cfg.app_secret) === String(signature).toLowerCase();
+  if (!cfg.app_secret || !signature) return false;
+  const expected = Buffer.from(md5(raw + cfg.app_secret));
+  const got = Buffer.from(String(signature).toLowerCase());
+  return expected.length === got.length && timingSafeEqual(expected, got); // comparação em tempo constante
 }
 
 /** Trata um evento recebido no webhook (corpo cru, já com assinatura conferida) */

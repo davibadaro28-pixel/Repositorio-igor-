@@ -1,7 +1,7 @@
 // Conector iFood (Merchant API v1.0): busca eventos a cada 30 s (polling), importa pedidos novos,
 // confirma o recebimento dos eventos e avisa o iFood quando a loja muda o status do pedido.
 // Endereço da API configurável por IFOOD_API_URL (testes usam um servidor simulado).
-import { createHmac } from 'node:crypto';
+import { createHmac, timingSafeEqual } from 'node:crypto';
 import { now } from '../db.js';
 import { applyPlatformStatus, importExternalOrder, platformConfig } from './importer.js';
 
@@ -171,6 +171,7 @@ export async function testConnection() {
 export function verifyWebhook(raw, signature) {
   const cfg = platformConfig('ifood');
   if (!cfg.client_secret || !signature) return false;
-  const expected = createHmac('sha256', cfg.client_secret).update(raw).digest('hex');
-  return expected === String(signature).toLowerCase();
+  const expected = Buffer.from(createHmac('sha256', cfg.client_secret).update(raw).digest('hex'));
+  const got = Buffer.from(String(signature).toLowerCase());
+  return expected.length === got.length && timingSafeEqual(expected, got); // comparação em tempo constante
 }

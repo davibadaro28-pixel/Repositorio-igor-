@@ -28,6 +28,7 @@ r.post('/ingredients', stock, (req, res) => {
 });
 
 r.put('/ingredients/:id', stock, (req, res) => {
+  if (!get('SELECT 1 FROM ingredients WHERE id = ?', int(req.params.id))) fail(404, 'Insumo não encontrado');
   run('UPDATE ingredients SET name = ?, unit = ?, unit_cost = ?, min_qty = ?, supplier = ?, active = ? WHERE id = ?',
     ...fields(req.body), int(req.params.id));
   res.json(get('SELECT * FROM ingredients WHERE id = ?', int(req.params.id)));
@@ -89,16 +90,17 @@ r.post('/ingredients/:id/movement', stock, (req, res) => {
 // Estoque de produto pronto (ex.: bolos já assados na vitrine)
 r.post('/products/:id/stock', stock, (req, res) => {
   const id = int(req.params.id);
-  const type = ['entrada', 'perda', 'ajuste'].includes(req.body.type) ? req.body.type : 'entrada';
+  // tipo desconhecido (ex.: "saída" escrito diferente) virava entrada e somava em vez de baixar
+  const type = ['entrada', 'saida', 'perda', 'ajuste'].includes(req.body.type) ? req.body.type : fail(400, 'Tipo inválido');
   const qty = num(req.body.qty);
-  if (qty == null || qty < 0) fail(400, 'Informe a quantidade');
+  if (qty == null || qty < 0 || (type !== 'ajuste' && qty === 0)) fail(400, 'Informe a quantidade');
   tx(() => {
     const p = get('SELECT * FROM products WHERE id = ?', id);
     if (!p) fail(404, 'Produto não encontrado');
     const delta = type === 'entrada' ? qty : type === 'ajuste' ? qty - p.stock_qty : -qty;
     run('UPDATE products SET stock_qty = stock_qty + ?, stock_control = 1 WHERE id = ?', delta, id);
     run('INSERT INTO stock_movements (product_id, type, qty, note, user_id, created_at) VALUES (?, ?, ?, ?, ?, ?)',
-      id, type === 'entrada' ? 'entrada' : type, delta, str(req.body.note, 200), req.user.id, now());
+      id, type, delta, str(req.body.note, 200), req.user.id, now());
   });
   res.json(get('SELECT id, name, stock_qty, stock_control FROM products WHERE id = ?', id));
 });
@@ -112,7 +114,7 @@ r.get('/stock/movements', stock, (req, res) => {
     `SELECT m.*, i.name AS ingredient_name, i.unit, p.name AS product_name, u.name AS user_name
      FROM stock_movements m LEFT JOIN ingredients i ON i.id = m.ingredient_id LEFT JOIN products p ON p.id = m.product_id
      LEFT JOIN users u ON u.id = m.user_id ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
-     ORDER BY m.id DESC LIMIT ?`, ...params, Math.min(int(req.query.limit, 200), 1000),
+     ORDER BY m.id DESC LIMIT ?`, ...params, Math.min(Math.max(int(req.query.limit, 200), 1), 1000),
   ));
 });
 
