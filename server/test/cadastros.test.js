@@ -123,3 +123,12 @@ test('períodos e datas: data inexistente não derruba o relatório e período i
   const conta = await api('/finance/entries', { method: 'POST', body: { type: 'despesa', description: 'x', amount_cents: 100, due_date: '2026-02-31' } });
   assert.equal(conta.status, 400, 'vencimento em 31/02');
 });
+
+test('estoque de produto pronto: saída baixa e tipo desconhecido é recusado', async () => {
+  const p = (await api('/products')).data[0];
+  await api(`/products/${p.id}/stock`, { method: 'POST', body: { type: 'ajuste', qty: 10 } });
+  const saida = await api(`/products/${p.id}/stock`, { method: 'POST', body: { type: 'saida', qty: 3 } });
+  assert.equal(saida.data.stock_qty, 7);
+  assert.equal((await api(`/products/${p.id}/stock`, { method: 'POST', body: { type: 'retirada', qty: 3 } })).status, 400, 'antes virava entrada e somava');
+  assert.equal((await api(`/products/${p.id}/stock`, { method: 'POST', body: { type: 'entrada', qty: 0 } })).status, 400);
+});

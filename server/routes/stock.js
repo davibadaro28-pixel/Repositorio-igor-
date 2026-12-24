@@ -90,16 +90,17 @@ r.post('/ingredients/:id/movement', stock, (req, res) => {
 // Estoque de produto pronto (ex.: bolos já assados na vitrine)
 r.post('/products/:id/stock', stock, (req, res) => {
   const id = int(req.params.id);
-  const type = ['entrada', 'perda', 'ajuste'].includes(req.body.type) ? req.body.type : 'entrada';
+  // tipo desconhecido (ex.: "saída" escrito diferente) virava entrada e somava em vez de baixar
+  const type = ['entrada', 'saida', 'perda', 'ajuste'].includes(req.body.type) ? req.body.type : fail(400, 'Tipo inválido');
   const qty = num(req.body.qty);
-  if (qty == null || qty < 0) fail(400, 'Informe a quantidade');
+  if (qty == null || qty < 0 || (type !== 'ajuste' && qty === 0)) fail(400, 'Informe a quantidade');
   tx(() => {
     const p = get('SELECT * FROM products WHERE id = ?', id);
     if (!p) fail(404, 'Produto não encontrado');
     const delta = type === 'entrada' ? qty : type === 'ajuste' ? qty - p.stock_qty : -qty;
     run('UPDATE products SET stock_qty = stock_qty + ?, stock_control = 1 WHERE id = ?', delta, id);
     run('INSERT INTO stock_movements (product_id, type, qty, note, user_id, created_at) VALUES (?, ?, ?, ?, ?, ?)',
-      id, type === 'entrada' ? 'entrada' : type, delta, str(req.body.note, 200), req.user.id, now());
+      id, type, delta, str(req.body.note, 200), req.user.id, now());
   });
   res.json(get('SELECT id, name, stock_qty, stock_control FROM products WHERE id = ?', id));
 });
